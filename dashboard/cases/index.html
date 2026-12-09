@@ -135,7 +135,7 @@ function link(c) {
 
 /* ── State ──────────────────────────────────────────────────────────── */
 let svc = [], svcBusy = '', svcMsg = '', cases = [], mine = [], subs = [], cur = null, tab = 'overview', dFilter = 'all', dQ = '';
-const LS = { q: '', status: 'active', shown: 25 };
+const LS = { q: '', status: 'all', shown: 25 };
 
 /* Struck docket entries are only visible in case management. Event numbers stay as entered, so a struck entry leaves its number unused. */
 const CHIEF = ['Chief Judge', 'Justice', 'Chief Justice'];
@@ -184,7 +184,7 @@ function showList() {
 function drawResults() {
   const q = LS.q.toLowerCase().trim();
   const l = mine.filter(({ c }) => (LS.status === 'all' || (LS.status === 'closed') === closedOf(c)) && (!q || [caption(c), c.caseId, caseAlias(c.caseId), judgeName(c), plist(c).map(p => p.name).join(' ')].join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => new Date(b.c.dates?.lastUpdated || b.c.dates?.filed || 0) - new Date(a.c.dates?.lastUpdated || a.c.dates?.filed || 0));
+    .sort((a, b) => (closedOf(a.c) - closedOf(b.c)) || new Date(b.c.dates?.lastUpdated || b.c.dates?.filed || 0) - new Date(a.c.dates?.lastUpdated || a.c.dates?.filed || 0));   // open cases first, newest activity first within each group
   const shown = l.slice(0, LS.shown);
   $('ls-res').innerHTML = shown.length ? `<div class="table-scroll"><table><thead><tr><th>Case</th><th>Your role</th><th>Status</th><th>Next hearing</th><th>Balance</th><th>Updated</th></tr></thead><tbody>${shown.map(({ c, lk }) => { const nh = nextHearing(c), b = balanceOf(c).bal;
       return `<tr data-open="${esc(c._id)}"><td><a class="rowlink" href="${hashFor(c._id)}">${esc(caption(c))}</a><small>${esc(c.caseId)} · ${esc(c.court)}</small></td><td>${esc(lk.label)}</td><td>${stPill(c.status)}${attention(c, lk) ? ' <span class="pill warn">Needs attention</span>' : ''}</td>

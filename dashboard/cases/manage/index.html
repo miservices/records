@@ -404,7 +404,7 @@ function drawResults() {
   const q = LS.q.toLowerCase().trim(), me = nameKey(account.name);
   const l = cases.filter(c => (!LS.status || c.status === LS.status) && (!LS.court || c.court === LS.court) && (!LS.mine || c.judgeUid === account.uid || judgeName(c).split(',').some(j => nameKey(j) === me))
     && (!q || [caption(c), c.caseId, caseAlias(c.caseId), judgeName(c), c.docketSummary, JSON.stringify(c.parties || [])].join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => new Date(b.dates?.lastUpdated || b.dates?.filed || 0) - new Date(a.dates?.lastUpdated || a.dates?.filed || 0));
+    .sort((a, b) => (/closed|disposed/i.test(a.status || '') - /closed|disposed/i.test(b.status || '')) || new Date(b.dates?.lastUpdated || b.dates?.filed || 0) - new Date(a.dates?.lastUpdated || a.dates?.filed || 0));   // open cases first
   const shown = l.slice(0, LS.shown);
   $('ls-res').innerHTML = shown.length ? `<div class="table-scroll"><table><thead><tr><th>Case</th><th>Type</th><th>Judge</th><th>Status</th><th>Last updated</th></tr></thead><tbody>${shown.map(c => `<tr data-open="${esc(c._id)}">
       <td><a class="rowlink" href="${hashFor(c._id)}">${esc(caption(c))}</a><small>${esc(c.caseId)}${scope.length > 1 ? ' · ' + esc(c.court) : ''}</small></td>

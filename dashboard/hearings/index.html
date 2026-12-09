@@ -115,7 +115,7 @@ const stateOf = h => h.result === 'Cancelled' ? 'cancelled' : hv(h.result) ? 'he
 const PILL = { upcoming: ['live', 'Upcoming'], held: ['done', 'Held'], cancelled: ['plain', 'Cancelled'], past: ['warn', 'Awaiting result'] };
 
 /* ── Load ──────────────────────────────────────────────────────────── */
-let all = [], view = 'list', show = 'upcoming', q = '', ym = { y: new Date().getFullYear(), m: new Date().getMonth() }, sel = null, openKey = null;
+let all = [], view = 'list', show = 'all', q = '', ym = { y: new Date().getFullYear(), m: new Date().getMonth() }, sel = null, openKey = null;
 const safe = p => p.catch(() => ({ docs: [] }));
 const [d1, d2] = await Promise.all([safe(getDocs(collection(db, 'cases'))), safe(getDocs(collection(db, 'mscCases')))]);
 [...d1.docs, ...d2.docs].forEach(s => {
@@ -139,7 +139,7 @@ function dayCard(k, l) { return `<section class="card day"><div class="day-h"><h
 function listHtml() {
   const l = shown(); if (!l.length) return `<section class="card"><div class="empty"><strong>${show === 'upcoming' ? 'No upcoming hearings' : 'No hearings found'}</strong><p>${q ? 'Try a different search.' : 'When the court sets a hearing in one of your cases, it appears here and you receive a notice.'}</p></div></section>`;
   const g = {}; l.forEach(x => (g[dayKey(x.when)] = g[dayKey(x.when)] || []).push(x));
-  const keys = Object.keys(g).sort(); if (show === 'past') keys.reverse();
+  const t = dayKey(new Date()), ks = Object.keys(g).sort(), keys = show === 'past' ? ks.reverse() : [...ks.filter(k => k >= t), ...ks.filter(k => k < t).reverse()];   // upcoming days soonest first, then past days newest first
   return keys.map(k => dayCard(k, g[k])).join('');
 }
 function calHtml() {
