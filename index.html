@@ -1,142 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Michigan Records Portal</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f6f8;
-            color: #1a1a1a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Portal | Michigan Courts</title>
+<link rel="icon" type="image/png" href="/images/favicon.png">
 
-        header {
-            background-color: #0e1c32;
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
 
-        header h1 {
-            margin: 0;
-            font-size: 32px;
-        }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-ui,'Public Sans',system-ui,sans-serif);background:#e3e9f2;color:#1b2433;line-height:1.6;font-size:16px}
+a{color:#1f5fae}
+a:focus-visible{outline:3px solid #5b9be0;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+h2,h3{font-family:var(--font-head,Georgia,serif);color:#10264a;font-weight:600;line-height:1.25}
 
-        header p {
-            margin-top: 10px;
-            font-size: 16px;
-            opacity: 0.9;
-        }
+.page-header{background:#10264a;padding:34px 0 40px}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;flex-wrap:wrap}
+.breadcrumb a{color:#9cc4f5;text-decoration:none}
+.breadcrumb a:hover{color:#fff;text-decoration:underline}
+.breadcrumb span{color:#6f87ad}
+.breadcrumb .here{color:#fff}
+.page-header h1{font-family:var(--font-head,Georgia,serif);color:#fff;font-size:36px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.page-header p{color:#c5d3e8;margin-top:10px;max-width:700px}
 
-        main {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
+main{padding:36px 0 72px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}
 
-        .intro {
-            background: white;
-            padding: 30px;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            line-height: 1.6;
-        }
+.panel{background:#fff;border:1px solid #d5dde8;border-radius:4px;padding:32px 40px}
+.panel+.panel{margin-top:24px}
+.panel h2{font-size:26px;margin-bottom:12px}
+.panel>p{color:#2b3548;max-width:62ch;margin-bottom:14px}
 
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
+.features{display:grid;gap:0;margin-top:8px}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 0;border-top:1px solid #e3e9f1}
+.feat:first-child{border-top:0}
+.feat .ico{width:40px;height:40px;border-radius:50%;background:#e6edf6;color:#10264a;display:flex;align-items:center;justify-content:center}
+.feat .ico svg{width:20px;height:20px}
+.feat strong{display:block;color:#10264a;font-size:17px}
+.feat span{color:#33405a;font-size:15.5px}
 
-        .buttons a {
-            text-decoration: none;
-            padding: 14px 22px;
-            border-radius: 4px;
-            font-weight: bold;
-            text-align: center;
-            transition: background-color 0.2s ease;
-        }
+.callout{display:flex;gap:12px;padding:14px 18px;border-radius:4px;margin-top:20px;border-left:4px solid #1f5fae;background:#eaf2fd;color:#17335f}
+.callout svg{width:20px;height:20px;flex-shrink:0;margin-top:3px}
+.callout p{font-size:15px;line-height:1.6;color:inherit}
+.callout a{color:inherit;font-weight:600}
 
-        .btn-primary {
-            background-color: #0e1c32;
-            color: white;
-        }
+/* Sign in card */
+[hidden]{display:none!important}
+.signin{background:#fff;border:1px solid #d5dde8;border-top:4px solid #10264a;border-radius:4px;padding:30px 32px;position:sticky;top:calc(var(--mc-sticky-top,0px) + 20px)}
+.signin h2{font-size:24px}
+.signin .lead{color:#33405a;font-size:15.5px;margin:8px 0 20px}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:16px;padding:13px 18px;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn-primary{background:#10264a;color:#fff;border:2px solid #10264a}
+.btn-primary:hover:not(:disabled){background:#17335f;border-color:#17335f}
+.btn-outline{background:#fff;color:#10264a;border:2px solid #10264a}
+.btn-outline:hover{background:#eef3f9}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:6px}
+.btn-row .btn{width:auto}
+.btn-row .btn-primary{width:100%}
+.or{display:flex;align-items:center;gap:12px;color:#5a667a;font-size:14px;margin:18px 0}
+.or::before,.or::after{content:'';flex:1;height:1px;background:#d5dde8}
+.small{font-size:14px;color:#5a667a;margin-top:18px;line-height:1.55}
+.small a{font-weight:600}
 
-        .btn-primary:hover {
-            background-color: #142a52;
-        }
+.steps-ind{display:flex;align-items:flex-start;margin-bottom:22px}
+.si{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:#5a667a;font-weight:600;min-width:56px}
+.si b{width:30px;height:30px;border-radius:50%;border:2px solid #b9c4d6;background:#fff;color:#5a667a;display:flex;align-items:center;justify-content:center;font-size:14px}
+.si.active b{background:#10264a;border-color:#10264a;color:#fff}
+.si.active{color:#10264a}
+.si.done b{background:#1c7a45;border-color:#1c7a45;color:#fff}
+.si-line{flex:1;height:2px;background:#d5dde8;margin-top:15px}
+.si-line.done{background:#1c7a45}
 
-        .btn-secondary {
-            background-color: #e1e5eb;
-            color: #0e1c32;
-        }
+.field{margin-bottom:16px}
+.field label,.fieldset legend{display:block;font-weight:700;color:#10264a;margin-bottom:4px;font-size:15px}
+.field input[type=email],.field input[type=text]{width:100%;font:inherit;color:#1b2433;background:#fff;border:1px solid #8a97ad;border-radius:4px;padding:10px 12px}
+.field input:focus{outline:3px solid #5b9be0;outline-offset:1px;border-color:#1f5fae}
+.field.invalid input{border-color:#b3261e}
+.field .err{display:none;color:#b3261e;font-size:14px;font-weight:600;margin-top:5px}
+.field.invalid .err{display:block}
+.help{font-size:14px;color:#5a667a;margin:-4px 0 14px}
 
-        .btn-secondary:hover {
-            background-color: #cfd6e0;
-        }
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px;border:0}
+.role{position:relative;display:block;cursor:pointer}
+.role input{position:absolute;opacity:0}
+.role .box{display:block;border:2px solid #b9c4d6;border-radius:4px;padding:14px 12px;text-align:center;background:#fff;height:100%}
+.role .box b{display:block;color:#10264a}
+.role .box span{display:block;font-size:13.5px;color:#5a667a;line-height:1.4;margin-top:2px}
+.role input:checked+.box{border-color:#10264a;background:#eef3f9;box-shadow:inset 0 0 0 1px #10264a}
+.role input:focus-visible+.box{outline:3px solid #5b9be0;outline-offset:2px}
 
-        footer {
-            margin-top: 60px;
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
-            color: #666;
-        }
-    </style>
+.status{display:flex;gap:12px;align-items:flex-start;border-radius:4px;padding:13px 16px;margin-bottom:16px;border-left:4px solid}
+.status strong{display:block;font-size:15px}
+.status p{font-size:14.5px;line-height:1.5;margin:0}
+.status.loading{background:#eaf2fd;border-color:#1f5fae;color:#17335f}
+.status.success{background:#e5f3ea;border-color:#1c7a45;color:#154d2e}
+.status.error{background:#fdf1f0;border-color:#b3261e;color:#7a1b13}
+.status.note{background:#fff6df;border-color:#b7791f;color:#5c3d08}
+.spin{width:18px;height:18px;border:3px solid #b8cdee;border-top-color:#10264a;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+
+.usercard{display:flex;align-items:center;gap:12px;border:1px solid #a5d6a7;background:#e8f5e9;border-radius:4px;padding:12px 14px;margin-bottom:18px}
+.usercard .av{width:38px;height:38px;border-radius:50%;background:#10264a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.usercard b{display:block;color:#154d2e;line-height:1.3}
+.usercard span{font-size:13.5px;color:#2e6b3a}
+
+@media(max-width:960px){
+  .wrap{padding:0 20px}
+  .layout{grid-template-columns:1fr}
+  .signin{position:static;order:-1}
+  .roles{grid-template-columns:1fr}
+  .page-header h1{font-size:29px}
+  .panel{padding:24px 22px}
+}
+.st[hidden]{display:none!important}
+.field input[type=password]{width:100%;font:inherit;color:#1b2433;background:#fff;border:1px solid #8a97ad;border-radius:4px;padding:10px 12px}
+.field input[type=password]:focus{outline:3px solid #5b9be0;outline-offset:1px;border-color:#1f5fae}
+.link{background:none;border:0;font:inherit;color:#1f5fae;text-decoration:underline;cursor:pointer;padding:0}
+.center{text-align:center;margin-top:14px}
+.signin .done{display:flex;gap:10px;align-items:center;color:#154d2e;font-weight:600}
+.signin .done svg{width:22px;height:22px;flex:none}
+.ver{font-size:14px;margin:0 0 6px;color:#5a667a}
+</style>
+<script type="module" src="/assets/js/links.js"></script>
+<style>
+/* Records System design */
+*:not(.spin),*:not(.spin):before,*:not(.spin):after{border-radius:0!important}
+body{font-size:14px;line-height:1.5}
+.ec-bar{background:#10264a;color:#fff;padding:0 20px;border-bottom:3px solid #1f5fae}
+.ec-bar div{max-width:1180px;margin:0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px}
+.ec-bar b{font:600 19px 'Source Serif 4',Georgia,serif}.ec-bar span{color:#9cc4f5;font-size:12.5px}.ec-bar a{margin-left:auto;color:#fff;font-size:13px}
+.page-header{background:#fff;border-bottom:1px solid #aebbd0;padding:12px 0}
+.page-header h1{color:#10264a;font-size:22px}.page-header p{color:#5a667a;margin-top:2px}.breadcrumb{display:none}
+main{padding:20px 0 48px}.layout{grid-template-columns:minmax(0,1fr) 400px;gap:14px}
+.panel,.signin{border-color:#aebbd0;padding:14px 16px}.panel+.panel{margin-top:14px}
+.panel h2,.signin h2{background:#17335f;color:#fff;font:700 13px/1.6 'Public Sans',system-ui,sans-serif;margin:-14px -16px 14px;padding:7px 16px}
+.signin{border-top:1px solid #aebbd0}
+.feat{grid-template-columns:30px 1fr;gap:12px;padding:10px 0}.feat .ico{width:30px;height:30px}.feat .ico svg{width:16px;height:16px}.feat strong{font-size:14px}.feat span{font-size:13.5px}
+.btn{font-size:14px;padding:8px 14px;border-width:1px}.signin .lead,.small{font-size:13px}
+.si b,.usercard .av{border-radius:0}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.ec-bar span{display:none}}
+</style>
 </head>
 <body>
 
-<header>
-    <h1>Michigan Records Portal</h1>
-    <p>Official Access to Public and Government Records</p>
-</header>
+<div class="ec-bar"><div><b>Michigan Courts</b><span>eCourts</span><a href="https://judiciary.migovt.org/">Court website</a></div></div>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
+      <span class="here">Online Portal</span>
+    </div>
+    <h1>Online Portal</h1>
+    <p>Sign in to file documents, follow your cases, and pay fines and fees without visiting the courthouse.</p>
+  </div>
+</div>
 
 <main>
-    <section class="intro">
-        <p>
-            Pursuant to Michigan statutory law, the State of Michigan shall hold and maintain
-            all records concerning its people and all records generated by state and local
-            government entities. These records shall be preserved in electronic form, either
-            through approved in-game governmental systems or, where not applicable, through
-            the official state government website.
-        </p>
+  <div class="wrap layout">
 
-        <p>
-            The State is required to publicize and make available any record not otherwise
-            sealed or restricted by law. This includes, but is not limited to:
-        </p>
-
-        <ul>
-            <li>Court records and case filings</li>
-            <li>Arrest and booking records</li>
-            <li>Criminal and civil case dispositions</li>
-            <li>Warrants, citations, and summonses</li>
-            <li>Licensing, permits, and administrative actions</li>
-            <li>Government agency reports and public notices</li>
-        </ul>
-
-        <p>
-            Records deemed confidential, sealed, expunged, or restricted by judicial or
-            statutory authority shall not be displayed through this portal. Unauthorized
-            use or misuse of record information may be subject to penalties under applicable
-            law.
-        </p>
-
-        <div class="buttons">
-            <a href="https://miservices.github.io/records/view" class="btn-primary">View Records</a>
-            <a href="https://miservices.github.io/records/learn" class="btn-secondary">Learn More</a>
-            <a href="https://miservices.github.io/records/faq" class="btn-secondary">FAQ</a>
+    <div>
+      <div class="panel">
+        <h2>What you can do in the portal</h2>
+        <div class="features">
+          <div class="feat">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+            <div><strong>Your cases</strong><span>See the cases you're a party to, track hearing dates, and check each case's status.</span></div>
+          </div>
+          <div class="feat">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></div>
+            <div><strong>File documents</strong><span>Submit filings to the clerk's office electronically. All filings are made through the portal right now.</span></div>
+          </div>
+          <div class="feat">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+            <div><strong>Fines and fees</strong><span>Pay court fines, costs, and other fees online.</span></div>
+          </div>
         </div>
-    </section>
+        <div class="callout">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.5h.01"/></svg>
+          <p><strong>You don't need an account to look up a case.</strong> Public case records are available through the <a href="https://judiciary.migovt.org/case-search/">case search</a> and the <a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court case search</a>.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Before you file</h2>
+        <p>Check the <a href="https://judiciary.migovt.org/forms-and-filing/information/">filing information</a> for file formats, page limits, and fees, and find the form you need in the <a href="https://judiciary.migovt.org/forms-and-filing/forms/">court forms</a> list. If you don't have a lawyer, start with <a href="https://judiciary.migovt.org/self-help/">Self Help</a>.</p>
+      </div>
+    </div>
+
+    <aside class="signin" id="signin" aria-live="polite">
+
+      <!-- Checking for an existing session -->
+      <div class="st" id="st-check">
+        <h2>Online Portal</h2>
+        <p class="lead">Checking whether you're already signed in.</p>
+        <div class="status loading" role="status"><div class="spin"></div><div><strong>One moment…</strong><p>Looking for your session.</p></div></div>
+      </div>
+
+      <!-- Start: one button for everyone -->
+      <div class="st" id="st-start" hidden>
+        <h2>Sign in or create your account</h2>
+        <p class="lead">The portal uses your MiGOVT account to confirm who you are. Continue with MiGOVT and you'll come right back here. If this is your first visit, your portal account is set up for you automatically.</p>
+        <div class="status error" id="start-error" hidden role="alert"><div><strong id="start-error-t">Sign-in failed</strong><p id="start-error-m"></p></div></div>
+        <button class="btn btn-primary" id="go" type="button">Continue with MiGOVT</button>
+        <div class="or">or</div>
+        <a class="btn btn-outline" id="mk" href="https://migovt.org/signup/">Create a MiGOVT account</a>
+        <p class="small">You need a MiGOVT account first. It takes a few minutes. Need help? Visit <a href="https://judiciary.migovt.org/self-help/">Self Help</a>.</p>
+      </div>
+
+      <!-- Working: signing in or setting up -->
+      <div class="st" id="st-work" hidden>
+        <h2 id="w-title">Signing you in</h2>
+        <div class="usercard" id="w-card" hidden><div class="av" id="w-av" aria-hidden="true"></div><div><b id="w-name"></b><span id="w-sub"></span></div></div>
+        <div class="status loading" id="w-load" role="status"><div class="spin"></div><div><strong id="w-t">Checking your account…</strong><p id="w-m">Looking you up in the portal.</p></div></div>
+        <div class="done" id="w-ok" hidden role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Signed in. Taking you to your dashboard…</span></div>
+      </div>
+
+      <!-- Password was changed in Settings, so the automatic sign-in no longer works -->
+      <div class="st" id="st-pass" hidden>
+        <h2>Enter your password</h2>
+        <p class="lead" id="p-lead">You changed your portal password, so enter it to continue.</p>
+        <div class="status error" id="p-error" hidden role="alert"><div><strong>That didn't work</strong><p id="p-error-m"></p></div></div>
+        <form id="p-form" novalidate>
+          <div class="field" id="p-w"><label for="p-pw">Portal password</label><input type="password" id="p-pw" autocomplete="current-password"><div class="err">Enter your password.</div></div>
+          <button class="btn btn-primary" id="p-btn" type="submit">Continue</button>
+        </form>
+        <p class="center small"><button class="link" type="button" id="p-back">Start over with MiGOVT</button></p>
+      </div>
+
+      <!-- Only shown if the bar registry could not be checked automatically -->
+      <div class="st" id="st-bar" hidden>
+        <h2>Are you an attorney?</h2>
+        <p class="lead">We couldn't check the State Bar registry automatically. If you're a licensed attorney, enter your bar number. Otherwise continue as a public user.</p>
+        <div class="status error" id="b-error" hidden role="alert"><div><strong>Verification failed</strong><p id="b-error-m"></p></div></div>
+        <div class="field" id="b-w"><label for="b-num">Michigan bar number</label><input type="text" id="b-num" placeholder="Example: P12345" autocomplete="off"><div class="err">Enter your bar number.</div></div>
+        <button class="btn btn-primary" id="b-verify" type="button">Verify and continue</button>
+        <div class="or">or</div>
+        <button class="btn btn-outline" id="b-public" type="button">Continue as a public user</button>
+      </div>
+
+      <!-- Something went wrong -->
+      <div class="st" id="st-err" hidden>
+        <h2>We couldn't finish</h2>
+        <div class="status error" role="alert"><div><strong id="e-t">Sign-in failed</strong><p id="e-m">Something went wrong. Please try again.</p></div></div>
+        <button class="btn btn-primary" id="e-retry" type="button">Try again with MiGOVT</button>
+      </div>
+
+    </aside>
+
+  </div>
 </main>
 
-<footer>
-   <strong>IMPORTANT NOTICE</strong><br>
-   This website is not affiliated with, endorsed by, or representative of the real State of Michigan or any real government agency.
-</footer>
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut }
+    from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, query, collection, where, getDocs, limit, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+  const app  = getApps().length ? getApp() : initializeApp({
+    apiKey:            "AIzaSyA8sUFIq81cs6uQvqduardpGJ4R2DxO8NQ",
+    authDomain:        "micourt-dada6.firebaseapp.com",
+    projectId:         "micourt-dada6",
+    storageBucket:     "micourt-dada6.firebasestorage.app",
+    messagingSenderId: "1013564619997",
+    appId:             "1:1013564619997:web:8f259dab457915758f6f34"
+  });
+  const auth = getAuth(app), db = getFirestore(app);
+  await setPersistence(auth, browserLocalPersistence).catch(() => {});   // the dashboard shares this session
+
+  const DASHBOARD = '/dashboard/';
+  const THIS_URL  = location.origin + location.pathname;
+  const SITE_NAME = 'Michigan Courts Online Portal';
+  const q = new URLSearchParams({ redirect_uri: THIS_URL, site_name: SITE_NAME }).toString();
+  const $ = id => document.getElementById(id);
+  const STATES = ['check', 'start', 'work', 'pass', 'bar', 'err'];
+  const setState = s => { STATES.forEach(k => { $('st-' + k).hidden = k !== s; }); const h = $('st-' + s).querySelector('h2'); };
+  const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const goMigovt = () => { location.href = 'https://migovt.org/login/?' + q; };
+  $('mk').href = 'https://migovt.org/signup/?' + q;
+  $('go').onclick = goMigovt; $('e-retry').onclick = goMigovt; $('p-back').onclick = async () => { await signOut(auth).catch(() => {}); goMigovt(); };
+
+  let ident = null, pending = null;     // ident: who MiGOVT says this is. pending: { email, bar } while asking for a password
+
+  const work = (title, msg, sub) => {
+    setState('work'); $('w-title').textContent = title; $('w-t').textContent = title; $('w-m').textContent = msg;
+    $('w-load').hidden = false; $('w-ok').hidden = true;
+    if (ident) { $('w-card').hidden = false; $('w-av').textContent = initials(ident.name); $('w-name').textContent = ident.name; $('w-sub').textContent = sub || 'Verified by MiGOVT'; }
+  };
+  const done = () => { setState('work'); $('w-title').textContent = 'Welcome'; $('w-load').hidden = true; $('w-ok').hidden = false; setTimeout(() => location.replace(DASHBOARD), 500); };
+  const fail = (title, msg, err) => { if (err) console.error(err); $('e-t').textContent = title; $('e-m').textContent = msg; setState('err'); };
+  const badCred = e => ['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials'].includes(e?.code);
+  const hasAccount = async uid => { try { return (await getDoc(doc(db, 'accounts', uid))).exists(); } catch { return false; } };
+
+  /* ---------- an existing portal account ---------- */
+  async function findAccount(pin) {
+    try {
+      const s = await getDocs(query(collection(db, 'accounts'), where('mipassPin', '==', String(pin)), limit(1)));
+      if (!s.empty) { const d = s.docs[0].data(); return { email: d.email, name: d.name, role: d.role }; }
+    } catch (e) { console.warn('Account lookup failed', e); }
+    return null;
+  }
+  async function signInExisting(a) {
+    work('Signing you in', 'Confirming your account.', a.role ? 'Role: ' + a.role : '');
+    try { await signInWithEmailAndPassword(auth, a.email, ident.pin); await auth.authStateReady(); done(); }
+    catch (e) {
+      if (badCred(e)) { pending = { email: a.email, bar: null }; $('p-lead').textContent = 'Welcome back, ' + (a.name || ident.name) + '. You changed your portal password, so enter it to continue.'; showPassword(); }
+      else if (e?.code === 'auth/too-many-requests') fail('Too many attempts', 'Wait a few minutes, then try again.', e);
+      else fail('We could not sign you in', 'Check your connection and try again.', e);
+    }
+  }
+  function showPassword(msg) { setState('pass'); $('p-w').classList.remove('invalid'); $('p-error').hidden = !msg; if (msg) $('p-error-m').textContent = msg; $('p-pw').value = ''; $('p-pw').focus(); }
+  $('p-form').addEventListener('submit', async e => {
+    e.preventDefault(); const pw = $('p-pw').value;
+    if (!pw) { $('p-w').classList.add('invalid'); return; }
+    $('p-btn').disabled = true;
+    try {
+      const cred = await signInWithEmailAndPassword(auth, pending.email, pw);
+      if (!(await hasAccount(cred.user.uid))) await writeAccount(cred.user.uid, pending.email, pending.bar);
+      await auth.authStateReady(); done();
+    } catch (er) { showPassword(badCred(er) ? 'That password is not correct.' : er?.code === 'auth/too-many-requests' ? 'Too many attempts. Wait a few minutes and try again.' : 'We could not sign you in. Try again.'); }
+    $('p-btn').disabled = false;
+  });
+
+  /* ---------- a new portal account ---------- */
+  async function findBar(pin) {   // returns the registry record, null if none, or throws if the registry cannot be searched
+    const vals = [String(pin)]; if (/^\d+$/.test(pin)) vals.push(Number(pin));
+    const s = await getDocs(query(collection(db, 'sbm'), where('pin', 'in', vals), limit(1)));
+    if (s.empty) return null; const d = s.docs[0].data();
+    return { barNumber: s.docs[0].id, name: d.name || ident.name, role: d.role || 'Bar Member', status: d.status || 'Unknown' };
+  }
+  async function writeAccount(uid, email, bar) {
+    await setDoc(doc(db, 'accounts', uid), {
+      name: bar ? bar.name : ident.name, email, role: bar ? bar.role : 'Public User', pin: ident.pin, dob: ident.dob || null,
+      barNumber: bar ? bar.barNumber : null, barStatus: bar ? bar.status : null,
+      createdAt: serverTimestamp(), lastLogin: serverTimestamp(), timezone: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; } })(), autoTimezone: true, autoSummons: true, mipassPin: ident.pin, robloxUser: ident.roblox || null
+    });
+  }
+  async function createNew() {
+    work('Setting up your account', 'Checking the State Bar registry.', 'New to the portal');
+    let bar = null;
+    try { bar = await findBar(ident.pin); }
+    catch (e) { console.warn('Bar registry not searchable', e); setState('bar'); return; }
+    return createAccount(bar);
+  }
+  async function createAccount(bar) {
+    work('Setting up your account', 'Creating your portal account.', bar ? 'Attorney, Bar No. ' + bar.barNumber : 'New to the portal');
+    const email = ident.email || (ident.pin + '@users.migovt.org');   // MiGOVT normally sends the email on file; this only covers an account that has none
+    let cred;
+    try { cred = await createUserWithEmailAndPassword(auth, email, ident.pin); }
+    catch (e) {
+      if (e?.code === 'auth/email-already-in-use') {
+        try { cred = await signInWithEmailAndPassword(auth, email, ident.pin); }
+        catch (e2) { if (badCred(e2)) { pending = { email, bar }; $('p-lead').textContent = 'An account already exists for ' + email + '. Enter its password to continue.'; return showPassword(); } return fail('We could not sign you in', 'Check your connection and try again.', e2); }
+      } else return fail('We could not create your account', e?.code === 'auth/weak-password' ? 'Your PIN is too short to use as a sign-in. Contact the clerk’s office.' : 'Check your connection and try again.', e);
+    }
+    try { if (!(await hasAccount(cred.user.uid))) await writeAccount(cred.user.uid, email, bar); await auth.authStateReady(); done(); }
+    catch (e) { fail('We could not save your profile', e?.code === 'permission-denied' ? 'The portal could not save your account. Contact the clerk’s office. (permission-denied)' : 'Check your connection and try again.', e); }
+  }
+  $('b-public').onclick = () => createAccount(null);
+  $('b-verify').onclick = async () => {
+    const num = $('b-num').value.trim().toUpperCase(); $('b-error').hidden = true; $('b-w').classList.toggle('invalid', !num); if (!num) return;
+    $('b-verify').disabled = true;
+    try {
+      const s = await getDoc(doc(db, 'sbm', num));
+      if (!s.exists()) throw new Error('Bar number "' + num + '" was not found in the State Bar of Michigan member registry.');
+      const d = s.data(); if (String(d.pin) !== String(ident.pin)) throw new Error('This bar number is registered to a different identity. Your MiGOVT PIN does not match the record on file.');
+      await createAccount({ barNumber: num, name: d.name || ident.name, role: d.role || 'Bar Member', status: d.status || 'Unknown' });
+    } catch (e) { $('b-error-m').textContent = e.message || 'Lookup failed.'; $('b-error').hidden = false; }
+    $('b-verify').disabled = false;
+  };
+
+  /* ---------- on load ---------- */
+  async function start() {
+    const p = new URLSearchParams(location.search), pin = p.get('mipass_pin'), name = p.get('mipass_name');
+    if (pin && name) {                                   // coming back from MiGOVT
+      history.replaceState({}, '', location.pathname);   // keep the PIN out of the address bar
+      ident = { pin: String(pin).trim(), name: name.trim(), dob: p.get('mipass_dob') || null, roblox: p.get('mipass_user') || null, email: (p.get('mipass_email') || '').trim().toLowerCase() };
+      work('Signing you in', 'Looking you up in the portal.');
+      const a = await findAccount(ident.pin);
+      return a ? signInExisting(a) : createNew();
+    }
+    await auth.authStateReady();                         // already signed in? go straight to the dashboard
+    if (auth.currentUser) { if (await hasAccount(auth.currentUser.uid)) { location.replace(DASHBOARD); return; } await signOut(auth).catch(() => {}); }
+    setState('start');
+  }
+  start().catch(e => fail('Something went wrong', 'Please try again.', e));
+</script>
 </body>
 </html>

@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Management | Online Portal</title>
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/dashboard.css?v=6">
+<style>
+.m{color:var(--muted);font-weight:400}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:center}.tools .in{flex:1;min-width:220px;width:auto}.tools select.in{flex:0 0 auto;min-width:0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--navy);white-space:nowrap}.chk input{width:18px;height:18px}
+.rowlink{text-decoration:none;color:var(--navy);font-weight:600}.rowlink:hover{text-decoration:underline}
+tr[data-open]{cursor:pointer}
+.more{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;color:var(--muted)}
+
+.ch{padding:24px 28px}.pills{display:flex;gap:8px;flex-wrap:wrap}
+.ch-title{font-size:27px;margin:10px 0 2px}.ch-num{color:var(--muted)}.ch-num b{color:var(--text);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 28px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--muted)}.facts dd{font-weight:600;overflow-wrap:anywhere}
+.al{border-left:4px solid;border-radius:4px;padding:11px 16px;margin-bottom:8px}
+.al.hi{border-color:#b3261e;background:#fdf1f0;color:#7a1b13}.al.med{border-color:#b7791f;background:#fdf6e7;color:#6e4a10}.al.low{border-color:var(--blue);background:#eaf2fc;color:#17335f}
+.alerts{margin-bottom:16px}
+.ok-bar{border-left:4px solid #2f7d4f;background:#eaf6ef;color:#154d2e;border-radius:4px;padding:11px 16px;margin-bottom:16px;font-weight:600}
+
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
+.dside{position:sticky;top:88px}.dside .btn{display:block;width:100%;text-align:center;margin-bottom:8px}.dside hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.dside h4{font-family:var(--font-head);color:var(--navy);font-size:15px;margin:2px 0 10px}
+@media(max-width:1000px){.dgrid{grid-template-columns:1fr}.dside{position:static}}
+
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.bar .in{flex:1;min-width:200px;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:inherit;font-weight:600;font-size:14px;padding:6px 14px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ent{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:15px 22px;border-top:1px solid #e3e9f1}.ent:first-child{border-top:0}
+.en{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600;padding-top:2px}
+.em{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px;color:var(--muted);font-size:14px}
+.edsc{font-weight:600}.struck .edsc{text-decoration:line-through;color:var(--muted)}.ecm{color:var(--muted);font-size:14.5px;margin-top:2px}
+.ea{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.ent{grid-template-columns:1fr}.ea{justify-content:flex-start}}
+
+.tk{border:1px solid var(--line);border-left:4px solid #b7791f;border-radius:4px;padding:14px 16px;margin-bottom:10px;background:#fff}.tk.done{border-left-color:#9aa8bd;background:#f8fafd}
+.tk-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.tk.done .tk-top{margin-bottom:0}
+details.fold>summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0;margin-bottom:6px}
+.hrow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 22px;border-top:1px solid #e3e9f1}.hrow:first-child{border-top:0}
+.hdate{text-align:center;border:1px solid var(--line);border-radius:4px;background:#f8fafd;padding:6px 0;align-self:start}
+.hdate small{font-size:12px;text-transform:uppercase;letter-spacing:.05em}.hdate b{display:block;font-family:var(--font-head);font-size:24px;line-height:1.1;color:var(--navy)}
+.hdate span{display:block;font-size:12px;color:var(--muted)}
+.hh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.grp{font-family:var(--font-head);color:var(--navy);font-size:17px;padding:14px 22px 6px;background:#f4f7fb;border-top:1px solid #e3e9f1}.grp:first-child{border-top:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 22px;margin-top:12px}.kv dt{font-size:13px;color:var(--muted)}.kv dd{font-weight:600;overflow-wrap:anywhere}
+.item{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:12px;background:#fff}
+.ih{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.ih h4{font-family:var(--font-head);font-size:18px;color:var(--navy)}
+.sec-add{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.note{padding:12px 0;border-top:1px solid #eef2f7}.note:first-child{border-top:0}
+.tl{list-style:none;margin-left:8px;border-left:2px solid var(--line)}.tl li{padding:0 0 16px 20px;position:relative}.tl li:before{content:'';position:absolute;left:-7px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.cols3 .f{margin-bottom:16px}
+.arow{display:grid;grid-template-columns:1fr 170px auto;gap:10px;margin-bottom:10px;align-items:center}
+@media(max-width:700px){.cols3{grid-template-columns:1fr}.arow{grid-template-columns:1fr}}
+.fin3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.fin3 div{background:#f4f7fb;border-radius:4px;padding:12px 16px}.fin3 span{display:block;font-size:13px;color:var(--muted)}.fin3 b{font-family:var(--font-head);font-size:22px;color:var(--navy)}
+
+dialog{border:0;padding:0;border-radius:6px;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 48px);box-shadow:0 24px 60px rgba(9,22,40,.35);color:var(--text);font:inherit;overflow:hidden;margin:auto}
+dialog[open]{display:flex;flex-direction:column}dialog.wide{width:min(820px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(9,22,40,.55)}
+dialog>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:#f4f7fb}
+dialog>header h3{font-size:19px}
+.x{font:inherit;font-size:22px;line-height:1;width:36px;height:36px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;color:var(--navy)}.x:hover{background:#eef3f9}
+#dlg-b{padding:20px 22px 6px;overflow:auto}#dlg-e{padding:0 22px 14px}#dlg-e .alert{margin:0}
+dialog>footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#f4f7fb}
+#dlg-b p{margin-bottom:12px}.quote{background:#f4f7fb;border-radius:4px;padding:10px 14px;margin-bottom:16px;color:var(--navy)}
+</style>
+<style>
+/* Records-system theme. Same palette as dashboard.css, square edges, dense layout. */
+:root{--mid:#17335f;--rule:#aebbd0;--soft:#eef3f9}
+*,*:before,*:after,dialog{border-radius:0!important}
+.spin,.spin-sm{border-radius:50%!important}
+body{font-size:14px;line-height:1.45}
+.sidebar{width:220px}.main{margin-left:220px}
+.sb-nav a{padding:8px 12px;font-size:13.5px}.sb-label{padding-top:14px;font-size:11px}
+.topbar{height:48px;padding:0 18px}.topbar-page-title{font-size:16px}.topbar-eyebrow{display:none}
+.page-body{padding:0 18px 40px}
+.page-head{align-items:center;margin:0 0 10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.page-head h2{display:none}.page-head p{margin:0;font-size:12.5px}
+.m{color:var(--muted);font-weight:400}.mt{margin-top:10px}.nw{white-space:nowrap}
+small{font-size:12.5px}
+
+/* controls */
+.btn{font-size:13px;font-weight:600;padding:5px 12px;border-width:1px;line-height:1.5}
+.btn.outline{border-color:var(--rule)}.btn.sm{padding:2px 9px;font-size:12.5px}
+.btn.good{background:#2f7d4f;border-color:#2f7d4f;color:#fff}.btn.good:hover{background:#25643f}
+.btn.danger{background:#fff;border-color:#b3261e;color:#b3261e}.btn.danger:hover{background:#fdf1f0}
+.btn:disabled{opacity:.6;cursor:default}
+.in,.f input,.f select,.f textarea{font:inherit;color:var(--text);width:100%;border:1px solid var(--rule);background:#fff;padding:5px 9px}
+.f textarea{min-height:64px;resize:vertical}
+.in:focus,.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-weight:700;color:var(--navy);font-size:12.5px;margin-bottom:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.f input.vh,.vh{position:absolute;opacity:0;width:1px;height:1px}
+.f .opt input[type],.opt input[type]{width:16px;height:16px;flex:0 0 auto;padding:0;margin:2px 0 0}
+.vis{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* status markers instead of pills */
+.pill{padding:0;background:none!important;color:var(--text);font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill:before{content:'';display:inline-block;width:8px;height:8px;margin-right:5px;background:#8b97aa}
+.pill.live:before,.pill.mid:before{background:var(--blue)}.pill.done:before{background:#2f7d4f}.pill.warn:before{background:#b7791f}.pill.bad:before{background:#b3261e}
+.pill.bad{color:#8f1f18}.pills{display:inline-flex;gap:10px;flex-wrap:wrap}
+
+/* panels */
+.card{padding:12px;margin-bottom:12px;border-color:var(--rule)}.card.flush{padding:0}
+.card>header{background:var(--mid);margin:-12px -12px 12px;padding:5px 12px;align-items:center;min-height:36px;flex-wrap:wrap}
+.card.flush>header{margin:0}
+.card>header h3{color:#fff;font:700 13px var(--font-ui)}
+.card>header .m,.card>header small{color:#b9d2f5}
+.card>header a.btn{font-size:12.5px}
+.card>header .pill{color:#fff}
+table{font-size:13.5px}th{font-size:12px;padding:6px 10px;border-bottom:1px solid var(--rule)}td{padding:6px 10px}
+tbody tr:nth-child(even) td{background:#f8fafd}tbody tr:hover td{background:var(--soft)}
+td small{font-size:12px}
+.card:not(.flush) .table-scroll{margin:0 -12px -12px}
+.card:not(.flush) .table-scroll+*{margin-top:22px}
+.empty{padding:14px 8px}.card.flush .empty{padding:24px}
+
+/* field grids: label over value. Every row fills the width; each cell's share follows its content (see fitGrids). */
+.grid{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);border-bottom:0;margin:0}
+.grid>div{flex:1 1 200px;min-width:0;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.grid>div.end{border-right:0}
+.grid>i{flex:0 0 100%;height:0}
+.grid dt{background:var(--soft);color:var(--navy);font-weight:700;font-size:11px;padding:2px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid dd{padding:4px 9px;font-weight:500;overflow-wrap:anywhere}
+.grid.in-card{margin-top:8px}
+.grid.head{border-top:0}
+
+/* case header */
+.chead{background:var(--navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chead h3{color:#fff;font-size:20px}.chead div div{color:#b9d2f5;font-size:12.5px}
+.toolbar{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);border-top:0;margin:10px 0 12px;border-top:1px solid var(--rule)}
+.tgroup{flex:1 0 auto;padding:5px 10px 7px;border-right:1px solid var(--line)}
+.tgroup>span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+
+/* case flags */
+.flags{border:1px solid var(--rule);background:#fff;margin-bottom:12px}
+.flags>div{display:grid;grid-template-columns:86px minmax(0,1fr);border-bottom:1px solid var(--line)}.flags>div:last-child{border-bottom:0}
+.flags i{font-style:normal;font-weight:700;font-size:12px;padding:5px 9px}
+.flags span{padding:5px 10px}
+.flags .hi i{background:#b3261e;color:#fff}.flags .med i{background:#f6e3bb;color:#5c3d08}.flags .low i{background:#dbe8fa;color:#17335f}
+.ok-bar,.alert{padding:8px 12px;margin-bottom:10px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:3px solid var(--mid)}
+.tabs button{font:inherit;font-weight:600;font-size:13px;color:var(--navy);background:#cfd9e9;border:1px solid var(--rule);border-bottom:0;padding:6px 14px;cursor:pointer}
+.tabs button.on{background:var(--mid);border-color:var(--mid);color:#fff}
+.tabs i{font-style:normal;font-weight:500;margin-left:5px;opacity:.75}
+.tabbody{padding-top:12px}
+
+/* section bars, docket, hearings, items */
+.sec-add{justify-content:flex-end;background:#fff;border:1px solid var(--rule);padding:5px 8px;margin-bottom:12px;gap:6px}.sec-add .m{margin-right:auto}
+.bar{background:#fff;border:1px solid var(--rule);padding:5px 8px;margin-bottom:0;border-bottom:0;gap:6px}
+.chips{gap:0}.chips button{padding:3px 12px;font-size:12.5px;border-color:var(--rule);margin-left:-1px}
+tr.struck .edsc{text-decoration:line-through;color:var(--muted)}.edsc{font-weight:600}.ecm{font-size:12.5px;color:var(--muted)}
+td.tight{width:1%;white-space:nowrap}
+tr.grp-row td{background:var(--soft)!important;color:var(--navy);font-weight:700;font-size:12px}
+.item{padding:0;border-color:var(--rule);margin-bottom:12px}.item:last-child{margin-bottom:0}
+.item>.ih{background:var(--soft);border-bottom:1px solid var(--rule);padding:6px 10px;align-items:center}
+.item>.ih h4{font:700 14px var(--font-ui)}.item>.grid{border-top:0;border-left:0}
+.item>p,.item>ul,.item>div.mt,.item>small{padding:0 10px;margin:8px 0!important}.item>ul{margin-left:20px!important}
+.item>.acts{padding:0 10px 8px}
+.fin3{gap:0;border:1px solid var(--rule);margin-bottom:12px}.fin3 div{border-right:1px solid var(--rule);padding:6px 12px}.fin3 div:last-child{border:0}.fin3 b{font-size:18px}
+details.fold>summary{font-size:12.5px;margin:0}
+.note{padding:7px 0}
+.quote{padding:8px 12px;margin-bottom:10px;border-left:4px solid var(--mid);background:var(--soft)}
+
+/* search screen */
+.stats{gap:0;border:1px solid var(--rule);background:#fff;margin-bottom:10px}
+.stat{border:0;border-right:1px solid var(--rule);padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.stat:last-child{border-right:0}
+.stat b{font-size:20px}.stat.alert-stat{box-shadow:inset 4px 0 #b7791f}
+.tools{background:#fff;border:1px solid var(--rule);padding:8px;gap:8px;margin-bottom:0;border-bottom:0}
+.tools .in{width:auto}.tools select.in{width:auto}.bar .in{width:auto}
+.item>.ih>.acts{padding:0}.sec-add{justify-content:flex-end}
+.rowlink{font-weight:700}
+/* forms: dates and amounts stay short, text fields take the room */
+#dlg-b .cols,#dlg-b .cols3{display:flex;flex-wrap:wrap;gap:0 14px}
+#dlg-b .cols>*,#dlg-b .cols3>*{flex:1 1 220px;min-width:0}
+#dlg-b .cols>div:empty,#dlg-b .cols3>div:empty{display:none}
+#dlg-b .cols>.f:has(>input[type=date],>input[type=number]),#dlg-b .cols3>.f:has(>input[type=date]){flex:1 1 160px}
+#dlg-b .cols>.f:has(>input[type=text]){flex:2 1 220px}
+.f input[type=date]{max-width:100%}
+.arow{grid-template-columns:1fr 130px auto}
+/* totals and counts only as wide as they are */
+.fin3{display:flex;flex-wrap:wrap}.fin3 div{flex:1 1 130px}
+.fin3+.item,.fin3+.empty{clear:both}
+.stats{display:flex;flex-wrap:wrap}.stat{flex:1 1 180px}
+.tools{display:flex}.stats+*{clear:both}.more{margin-bottom:12px}
+
+/* dialogs */
+dialog{border:1px solid var(--navy)}
+dialog>header{background:var(--navy);padding:7px 8px 7px 14px}dialog>header h3{color:#fff;font:700 14px var(--font-ui)}
+.x{width:28px;height:28px;font-size:18px}
+#dlg-b{padding:14px 14px 4px}#dlg-e{padding:0 14px 10px}dialog>footer{padding:8px 14px;border-top-color:var(--rule)}
+#dlg-b h4{font-size:13px;color:var(--navy);border-bottom:1px solid var(--rule);margin:6px 0 10px}
+.arow{display:grid;grid-template-columns:1fr 170px auto;gap:8px;margin-bottom:8px}
+
+@media(max-width:960px){.main{margin-left:0}.sidebar{width:264px}}
+@media(max-width:700px){.cols3,.arow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+.page-head:has(p:empty):has(#page-action:empty){display:none}
+.page-body{padding-top:12px}
+.card>header .btn:not(.outline):not(.danger):not(.good){background:#fff;border-color:#fff;color:var(--navy)}
+.card>header+.table-scroll{margin-top:-12px!important}
+.card:not(.flush)>.empty{padding:2px 0;text-align:left;font-size:13px}.card:not(.flush)>.empty strong{display:inline;font-size:13px;margin-right:8px}.card:not(.flush)>.empty p{display:inline}
+.flags span{padding:3px 10px}.flags i{padding:3px 9px}
+</style>
+<script type="module" src="/assets/js/links.js"></script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar-root" aria-label="Portal navigation"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-root"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><span class="topbar-eyebrow">Online Portal</span><span class="topbar-page-title" id="topbar-title">Case Management</span></div>
+    </div>
+    <div class="topbar-right"><span class="topbar-date" id="topbar-date"></span><div class="notif-wrap" id="notif-root"></div></div>
+  </header>
+  <main class="page-body">
+    <div class="page-head"><div><h2 id="page-title">Case Management</h2><p id="page-subtitle"></p></div><div id="page-action"></div></div>
+    <div id="page-body"><div class="loading-inline"><span class="spin-sm"></span>Loading…</div></div>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <header><h3 id="dlg-t"></h3><button class="x" type="button" aria-label="Close" data-close>×</button></header>
+  <div id="dlg-b"></div><div id="dlg-e"></div>
+  <footer id="dlg-f"></footer>
+</dialog>
+<div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
+
+<script type="module">
+const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
+import { boot, db, app, $, esc, has, STAFF, SUPREME, scopeOf, colFor, reserveFilingNumber, logAction, DISTRICT_COURT, SUPREME_COURT } from '/assets/js/portal-shell.js?v=9';
+import * as F from '/assets/js/finance.js?v=1';
+import { collection, getDocs, getDoc, doc, query, where, updateDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getStorage, ref as sRef, uploadBytes, getDownloadURL, getBytes } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+
+const { account, role } = await boot({ id: 'mcases', title: 'Case Management', subtitle: 'Find a case to manage its docket, parties, hearings, orders, and financials.' });
+const root = $('page-body');
+if (!has(STAFF, role)) root.innerHTML = '<section class="card"><div class="empty"><strong>Court staff only</strong><p>Case Management is limited to clerks, judicial officers, and court staff. Contact your court administrator if you need access.</p></div></section>';
+else await main();
+
+async function main() {
+/* ── Roles & constants ──────────────────────────────────────────────── */
+const JD = ['Magistrate', 'Judge', 'Chief Judge'], JS = ['Justice', 'Chief Justice'], JUDICIAL = [...JD, ...JS];
+const scope = scopeOf(role), storage = getStorage(app), isJudicial = has(JUDICIAL, role);
+// The Supreme Court has superintending control: its staff can open and manage any district court case, but those cases are not listed unless they look one up.
+const superior = has(SUPREME, role), reach = superior ? [DISTRICT_COURT, SUPREME_COURT] : scope, isChief = has(['Chief Judge', 'Chief Justice'], role);
+const STATUSES = ['Open', 'Mediation', 'Deferred', 'Disposed', 'Closed'];
+const hashFor = id => '#' + encodeURIComponent(id);
+const FILE_MANAGE = 'https://ecourts.migovt.org/file/manage/';
+
+/* ── Formatting ─────────────────────────────────────────────────────── */
+const hv = v => v !== undefined && v !== null && String(v).trim() !== '';
+const parse = s => { const d = new Date(s); return isNaN(d) ? null : d; };
+const dateOnly = d => d.getUTCHours() === 0 && d.getUTCMinutes() === 0 && d.getUTCSeconds() === 0 && d.getUTCMilliseconds() === 0;   // older records stored dates at UTC midnight
+const fmtDate = s => { if (!hv(s)) return ''; const d = parse(s); return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', ...(dateOnly(d) ? { timeZone: 'UTC' } : {}) }) : String(s); };
+const fmtDT = s => { if (!hv(s)) return ''; const d = parse(s); return d ? d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : String(s); };
+const fmtTime = s => { const d = hv(s) && parse(s); return d ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''; };
+const money = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ago = s => { if (!s) return '—'; const m = Math.floor((Date.now() - new Date(s)) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : Math.floor(m / 1440) + 'd ago'; };
+const p2 = n => String(n).padStart(2, '0');
+const inDate = s => { const d = parse(s); if (!d) return ''; return dateOnly(d) ? d.toISOString().slice(0, 10) : `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+const inDT = s => { const d = parse(s); return d ? `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}` : ''; };
+const isoDate = v => v ? new Date(v + 'T12:00:00').toISOString() : null;   // date-only values are stored at local noon so they never slip a day
+const isoDT = v => v ? new Date(v).toISOString() : null;
+const now = () => new Date().toISOString();
+const nameKey = n => { const t = String(n || '').toLowerCase().replace(/^hon\.?\s+/, '').replace(/[.,]/g, '').trim().split(/\s+/); return t.length ? t[0] + ' ' + t[t.length - 1] : ''; };
+const stripSuffix = t => String(t || '').replace(/\s*[-–—]+\s*needs review\s*$/i, '').trim();
+const stPill = s => { const t = String(s || '').toLowerCase(); return `<span class="pill ${/closed|disposed/.test(t) ? 'plain' : /pending|deferred/.test(t) ? 'warn' : t === 'mediation' ? 'mid' : 'live'}">${esc(s || 'No status')}</span>`; };
+const empty = (t, p) => `<div class="empty"><strong>${esc(t)}</strong>${p ? `<p>${esc(p)}</p>` : ''}</div>`;
+// Field width follows what the field is expected to hold, and widens further if the actual value is long.
+const SIZE = { xs: ['Status', 'Sealed', 'Courtroom', 'Upcoming', 'Docket', 'Balance due', 'Michigan PIN', 'Paid', 'Interest', 'Days suspended', 'Receipt number', 'Enhanced penalty', 'Deferred adjudication', 'License status'],
+  s: ['Case type', 'Date filed', 'Last updated', 'Assigned', 'Date closed', 'Date of birth', 'Date served', 'Answer date', 'Response date', 'Entered', 'Effective', 'Order date', 'Date posted', 'Closed or released', 'Disposition date', 'Arraignment', 'Preliminary exam', 'Sentence date', 'Referred', 'Due', 'Response due', 'Compliance review', 'Appeal deadline', 'Original amount', 'Case number', 'Filing confirmation', 'Office', 'Lower court decision', 'Filed'],
+  l: ['Next hearing', 'Lead counsel', 'Counsel', 'Court', 'Caption', 'Amendments or reductions', 'License restrictions', 'Terms', 'Location', 'Facility'] };
+const ORDER = ['xs', 's', 'm', 'l', 'wide'], WIDTH = { xs: 108, s: 140, m: 200, l: 300 };
+// Splits each field grid into as few rows as fit, balanced so no field is left stranded, then stretches every row to full width.
+function fitGrids() {
+  document.querySelectorAll('.grid').forEach(g => {
+    g.querySelectorAll(':scope>i').forEach(x => x.remove());
+    const cells = [...g.children], room = g.clientWidth; if (!room) return;
+    const w = cells.map(c => c.classList.contains('sz-wide') ? room : Math.min(room, Math.max(WIDTH[c.className.match(/sz-([a-z]+)/)[1]], c.querySelector('dd').textContent.length * 7.6 + 22)));
+    // fewest rows first; among those, the most even use of space
+    const best = [{ rows: 0, cost: 0 }];
+    for (let end = 1; end <= cells.length; end++) for (let start = end - 1, sum = 0; start >= 0; start--) {
+      sum += w[start]; if (sum > room && start < end - 1) break;
+      const p = best[start], next = { rows: p.rows + 1, cost: p.cost + (room - sum) ** 2, start };
+      if (!best[end] || next.rows < best[end].rows || next.rows === best[end].rows && next.cost < best[end].cost) best[end] = next;
+    }
+    for (let end = cells.length; end > 0; end = best[end].start) {
+      const start = best[end].start;
+      for (let i = start; i < end; i++) { cells[i].style.flex = `${w[i]} 1 2px`; cells[i].classList.toggle('end', i === end - 1); }
+      if (start > 0) cells[start].before(document.createElement('i'));
+    }
+  });
+}
+window.addEventListener('resize', fitGrids);
+const sizeOf = (k, v, o) => { if (o.wide) return 'wide'; const base = Object.keys(SIZE).find(z => SIZE[z].includes(k)) || 'm', n = o.html ? 0 : String(v ?? '').length;
+  const need = n > 70 ? 'wide' : n > 28 ? 'l' : n > 17 ? 'm' : 'xs'; return ORDER[Math.max(ORDER.indexOf(base), ORDER.indexOf(need))]; };
+const cell = ([k, v, o = {}]) => `<div class="sz-${sizeOf(k, v, o)}"><dt>${esc(k)}</dt><dd>${o.html ? v : hv(v) ? esc(v) : '<span class="m">—</span>'}</dd></div>`;
+const dl = (rows, cls = '') => `<dl class="grid ${cls}">${rows.map(cell).join('')}</dl>`;
+const kv = rows => dl(rows, 'in-card');
+const btn = (a, label, cls = 'outline sm') => `<button class="btn ${cls}" type="button" data-a="${a}">${label}</button>`;
+
+/* ── Case helpers ───────────────────────────────────────────────────── */
+const sideOf = r => /defendant|respondent|appellee/i.test(r || '') ? 1 : /plaintiff|petitioner|prosecut|appellant|applicant|complainant|claimant/i.test(r || '') ? 0 : null;
+const plist = c => Array.isArray(c.parties) ? c.parties.filter(x => x && x.name) : [];
+const counselOf = p => { const a = [...(p.attorneys || [])]; if (p.attorney?.name && !a.some(x => x.name === p.attorney.name)) a.unshift(p.attorney); return a.filter(x => x && x.name); };
+const subOf = c => c.appellateSubtype || c.civilSubtype || c.administrativeSubtype || c.offenseType || '';
+const judgeName = c => c.judge || (Array.isArray(c.judges) ? c.judges.join(', ') : '') || '';
+const isCrim = c => c.caseType === 'Criminal' || c.caseType === 'Traffic';
+const subField = c => { if (c.court === SUPREME_COURT) return null; const t = String(c.caseType || '').toLowerCase(); return t === 'appellate' || t === 'appeal' ? 'appellateSubtype' : t === 'civil' ? 'civilSubtype' : t === 'administrative' ? 'administrativeSubtype' : 'offenseType'; };
+function pairOf(c) {
+  if (Array.isArray(c.parties)) { const l = plist(c); return [l.find(x => sideOf(x.role) === 0), l.find(x => sideOf(x.role) === 1)]; }
+  const o = c.parties || {};   // older records kept named slots instead of a list
+  return [o.primaryPlaintiff || o.primaryPetitioner || o.appellant || o.petitioner, o.primaryDefendant || o.respondent || o.appellee];
+}
+function caption(c) {
+  if (hv(c.caseTitleOverride)) return c.caseTitleOverride;
+  const t = String(c.caseType || '').toLowerCase(), [a, b] = pairOf(c);
+  if (t === 'criminal' || t === 'traffic') return a && b ? `${a.name} v. ${b.name}` : `State of Michigan v. ${b?.name || 'Unknown'}`;
+  if (a && b) return `${a.name} v. ${b.name}`;
+  if (a) return `Ex parte ${a.name}`;
+  if (b) return `In re ${b.name}`;
+  return (t === 'administrative' && c.administrativeSubtype) || c.caseId || 'Case record';
+}
+function roleOptions(c) {
+  const t = String(c.caseType || '').toLowerCase();
+  if (c.court === SUPREME_COURT) return /appeal/.test(t) ? ['Appellant', 'Appellee', 'Interested Party'] : ['Petitioner', 'Respondent', 'Interested Party'];
+  if (t === 'criminal') return ['Prosecution', 'Defendant', 'Victim', 'Witness', 'Interested Party'];
+  if (t === 'traffic') return ['Prosecuting Authority', 'Defendant', 'Witness', 'Interested Party'];
+  if (t === 'civil') return ['Plaintiff', 'Defendant', 'Petitioner', 'Respondent', 'Third Party', 'Intervenor', 'Cross-Claimant', 'Cross-Defendant', 'Interested Party', 'Witness'];
+  if (t === 'appellate') return ['Appellant', 'Appellee', 'Interested Party'];
+  if (t === 'administrative') return ['Petitioner', 'Respondent', 'Interested Party'];
+  return ['Plaintiff', 'Defendant', 'Petitioner', 'Respondent', 'Appellant', 'Appellee', 'Interested Party'];
+}
+const pool = court => judges.filter(j => has(court === SUPREME_COURT ? JS : JD, j.role));
+// Courtrooms follow the judicial officer: Chief Judge 1, Judge 2, Magistrate 3.
+const ROOM = { 'Chief Judge': '1', Judge: '2', Magistrate: '3' };
+const roomOf = j => ROOM[j?.role] || null;
+const roomLabel = v => /^\d+$/.test(String(v || '')) ? 'Courtroom ' + v : v || '';
+// Who may be drawn for a case: Small Claims and Civil Infractions go to magistrates only; Special Proceedings and criminal cases to magistrates, judges or chief judges; everything else to judges or chief judges; Supreme Court cases to justices.
+function eligibleRoles(c) {
+  if (c.court === SUPREME_COURT) return JS;
+  if (c.caseType === 'Traffic' || subOf(c) === 'Small Claims') return ['Magistrate'];
+  return c.caseType === 'Criminal' || subOf(c) === 'Special Proceedings' ? ['Magistrate', 'Judge', 'Chief Judge'] : ['Judge', 'Chief Judge'];
+}
+function eligible(c) { const r = eligibleRoles(c); let l = judges.filter(j => has(r, j.role)); if (!l.length && !(r.length === 1 && r[0] === 'Magistrate')) l = pool(c.court); return l; }
+const lot = l => l[crypto.getRandomValues(new Uint32Array(1))[0] % l.length];
+const iAmPresiding = c => isJudicial && (c.judgeUid === account.uid || (!!c.judge && nameKey(c.judge) === nameKey(account.name)));
+const authority = c => ({ presiding: iAmPresiding(c), chief: isChief, over: superior && c.court === DISTRICT_COURT });
+const canReassign = c => { const a = authority(c); return a.presiding || a.chief || a.over; };
+const canManual = c => { const a = authority(c); return a.chief || a.over; };
+const isServed = p => p.served === true || (p.served === undefined && hv(p.serviceDate));
+const defSide = r => sideOf(r) === 1;
+const balanceOf = c => { const o = c.financialOrders || [], owed = o.reduce((s, x) => s + (x.amount || 0), 0), paid = o.reduce((s, x) => s + (x.payments || []).reduce((t, p) => t + (p.amount || 0), 0), 0); return { owed, paid, bal: Math.max(0, owed - paid) }; };
+
+/* ── State ──────────────────────────────────────────────────────────── */
+let cases = [], judges = [], cur = null, col = null, cm = null, cmExists = false, filings = [];
+let tab = 'overview', docketFilter = 'all', docketQ = '', docketNewest = false, note = '', noteKind = 'ok';
+const LS = { q: '', status: '', court: '', mine: isJudicial, shown: 40 };
+class UserError extends Error {}
+const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : x);   // same record, whatever order Firestore returns its fields in
+const bad = m => { throw new UserError(m); };
+
+/* ── Load & routing ─────────────────────────────────────────────────── */
+async function loadAll() {
+  const [cs, acc] = await Promise.all([Promise.all(scope.map(ct => getDocs(collection(db, colFor(ct))).catch(() => ({ docs: [] })))), getDocs(collection(db, 'accounts')).catch(() => ({ docs: [] }))]);
+  cases = cs.flatMap(s => s.docs.map(d => ({ ...d.data(), _id: d.id })));
+  judges = acc.docs.map(d => ({ uid: d.id, name: d.data().name || 'Unnamed', role: d.data().role, bar: d.data().barNumber || '' })).filter(j => has(JUDICIAL, j.role));
+}
+const idFromHash = () => { try { return decodeURIComponent(location.hash.slice(1)).replace(/^case-/, ''); } catch { return ''; } };
+const setHead = (sub, action = '') => { $('page-subtitle').textContent = sub; $('page-action').innerHTML = action; };
+let pend = new URLSearchParams(location.search).get('order');   // a drafted order waiting for a case
+async function route() { note = ''; const id = idFromHash(); if (id) { await showCase(id); if (pend && cur) { const p = pend; pend = null; orderModal(-1, p); } } else showList(); }
+window.addEventListener('hashchange', route);
+
+/* ── Search screen ──────────────────────────────────────────────────── */
+function showList() {
+  cur = null; setHead('Find a case to manage its docket, parties, hearings, orders, and financials.');
+  const open = cases.filter(c => !/closed|disposed/i.test(c.status || '')), weekOut = Date.now() + 7 * 864e5;
+  const hearings = cases.reduce((n, c) => n + (c.hearings || []).filter(h => { const d = parse(h.date); return d && d.getTime() >= Date.now() && d.getTime() <= weekOut && !hv(h.result); }).length, 0);
+  const noJudge = open.filter(c => !judgeName(c)).length;
+  const stat = (l, v, al) => `<div class="stat ${al ? 'alert-stat' : ''}"><span>${l}</span><b>${v}</b></div>`;
+  const statuses = [...new Set([...STATUSES, ...cases.map(c => c.status).filter(Boolean)])];
+  root.innerHTML = `${pend ? '<div class="ok-bar" role="status">Your drafted order is ready. Find the case below and open it to enter the order.</div>' : ''}<div id="msg"></div><div class="stats">${stat('Total cases', cases.length)}${stat('Open', open.length)}${stat('Without a judge', noJudge, noJudge > 0)}${stat('Hearings, next 7 days', hearings)}</div>
+    ${superior ? `<section class="card"><header><h3>Lower court cases</h3></header><p class="m">The Supreme Court has superintending control over the district court. Lower court cases stay out of this list, but you can open any of them by case number and manage it exactly as a district court clerk or judge would.</p>
+      <div class="acts"><input class="in" id="lc-no" placeholder="Case number, e.g. 26-52996-CV" aria-label="Lower court case number" style="max-width:340px">${btn('lclookup', 'Open case', '')}</div><div id="lc-err"></div></section>` : ''}
+    <div class="tools"><input class="in" id="ls-q" type="search" placeholder="Search by case number, party, judge, or keyword" aria-label="Search cases" value="${esc(LS.q)}">
+      <select class="in" id="ls-status" aria-label="Status"><option value="">All statuses</option>${statuses.map(s => `<option${s === LS.status ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      ${scope.length > 1 ? `<select class="in" id="ls-court" aria-label="Court"><option value="">Both courts</option>${scope.map(c => `<option${c === LS.court ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}
+      ${isJudicial ? `<label class="chk"><input type="checkbox" id="ls-mine" ${LS.mine ? 'checked' : ''}>My docket</label>` : ''}</div>
+    <section class="card flush"><div id="ls-res"></div></section><div class="more" id="ls-more"></div>`;
+  drawResults();
+}
+function drawResults() {
+  const q = LS.q.toLowerCase().trim(), me = nameKey(account.name);
+  const l = cases.filter(c => (!LS.status || c.status === LS.status) && (!LS.court || c.court === LS.court) && (!LS.mine || c.judgeUid === account.uid || judgeName(c).split(',').some(j => nameKey(j) === me))
+    && (!q || [caption(c), c.caseId, caseAlias(c.caseId), judgeName(c), c.docketSummary, JSON.stringify(c.parties || [])].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => new Date(b.dates?.lastUpdated || b.dates?.filed || 0) - new Date(a.dates?.lastUpdated || a.dates?.filed || 0));
+  const shown = l.slice(0, LS.shown);
+  $('ls-res').innerHTML = shown.length ? `<div class="table-scroll"><table><thead><tr><th>Case</th><th>Type</th><th>Judge</th><th>Status</th><th>Last updated</th></tr></thead><tbody>${shown.map(c => `<tr data-open="${esc(c._id)}">
+      <td><a class="rowlink" href="${hashFor(c._id)}">${esc(caption(c))}</a><small>${esc(c.caseId)}${scope.length > 1 ? ' · ' + esc(c.court) : ''}</small></td>
+      <td>${esc(c.caseType || '')}<small>${esc(subOf(c))}</small></td><td>${hv(judgeName(c)) ? esc(judgeName(c)) : '<span class="m">Unassigned</span>'}</td>
+      <td>${stPill(c.status)}${c.sealed ? ' <span class="pill bad">Sealed</span>' : ''}</td><td class="nw">${esc(fmtDate(c.dates?.lastUpdated || c.dates?.filed))}</td></tr>`).join('')}</tbody></table></div>`
+    : empty('No cases found', q || LS.status || LS.mine ? 'Try a different search or clear a filter.' : 'Cases appear here once a clerk accepts a filing.');
+  $('ls-more').innerHTML = l.length ? `<span>Showing ${shown.length} of ${l.length}</span>${l.length > shown.length ? btn('more', 'Show more') : ''}` : '';
+}
+
+/* ── Open a case ────────────────────────────────────────────────────── */
+async function showCase(id) {
+  root.innerHTML = '<div class="loading-inline"><span class="spin-sm"></span>Loading case record…</div>'; setHead('Loading case record…');
+  try {
+    let found = null;
+    for (const ct of [DISTRICT_COURT, SUPREME_COURT]) {
+      const s = await getDoc(doc(db, colFor(ct), id)).catch(() => null);
+      if (s?.exists()) { found = { ...s.data(), _id: s.id }; col = colFor(ct); break; }
+    }
+    if (!found) { const c = cases.find(x => x.caseId === id || x._id === id); if (c) { found = c; col = colFor(c.court); } }
+    if (!found) { setHead('', `<a class="btn outline" href="#">All cases</a>`); root.innerHTML = `<section class="card">${empty('Case not found', `No record found for “${id}”.`)}</section>`; return; }
+    if (!reach.includes(found.court)) { setHead('', `<a class="btn outline" href="#">All cases</a>`); root.innerHTML = `<section class="card">${empty('This case is in another court', `This case belongs to ${found.court}. Your account can manage ${reach.join(' and ')} cases.`)}</section>`; return; }
+    cur = found;
+    const cs = await getDoc(doc(db, 'caseManagement', cur._id)).catch(() => null);
+    cmExists = !!cs?.exists();
+    cm = { tasks: [], notifications: [], internalNotes: [], auditLog: [], ...(cmExists ? cs.data() : {}) };
+    ['tasks', 'notifications', 'internalNotes', 'auditLog'].forEach(k => cm[k] = cm[k] || []);
+    const safe = p => p.catch(() => ({ docs: [] })), seen = new Set(); filings = [];
+    (await Promise.all([safe(getDocs(query(collection(db, 'pendingFilings'), where('caseFirestoreId', '==', cur._id)))), safe(getDocs(query(collection(db, 'pendingFilings'), where('linkedCaseFirestoreId', '==', cur._id))))]))
+      .forEach(s => s.docs.forEach(d => { if (!seen.has(d.id)) { seen.add(d.id); filings.push({ ...d.data(), _id: d.id }); } }));
+    if (!judges.length) await loadAll();
+    tab = 'overview'; docketFilter = 'all'; docketQ = ''; window.scrollTo(0, 0);
+    draw();
+  } catch (e) { console.error(e); setHead('', '<a class="btn outline" href="#">All cases</a>'); root.innerHTML = `<div class="alert" role="alert"><strong>We could not load this case.</strong><p>Refresh the page to try again.</p></div>`; }
+}
+
+/* ── Saving ─────────────────────────────────────────────────────────── */
+// Every change re-reads the case first and applies to that copy, so edits made at the same time by e-filing or another clerk are never overwritten.
+async function change(fn, audit) {
+  const ref = doc(db, col, cur._id);
+  const next = await runTransaction(db, async tx => {
+    const s = await tx.get(ref); if (!s.exists()) bad('This case no longer exists.');
+    const d = s.data(), p = fn(d) || {};
+    p.dates = { ...(p.dates || d.dates || {}), lastUpdated: now() };
+    tx.update(ref, p); return { ...d, ...p, __was: d };
+  });
+  const was = next.__was; delete next.__was;
+  cur = { ...next, _id: cur._id };
+  if (audit) await addAudit(audit);
+  // Compensation (AO No. 4 § I): each new docket entry is an event entered; closing a case pays the officer's chambers staff.
+  const added = (next.events || []).slice((was.events || []).length), isClosed = x => /^closed$/i.test(x.status || '');
+  for (const e of added) await logAction(account, role, cur.court, 'event-entry', { caseId: cur.caseId, ref: `${cur.caseId}:event:${e.eventNumber}` });
+  if (isClosed(next) && !isClosed(was)) await logAction(account, role, cur.court, 'case-closed', { caseId: cur.caseId, ref: `${cur.caseId}:closed`, judgeUid: cur.judgeUid, judgeName: cur.judge });
+}
+const withEvent = (d, ev) => { const e = [...(d.events || [])]; e.push({ eventNumber: e.reduce((m, x) => Math.max(m, x.eventNumber || 0), 0) + 1, sealed: false, ...ev }); return e; };
+// Add (idx < 0), change, or remove (fn returns null) one item of a list field, optionally with a docket entry in the same save.
+async function listChange(field, idx, fn, audit, evFn, xFn) {
+  const old = idx >= 0 ? (cur[field] || [])[idx] : null;
+  await change(d => {
+    const arr = [...(d[field] || [])]; let k = -1;
+    if (idx >= 0) { k = arr.findIndex(x => canon(x) === canon(old)); if (k < 0) bad('Someone else changed this record while you were editing it. Reload the case and try again.'); }
+    const res = fn(idx >= 0 ? arr[k] : null, d);
+    if (idx >= 0) { if (res === null) arr.splice(k, 1); else arr[k] = res; } else arr.push(res);
+    const p = { [field]: arr }, ev = evFn && evFn(res, d); if (ev) p.events = withEvent(d, ev); if (xFn) Object.assign(p, xFn(res, d)); return p;
+  }, audit);
+}
+async function eventChange(num, fn, audit) {
+  await change(d => { if (!(d.events || []).some(e => e.eventNumber === num)) bad('That docket entry no longer exists.'); return { events: d.events.map(e => e.eventNumber === num ? fn(e) : e) }; }, audit);
+}
+// Staff-only record (caseManagement/{caseId}): tasks, notices, internal notes, audit log.
+async function cmUpdate(field, fn) {
+  const r = doc(db, 'caseManagement', cur._id);
+  const arr = await runTransaction(db, async tx => {
+    const s = await tx.get(r), next = fn([...((s.exists() && s.data()[field]) || [])]);
+    if (s.exists()) tx.update(r, { [field]: next }); else tx.set(r, { tasks: [], notifications: [], internalNotes: [], auditLog: [], caseFirestoreId: cur._id, [field]: next });
+    return next;
+  });
+  cm[field] = arr; cmExists = true;
+}
+const cmPush = (field, mk) => cmUpdate(field, a => [...a, mk(a)]);
+const addAudit = async action => { try { await cmPush('auditLog', () => ({ action, by: account.name, byUid: account.uid, byRole: role, at: now() })); } catch (e) { console.warn('Audit entry not saved', e); } };
+// Notices go out on their own whenever a hearing, order or assignment changes. A notice that fails to save never undoes the change itself.
+const notify = async n => { try { await cmPush('notifications', a => ({ num: a.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1, at: now(), read: false, ...n })); await addAudit(`Auto-issued notice: ${n.title || n.type} — ${n.text || ''}`); } catch (e) { console.warn('Notice not saved', e); } };
+async function setTask(i, status) {
+  const t = cm.tasks[i]; if (!t) return;
+  await cmUpdate('tasks', a => { let k = a.findIndex(x => t.id && x.id === t.id); if (k < 0) k = a.findIndex(x => x.title === t.title && x.status === 'Open'); if (k < 0) bad('That task was already handled.'); a[k] = { ...a[k], status, completedAt: now(), completedBy: account.name }; return a; });
+  await addAudit(`${status === 'Completed' ? 'Completed' : 'Dismissed'} task: ${t.title}`);
+}
+async function upload(prefix, file) { const r = sRef(storage, `${prefix}/${cur._id}/${Date.now()}-${file.name}`); await uploadBytes(r, file); return getDownloadURL(r); }
+
+/* ── Alerts ─────────────────────────────────────────────────────────── */
+function alerts() {
+  const out = [], n = new Date(), open = cm.tasks.filter(t => t.status === 'Open');
+  if (open.length) out.push(['med', `<b>${open.length} item${open.length > 1 ? 's' : ''}</b> in Tasks need${open.length > 1 ? '' : 's'} attention.`]);
+  (cur.hearings || []).forEach(h => {
+    const d = parse(h.date); if (!d) return; const diff = (d - n) / 864e5;
+    if (diff >= 0 && diff <= 3 && h.result !== 'Cancelled') out.push(['hi', `<b>Hearing coming up:</b> ${esc(h.type || 'Hearing')} on ${esc(fmtDate(h.date))} at ${esc(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}.`]);
+    else if (diff < 0 && !hv(h.result)) out.push(['hi', `The ${esc(h.type || 'hearing')} on ${esc(fmtDate(h.date))} has no recorded result.`]);
+  });
+  const b = balanceOf(cur); if (b.bal > 0) out.push(['med', `Outstanding balance of <b>${money(b.bal)}</b>.`]);
+  if (!cur.judge) out.push(['med', 'No judge is assigned yet. Use Randomize judge to assign one.']);
+  const unserved = plist(cur).filter(p => defSide(p.role) && !isServed(p));
+  if (unserved.length && !isCrim(cur) && !/closed|disposed/i.test(cur.status || '')) out.push(['med', `<b>Not yet served:</b> ${unserved.map(p => esc(p.name)).join(', ')}.`]);
+  (cur.adr || []).forEach(a => { const d = parse(a.responseDeadline), diff = d ? (d - n) / 864e5 : null; if (diff !== null && diff >= -1 && diff <= 7 && !['Settled', 'Cancelled'].includes(a.result)) out.push(['med', `<b>${esc(a.type)}:</b> response due ${esc(fmtDate(a.responseDeadline))}.`]); });
+  (cur.judgments || []).forEach(j => { const d = parse(j.reviewDate), diff = d ? (d - n) / 864e5 : null; if (diff !== null && diff >= -1 && diff <= 7) out.push(['low', `Compliance review for “${esc(j.outcome)}” on ${esc(fmtDate(j.reviewDate))}.`]); });
+  if (cur.sealed) out.push(['low', 'This case is sealed and withheld from public Case Search.']);
+  if (/closed/i.test(cur.status || '') && b.bal > 0) out.push(['hi', 'This case is closed with a balance still owed.']);
+  return out;
+}
+
+/* ── Case screen ────────────────────────────────────────────────────── */
+function draw() {
+  if (!cur) return;
+  setHead('');
+  const crim = isCrim(cur), up = (cur.hearings || []).filter(h => parse(h.date) >= new Date() && !hv(h.result)).length;
+  const tabs = [['overview', 'Overview'], ['docket', 'Docket', (cur.events || []).length], ['parties', 'Parties', plist(cur).length], ['hearings', 'Hearings', (cur.hearings || []).length],
+    ...(crim ? [['criminal', 'Charges and outcomes', (cur.charges || []).length + (cur.bonds || []).length + (cur.sentencing || []).length]] : [['judgments', RES[resKind(cur)].tab, (cur.judgments || []).length + (cur.adr || []).length]]), ['financials', 'Financials', (cur.financialOrders || []).length], ['filings', 'Filings', filings.length], ['record', 'Staff record']];
+  const body = { overview: overviewTab, docket: docketTab, parties: partiesTab, hearings: hearingsTab, criminal: criminalTab, judgments: judgmentsTab, financials: financialsTab, filings: filingsTab, record: recordTab }[tab]();
+  const al = alerts(), b = balanceOf(cur), sub = subOf(cur);
+  const next = (cur.hearings || []).filter(h => parse(h.date) >= new Date() && !hv(h.result)).sort((x, y) => new Date(x.date) - new Date(y.date))[0];
+  const dash = '<span class="m">—</span>', LEVEL = { hi: 'URGENT', med: 'ACTION', low: 'NOTICE' };
+  const who = [[cur.court === SUPREME_COURT ? 'Justice' : 'Judge', hv(judgeName(cur)) ? judgeName(cur) : 'Unassigned'], ...(cur.court === SUPREME_COURT ? [] : [['Courtroom', roomLabel(cur.courtroomNumber)]]), ['Case type', cur.caseType], ...(sub ? [['Sub-type', sub]] : []), ['Status', stPill(cur.status), { html: true }], ['Sealed', cur.sealed ? '<span class="pill bad">Sealed</span>' : 'No', { html: true }]];
+  const when = [['Next hearing', next ? `${fmtDT(next.date)} · ${next.type}` : 'None scheduled'], ['Upcoming', `${up} hearing${up === 1 ? '' : 's'}`], ['Date filed', fmtDate(cur.dates?.filed)], ['Last updated', fmtDate(cur.dates?.lastUpdated)], ['Docket', `${(cur.events || []).length} entries`], ['Balance due', money(b.bal)]];
+  root.innerHTML = `<div id="msg">${note ? `<div class="${noteKind === 'ok' ? 'ok-bar' : 'alert'}" role="status">${esc(note)}</div>` : ''}</div>
+    <div class="chead"><div><h3>${esc(caption(cur))}</h3><div>Case No. ${esc(cur.caseId)} · ${esc(cur.court)}${superior && cur.court === DISTRICT_COURT ? ' · Superintending control' : ''}</div></div><a class="btn outline sm" href="#">All cases</a></div>
+    ${dl(who, 'head')}${dl(when, 'head')}
+    ${toolbar()}
+    ${al.length ? `<div class="flags">${al.map(a => `<div class="${a[0]}"><i>${LEVEL[a[0]] || dash}</i><span>${a[1]}</span></div>`).join('')}</div>` : ''}
+    <div class="tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" aria-selected="${t[0] === tab}" class="${t[0] === tab ? 'on' : ''}" data-a="tab:${t[0]}">${t[1]}${t[2] ? `<i>(${t[2]})</i>` : ''}</button>`).join('')}</div>
+    <div class="tabbody">${body}</div>`;
+  fitGrids();
+}
+function toolbar() {
+  const closed = /closed/i.test(cur.status || ''), k = RES[resKind(cur)];
+  const group = (label, buttons) => `<div class="tgroup"><span>${label}</span><div class="acts">${buttons}</div></div>`;
+  return `<div class="toolbar">
+    ${group('Docket', (cur.judge ? '' : btn('randomize', 'Randomize judge', 'sm')) + btn('order', 'Enter order or ruling', cur.judge ? 'sm' : 'outline sm') + btn('entryadd', 'Add entry') + btn('behalf', 'File on behalf'))}
+    ${group('Parties and calendar', btn('party:-1', 'Add party') + btn('hearing:-1', 'Schedule hearing'))}
+    ${isCrim(cur) ? group('Criminal', btn('charge:-1', 'Add charge') + btn('bond:-1', 'Set bond') + btn('sent:-1', 'Record disposition'))
+      : group('Resolution', btn('judgment:-1', k.add) + (cur.court !== SUPREME_COURT ? btn('adr:-1', 'Refer to ADR') : ''))}
+    ${group('Money and notes', btn('finorder:-1', 'Add financial order') + btn('newnote', 'Internal note'))}
+    ${group('Case record', btn('status', 'Change status') + (cur.judge && canReassign(cur) ? btn('reassign', 'Recuse or reassign') : '') + btn('seal', cur.sealed ? 'Unseal case' : 'Seal case') + btn('close', closed ? 'Reopen case' : 'Close case', closed ? 'outline sm' : 'danger sm'))}
+  </div>`;
+}
+
+/* Judicial assignment */
+function assignmentCard() {
+  const c = cur, hist = [...(c.assignmentHistory || [])].reverse(), j = judges.find(x => x.name === c.judge);
+  const head = !c.judge ? btn('randomize', 'Randomize judge', '') : canReassign(c) ? btn('reassign', 'Recuse or reassign') : '';
+  return `<section class="card"><header><h3>Judicial assignment</h3>${head}</header>
+    ${c.judge ? `${dl([['Assigned to', c.judge], ['Office', j?.role], ...(c.court === SUPREME_COURT ? [] : [['Courtroom', roomLabel(c.courtroomNumber)]]), ['Assigned', fmtDate((c.assignmentHistory || []).at(-1)?.at)]])}
+      ${canReassign(c) ? '' : '<p class="m mt">Once a judge is assigned, the assignment can only change by recusal or administrative reassignment, entered by the presiding judge or the chief judge.</p>'}`
+      : `<p>No judge is assigned. A judicial officer will be drawn at random from those eligible for this type of case (${esc(eligibleRoles(c).join(', '))}), and the assignment is final once drawn.</p>`}
+    ${hist.length ? `<details class="fold mt"><summary>Assignment history (${hist.length})</summary>${hist.map(h => `<div class="note"><b>${esc(h.type)}</b> · ${esc(h.method || '')}<small>${esc(fmtDT(h.at))} · ${h.from ? esc(h.from) + ' → ' : ''}${esc(h.to)} · entered by ${esc(h.by)}</small>${hv(h.reason) ? esc(h.reason) : ''}</div>`).join('')}</details>` : ''}</section>`;
+}
+
+/* Overview */
+function overviewTab() {
+  const c = cur, b = balanceOf(c), up = (c.hearings || []).filter(h => parse(h.date) >= new Date() && !hv(h.result) && h.result !== 'Cancelled').sort((x, y) => new Date(x.date) - new Date(y.date))[0];
+  const open = cm.tasks.map((t, i) => ({ t, i })).filter(x => x.t.status === 'Open'), done = cm.tasks.map((t, i) => ({ t, i })).filter(x => x.t.status !== 'Open');
+  const taskRow = x => `<tr><td><b>${esc(x.t.title)}</b></td><td>${esc(x.t.filedBy || '—')}</td><td class="nw">${esc(x.t.confirmationNumber || '—')}</td><td class="nw">${ago(x.t.createdAt)}</td>
+    <td class="tight"><div class="acts" style="flex-wrap:nowrap">${btn(`hearing:-1:${x.i}`, 'Schedule hearing')}${btn(`order:${x.i}`, 'Enter ruling')}${btn(`taskdone:${x.i}`, 'Mark complete', 'good sm')}${btn(`taskdismiss:${x.i}`, 'Dismiss')}</div></td></tr>`;
+  const doneRow = x => `<tr><td>${esc(x.t.title)}</td><td>${esc(x.t.status)}</td><td>${esc(x.t.completedBy || '—')}</td><td class="nw">${ago(x.t.completedAt)}</td></tr>`;
+  const table = (head, rows) => `<div class="table-scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const lc = c.lowerCourt;
+  return `<section class="card"><header><h3>Tasks</h3>${open.length ? `<span class="pill warn">${open.length} open</span>` : ''}</header>
+      ${!cm.tasks.length ? empty('No tasks', 'Motions and other filings that need clerk or judicial action appear here automatically.') : open.length ? table(['Task', 'Filed by', 'Filing no.', 'Received', 'Action'], open.map(taskRow).join('')) : '<p class="m">Nothing is waiting on you.</p>'}
+      ${done.length ? `<details class="fold mt"><summary>Completed and dismissed (${done.length})</summary>${table(['Task', 'Result', 'By', 'When'], done.map(doneRow).join(''))}</details>` : ''}</section>
+    ${assignmentCard()}
+    <section class="card"><header><h3>Case details</h3>${btn('editdetails', 'Edit details')}</header>
+      ${hv(c.docketSummary) ? `<div class="quote">${esc(c.docketSummary)}</div>` : ''}
+      ${dl([['Filing confirmation', c.intakeConfirmationNumber], ['Date filed', fmtDT(c.dates?.filed)], ['Last updated', fmtDT(c.dates?.lastUpdated)], ['Date closed', fmtDate(c.dates?.closed)],
+        ...(hv(c.dates?.lowerCourtDecisionDate) ? [['Lower court decision', fmtDate(c.dates.lowerCourtDecisionDate)]] : []), ...(hv(c.caseTitleOverride) ? [['Caption override', c.caseTitleOverride, { wide: true }]] : [])])}</section>
+    ${lc ? `<section class="card"><header><h3>Lower court case</h3>${lc.caseFirestoreId ? `<a class="btn outline sm" href="${hashFor(lc.caseFirestoreId)}">Open lower case</a>` : ''}</header>${dl([['Court', lc.court], ['Case number', lc.caseNumber], ['Caption', lc.caption], ['Case type', lc.caseType], ['Judge', lc.judge], ['Filed', fmtDate(lc.dateFiled)]])}</section>` : ''}`;
+}
+
+/* Docket */
+function docketRows() {
+  const q = docketQ.toLowerCase().trim(), kind = e => (e.type || 'event').toLowerCase();
+  let l = [...(cur.events || [])].filter(e => (docketFilter === 'all' || (docketFilter === 'other' ? !['filing', 'order'].includes(kind(e)) : kind(e) === docketFilter))
+    && (!q || [e.description, e.comment, e.filedBy, e.confirmationNumber, e.judge].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => { const d = new Date(a.date || 0) - new Date(b.date || 0); return (d || (a.eventNumber || 0) - (b.eventNumber || 0)) * (docketNewest ? -1 : 1); });
+  const label = { filing: 'Filing', order: 'Order', appearance: 'Appearance' };
+  return l.length ? `<div class="table-scroll"><table><thead><tr><th>No.</th><th>Date and time</th><th>Type</th><th>Docket text</th><th>Restrictions</th><th>Actions</th></tr></thead><tbody>${l.map(e => {
+    const marks = [e.sealed && '<span class="pill bad">Sealed</span>', e.struck && '<span class="pill plain">Struck</span>', ((e.sealed && e.sealVisibility === 'hidden') || (e.struck && e.strikeVisibility !== 'shown')) && '<span class="pill plain">Hidden from public</span>'].filter(Boolean);
+    return `<tr${e.struck ? ' class="struck"' : ''}><td class="tight"><b>${esc(e.eventNumber ?? '—')}</b></td><td class="tight">${esc(fmtDT(e.date))}</td><td class="tight">${label[kind(e)] || 'Event'}</td>
+      <td><div class="edsc">${esc(e.description)}</div>${hv(e.comment) ? `<div class="ecm">${esc(e.comment)}</div>` : ''}${hv(e.judge) && kind(e) === 'order' ? `<div class="ecm">${esc(e.judge)}</div>` : ''}${e.confirmationNumber ? `<div class="ecm">Filing ${esc(e.confirmationNumber)}${e.filedBy ? ' · ' + esc(e.filedBy) : ''}</div>` : ''}${hv(e.internalNote) ? `<div class="ecm"><b>Internal note:</b> ${esc(e.internalNote)}</div>` : ''}</td>
+      <td class="tight">${marks.join('<br>') || '<span class="m">—</span>'}</td>
+      <td class="tight"><div class="acts" style="flex-wrap:nowrap;justify-content:flex-end">${e.documentLink ? `<a class="btn outline sm" href="${esc(e.documentLink)}" target="_blank" rel="noopener">Document ↗</a>` : ''}${mdPath(e.documentLink) ? `<a class="btn outline sm" href="https://ecourts.migovt.org/document-drafting/#import/${encodeURIComponent(mdPath(e.documentLink))}" target="_blank" rel="noopener">Document Builder ↗</a>` : ''}${btn(`entry:${e.eventNumber}`, 'Manage')}</div></td></tr>`; }).join('')}</tbody></table></div>`
+    : empty('No docket entries', docketQ || docketFilter !== 'all' ? 'Nothing matches this filter.' : '');
+}
+function docketTab() {
+  const f = [['all', 'All'], ['filing', 'Filings'], ['order', 'Orders'], ['other', 'Events']];
+  return `<div class="bar"><div class="chips">${f.map(x => `<button type="button" class="${docketFilter === x[0] ? 'on' : ''}" data-a="dfilter:${x[0]}">${x[1]}</button>`).join('')}</div>
+      <input class="in" id="dk-q" type="search" placeholder="Search the docket" aria-label="Search the docket" value="${esc(docketQ)}">${btn('dsort', docketNewest ? 'Newest first' : 'Oldest first')}${btn('entryadd', 'Add a docket entry', '')}</div>
+    <section class="card flush"><div id="dk-list">${docketRows()}</div></section>`;
+}
+
+/* Parties */
+function partiesTab() {
+  const l = plist(cur), raw = Array.isArray(cur.parties) ? cur.parties : [];
+  return `<div class="sec-add"><span class="m">${l.length} on record</span>${btn('party:-1', 'Add a party', '')}</div>` + (!raw.length ? `<section class="card">${empty('No parties on record')}</section>` : raw.map((p, i) => {
+    const cs = counselOf(p);
+    return `<section class="card"><header><div><h3>${esc(p.name)}</h3>${Array.isArray(p.aliases) && p.aliases.length ? `<small>a/k/a ${p.aliases.map(esc).join(', ')}</small>` : ''}</div><div class="acts"><span class="pill live">${esc(p.role || 'Party')}</span>${defSide(p.role) ? `<span class="pill ${isServed(p) ? 'done' : isCrim(cur) ? 'plain' : 'warn'}">${isServed(p) ? 'Served' : 'Not served'}</span>` : ''}${btn(`party:${i}`, 'Edit')}${btn(`rmparty:${i}`, 'Remove', 'danger sm')}</div></header>
+      ${kv([...(p.dob || p.dobUnknown || p.pin || p.pinUnknown ? [['Date of birth', p.dob ? fmtDate(p.dob) : p.dobUnknown ? 'Unknown' : ''], ['Michigan PIN', p.pin || (p.pinUnknown ? 'Unknown' : '')]] : []), ['Representation', cs.length ? '' : 'Self-represented'],
+        ...(defSide(p.role) ? [['Service', isServed(p) ? 'Served' + (hv(p.serviceMethod) ? ' · ' + p.serviceMethod : '') : 'Not yet served']] : []), ...cs.map((a, k) => [k === 0 ? 'Lead counsel' : 'Counsel', a.name + (a.barNumber ? ` (Bar No. ${a.barNumber})` : '')]),
+        ...(hv(p.serviceDate) && isServed(p) ? [['Date served', fmtDate(p.serviceDate)]] : []), ...(hv(p.answerDate) ? [['Answer date', fmtDate(p.answerDate)]] : []), ...(hv(p.responseDate) ? [['Response date', fmtDate(p.responseDate)]] : []),
+        ...(p.additionalFields || []).filter(f => hv(f.label)).map(f => [f.label, f.value])].filter(r => r[0] !== 'Representation' || r[1]))}</section>`;
+  }).join(''));
+}
+
+/* Hearings */
+function hearingsTab() {
+  const all = (cur.hearings || []).map((h, i) => ({ ...h, _i: i })), n = new Date();
+  const up = all.filter(h => !hv(h.result) && parse(h.date) >= n).sort((a, b) => new Date(a.date) - new Date(b.date)), past = all.filter(h => !up.includes(h)).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const row = h => { const d = parse(h.date), res = hv(h.result), cancelled = h.result === 'Cancelled', await_ = !res && d && d < n;
+    return `<tr><td class="tight"><b>${d ? esc(fmtDate(h.date)) : '—'}</b><small>${esc(fmtTime(h.date))}</small></td>
+      <td><b>${esc(h.type)}</b>${hv(h.requestedBy) ? `<small>Requested by ${esc(h.requestedBy)}</small>` : ''}${hv(h.notes) ? `<small>${esc(h.notes)}</small>` : ''}</td>
+      <td>${esc(h.officer || cur.judge || '—')}<small>${esc(h.courtroom || '')}</small></td>
+      <td>${esc(ATTEND_LABEL[h.attendance || 'in-person'])}${h.videoUrl && !cancelled ? `<small><a href="${esc(h.videoUrl)}" target="_blank" rel="noopener">Video link ↗</a></small>` : ''}</td>
+      <td><span class="pill ${cancelled ? 'plain' : res ? 'done' : await_ ? 'bad' : 'live'}">${cancelled ? 'Cancelled' : res ? 'Completed' : await_ ? 'Awaiting result' : 'Upcoming'}</span>${res && !cancelled ? `<small>${esc(h.result)}</small>` : ''}</td>
+      <td class="tight"><div class="acts" style="flex-wrap:nowrap;justify-content:flex-end">${!res ? btn(`hdone:${h._i}`, 'Record result', 'good sm') : ''}${btn(`hearing:${h._i}`, 'Reschedule')}${!cancelled ? btn(`hcont:${h._i}`, 'Continue') : ''}${!res ? btn(`hcancel:${h._i}`, 'Cancel', 'danger sm') : ''}</div></td></tr>`; };
+  const group = (t, l) => l.length ? `<tr class="grp-row"><td colspan="6">${t}</td></tr>${l.map(row).join('')}` : '';
+  return `<div class="sec-add"><span class="m">${all.length} on record</span>${btn('hearing:-1', 'Schedule a hearing', '')}</div>` + (!all.length ? `<section class="card">${empty('No hearings scheduled')}</section>`
+    : `<section class="card flush"><div class="table-scroll"><table><thead><tr><th>Date</th><th>Hearing</th><th>Officer and location</th><th>Attendance</th><th>Status</th><th>Actions</th></tr></thead><tbody>${group('Upcoming', up)}${group('Past and completed', past)}</tbody></table></div></section>`);
+}
+
+/* Charges, bonds, sentencing */
+function criminalTab() {
+  const ch = cur.charges || [], bo = cur.bonds || [], se = cur.sentencing || [];
+  const charges = ch.map((x, i) => `<div class="item"><div class="ih"><div>${hv(x.count) ? `<small>Count ${esc(x.count)}</small>` : ''}<h4>${esc(x.chargeName || x.title)}</h4>${hv(x.statute) ? `<small>${esc(x.statute)}</small>` : ''}</div>
+      <div class="acts">${hv(x.classification) ? `<span class="pill ${x.classification === 'Felony' ? 'bad' : 'plain'}">${esc(x.classification)}</span>` : ''}${btn(`charge:${i}`, 'Edit')}</div></div>
+      ${kv([['Disposition', x.disposition || 'Pending'], ['Arraignment', fmtDate(x.arraignmentDate)], ['Disposition date', fmtDate(x.dispositionDate)], ['Enhanced penalty', x.enhancedPenalty === true ? 'Yes, sought' : x.enhancedPenalty === false ? 'No' : ''], ['Preliminary exam', fmtDate(x.prelimExamDate)], ['Amendments or reductions', x.amendments]])}</div>`).join('');
+  const bonds = bo.map((x, i) => `<div class="item"><div class="ih"><div><h4>${x.amount != null ? money(x.amount) : 'N/A'}</h4><small>${esc(x.type || 'Bond')}</small></div><div class="acts">${btn(`bond:${i}`, 'Edit')}${btn(`bondact:${i}`, 'Add bond action')}</div></div>
+      ${kv([['Posted by', x.postedBy], ['Order date', fmtDate(x.orderDate)], ['Judge', x.judge], ['Receipt number', x.receipt], ['Date posted', fmtDate(x.postedDate)], ['Closed or released', fmtDate(x.closedDate)], ['Payee (refund)', x.payee]])}
+      ${(x.conditions || []).length ? `<p class="mt"><b>Conditions</b></p><ul style="margin-left:20px">${x.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${hv(x.notes) ? `<p class="mt m">${esc(x.notes)}</p>` : ''}
+      ${(x.actions || []).length ? `<div class="mt">${x.actions.map(a => `<small>${esc(fmtDate(a.date))}: ${esc(a.action)}${a.judge ? ' (' + esc(a.judge) + ')' : ''}</small>`).join('')}</div>` : ''}</div>`).join('');
+  const sent = se.map((s, i) => { const c = s.communityServiceOrIncarceration || {}, p = s.probation || {}, l = s.license || {}, sentenced = isSentence(s);
+    return `<div class="item"><div class="ih"><div><h4>${esc(s.chargeRef || s.charge || 'Charge not specified')}</h4><small>${esc(fmtDate(s.outcomeDate || s.sentenceDate))}</small></div><div class="acts"><span class="pill ${sentenced ? 'bad' : 'done'}">${esc(s.outcome || 'Sentenced')}</span>${btn(`sent:${i}`, 'Edit')}</div></div>
+      ${sentenced ? kv([['Sentence date', fmtDate(s.sentenceDate)], ['Probation term', s.probationTerm], ['Incarceration term', s.incarcerationTerm], ['Facility', s.facility], ['Community service result', c.result], ['Location', c.location], ['Credit for time served', c.creditTimeServed],
+        ['Terms', hv(c.terms) ? c.terms + (c.concurrency ? ` (${c.concurrency})` : '') : ''], ['Deferred adjudication', c.deferredAdjudication === true ? 'Yes' : c.deferredAdjudication === false ? 'No' : ''], ['Probation officer', p.officer], ['Probation term (detail)', p.term],
+        ['License status', l.status], ['Days suspended', l.daysSuspended], ['License restrictions', l.restrictions]]) : ''}
+      ${Array.isArray(p.conditions) && p.conditions.length ? `<p class="mt"><b>Probation conditions</b></p><ul style="margin-left:20px">${p.conditions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${hv(s.notes) ? `<p class="mt m">${esc(s.notes)}</p>` : ''}</div>`; }).join('');
+  const sec = (t, n, add, body, none) => `<section class="card"><header><h3>${t}</h3>${btn(add[0], add[1])}</header>${n ? body : `<p class="m">${none}</p>`}</section>`;
+  return sec('Charges', ch.length, ['charge:-1', 'Add a charge'], charges, 'No charges on record.') + sec('Bonds', bo.length, ['bond:-1', 'Set a bond'], bonds, 'No bonds on record.') + sec('Dispositions and sentencing', se.length, ['sent:-1', 'Record a disposition'], sent, 'No dispositions yet. Record a verdict, dismissal or sentence for each charge.');
+}
+
+/* Judgments and ADR (every case that is not criminal or traffic) */
+function judgmentsTab() {
+  const k = RES[resKind(cur)], l = (cur.judgments || []).map((j, i) => ({ j, i })).sort((a, b) => new Date(b.j.judgmentDate || 0) - new Date(a.j.judgmentDate || 0)), adr = (cur.adr || []).map((a, i) => ({ a, i })).sort((x, y) => new Date(y.a.sessionDate || y.a.referredDate || 0) - new Date(x.a.sessionDate || x.a.referredDate || 0));
+  const jd = l.map(({ j, i }) => `<div class="item"><div class="ih"><div><h4>${esc(j.outcome)}</h4>${hv(j.matter) ? `<small>${esc(j.matter)}</small>` : ''}</div><div class="acts">${j.amount > 0 ? `<b style="font-family:var(--font-head);font-size:20px">${money(j.amount)}</b>` : ''}${btn(`judgment:${i}`, 'Edit')}</div></div>
+      ${kv([['Entered', fmtDate(j.judgmentDate)], ['Effective', fmtDate(j.effectiveDate)], ['In favor of', j.inFavorOf], ['Against', j.against], ['Underlying case', j.relatedCaseNumber], ['Compliance review', fmtDate(j.reviewDate)], ['Appeal deadline', fmtDate(j.appealDeadline)]].filter(r => hv(r[1]) || r[0] === 'Entered'))}
+      ${hv(j.relief) ? `<p class="mt"><b>Relief or terms:</b> ${esc(j.relief)}</p>` : ''}${(j.conditions || []).length ? `<p class="mt"><b>Conditions</b></p><ul style="margin-left:20px">${j.conditions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${hv(j.notes) ? `<p class="mt m">${esc(j.notes)}</p>` : ''}</div>`).join('');
+  const ad = adr.map(({ a, i }) => `<div class="item"><div class="ih"><div><h4>${esc(a.type)}</h4>${hv(a.provider) ? `<small>${esc(a.provider)}</small>` : ''}</div><div class="acts"><span class="pill ${a.result === 'Settled' || a.result === 'Award issued' ? 'done' : a.result === 'Impasse' || a.result === 'Parties did not appear' ? 'bad' : a.result === 'Cancelled' ? 'plain' : 'live'}">${esc(a.result || 'Pending')}</span>${btn(`adr:${i}`, 'Update')}</div></div>
+      ${kv([['Referred', fmtDate(a.referredDate)], ['Session', fmtDT(a.sessionDate)], [/settle/i.test(a.result || '') ? 'Settlement amount' : 'Award or settlement', a.amount != null && a.amount !== '' ? money(a.amount) : ''], ['Response due', fmtDate(a.responseDeadline)]].filter(r => hv(r[1])))}
+      ${hv(a.terms) ? `<p class="mt"><b>Terms or award:</b> ${esc(a.terms)}</p>` : ''}${hv(a.notes) ? `<p class="mt m">${esc(a.notes)}</p>` : ''}</div>`).join('');
+  return `<div class="sec-add"><span class="m">${l.length} on record</span>${btn('judgment:-1', k.add, '')}</div>
+    <section class="card"><header><h3>${esc(k.title)}</h3></header>${l.length ? jd : `<p class="m">${esc(k.none)}</p>`}</section>
+    ${cur.court !== SUPREME_COURT ? `<section class="card"><header><h3>Mediation and ADR</h3>${btn('adr:-1', 'Add a referral')}</header>${adr.length ? ad : '<p class="m">No mediation, case evaluation, arbitration or settlement conference on record.</p>'}</section>` : ''}`;
+}
+
+/* Financials */
+function financialsTab() {
+  const o = (cur.financialOrders || []).map((x, i) => F.accrue(F.normalize(x, F.idOf(cur, i)), new Date()).order), b = balanceOf(cur), MF = 'https://ecourts.migovt.org/financials/manage/#';
+  return `<div class="sec-add"><span class="m">${o.length} order${o.length === 1 ? '' : 's'}</span><a class="btn outline" href="${MF}assess:${encodeURIComponent(cur.caseId || cur._id)}">Assess a fine, fee or judgment</a><a class="btn" href="${MF}${encodeURIComponent(cur.caseId || cur._id)}">Manage financials</a></div>
+    <section class="card"><div class="fin3"><div><span>Total owed</span><b>${money(b.owed)}</b></div><div><span>Total paid</span><b>${money(b.paid)}</b></div><div><span>Balance</span><b style="color:${b.bal > 0 ? '#b3261e' : '#154d2e'}">${money(b.bal)}</b></div></div>
+    ${!o.length ? empty('No financial orders on record', 'Filing fees, fines, costs, restitution and judgments appear here once assessed.') : o.map(x => { const bal = F.balanceOf(x), adj = F.adjOf(x);
+      return `<div class="item"><div class="ih"><div><h4>${esc(x.type)}</h4>${hv(x.description) ? `<small>${esc(x.description)}</small>` : ''}</div><div style="text-align:right"><b style="font-family:var(--font-head);font-size:20px">${money(Math.abs(bal))}</b><small style="display:block">${bal < 0 ? 'credit' : 'balance'}</small><span class="pills">${F.statusOf(x).map(([c, l]) => `<span class="pill ${c}">${esc(l)}</span>`).join(' ')}</span></div></div>
+        ${kv([['Owed by', x.payor], ['Original amount', money(x.originalAmount)], ['Fees, interest and changes', adj ? (adj > 0 ? '+' : '') + money(adj) : ''], ['Paid', money(F.paidOf(x))], ['Assessed', fmtDate(x.assessmentDate)], ['Due', fmtDate(x.dueDate)], ['Interest', F.rateOf(x) > 0 ? F.interestText(x) : ''], ['Payment plan', x.schedule && ['Active', 'Defaulted'].includes(x.schedule.status) ? `${money(x.schedule.installment)} ${x.schedule.frequency} (${x.schedule.status})` : '']])}
+        <div class="acts mt"><a class="btn outline sm" href="${MF}${encodeURIComponent(cur.caseId || cur._id)}">Open in Manage Financials</a></div></div>`; }).join('')}</section>`;
+}
+
+/* Filings */
+function filingsTab() {
+  const l = [...filings].sort((a, b) => new Date(b.dateFiled || 0) - new Date(a.dateFiled || 0));
+  return `<div class="sec-add"><span class="m">${l.length} electronic filing${l.length === 1 ? '' : 's'}</span>${btn('behalf', 'File on behalf of a party', '')}</div>
+    <section class="card flush">${!l.length ? empty('No electronic filings', 'Filings submitted through the portal for this case are listed here.') : `<div class="table-scroll"><table><thead><tr><th>Filing</th><th>Filed by</th><th>Filed</th><th>Status</th><th></th></tr></thead><tbody>${l.map(f => `<tr><td><b>${esc((f.documents || []).map(d => d.documentType).filter(Boolean).join(', ') || f.documentType || 'Document')}</b><small>${esc(f.confirmationNumber || '—')}</small></td>
+      <td>${esc(f.filedBy || '—')}${f.autoFiled ? '<small>Entered automatically</small>' : ''}</td><td class="nw">${esc(fmtDate(f.dateFiled))}<small>${ago(f.dateFiled)}</small></td>
+      <td><span class="pill ${f.status === 'Accepted' ? 'done' : f.status === 'Rejected' ? 'bad' : f.status === 'Returned' ? 'mid' : 'warn'}">${esc(f.status || 'Pending')}</span></td><td class="r"><a class="btn outline sm" href="${FILE_MANAGE}#${esc(f._id)}">Review</a></td></tr>`).join('')}</tbody></table></div>`}</section>`;
+}
+
+/* Staff record */
+function recordTab() {
+  const notes = [...cm.internalNotes].reverse(), nt = [...cm.notifications].reverse(), au = [...cm.auditLog].reverse();
+  const items = [];
+  if (cur.dates?.filed) items.push([cur.dates.filed, 'Case filed']);
+  (cur.hearings || []).forEach(h => items.push([h.date, `Hearing: ${h.type}${hv(h.result) ? ' — ' + h.result : ''}`]));
+  (cur.events || []).filter(e => e.type === 'order').forEach(e => items.push([e.date, e.description]));
+  (cur.sentencing || []).forEach(s => items.push([s.sentenceDate, `Sentenced on ${s.chargeRef || s.charge || 'charge'}`]));
+  if (cur.dates?.closed) items.push([cur.dates.closed, 'Case closed']);
+  const tl = items.filter(i => hv(i[0]) && parse(i[0])).sort((a, b) => new Date(a[0]) - new Date(b[0]));
+  const grid = (head, rows) => `<div class="table-scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? '' : ' class="tight"'}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<section class="card"><header><h3>Internal notes</h3><span class="m">Visible only to court staff</span></header>
+      <div class="acts" style="align-items:flex-start;margin-bottom:12px"><textarea class="in" id="nt-in" rows="2" style="flex:1;min-width:220px" placeholder="Add an internal note" aria-label="Internal note"></textarea>${btn('addnote', 'Add note', '')}</div>
+      ${notes.length ? notes.map(n => `<div class="note"><small>${esc(n.by)} · ${ago(n.at)}</small>${esc(n.text)}</div>`).join('') : '<p class="m">No internal notes yet.</p>'}</section>
+    <section class="card"><header><h3>Notices</h3><span class="m">Issued automatically by the system</span></header>${nt.length ? grid(['Issued', 'Notice', 'Type', 'Text'], nt.map(n => [ago(n.at), `<b>${esc(n.title || n.type)}</b>`, esc(n.type), esc(n.text)])) : '<p class="m">No notices have been issued yet.</p>'}</section>
+    <section class="card"><header><h3>Audit log</h3></header>${au.length ? grid(['Date and time', 'Action', 'User', 'Role'], au.map(a => [esc(fmtDT(a.at)), esc(a.action), esc(a.by), esc(a.byRole || '—')])) : '<p class="m">No actions recorded yet.</p>'}</section>
+    <section class="card"><header><h3>Timeline</h3></header>${tl.length ? grid(['Date', 'Event'], tl.map(i => [esc(fmtDate(i[0])), esc(i[1])])) : '<p class="m">Not enough case history yet to build a timeline.</p>'}</section>`;
+}
+
+/* ── Dialogs ────────────────────────────────────────────────────────── */
+const errText = e => e instanceof UserError ? e.message : e?.code === 'permission-denied' ? 'Your account is not allowed to change this record. The Firestore security rules must let court staff update cases and caseManagement. (permission-denied)' : `We could not save this change. Check your connection and try again.${e?.code ? ' (' + e.code + ')' : ''}`;
+const dlg = $('dlg'); let dlgOk = null, dlgChange = null;
+function modal({ title, body, ok = 'Save', okCls = '', wide = false, onOk, onChange }) {
+  dlgChange = onChange || null;
+  $('dlg-t').textContent = title; $('dlg-b').innerHTML = body; $('dlg-e').innerHTML = ''; dlg.classList.toggle('wide', wide);
+  $('dlg-f').innerHTML = `<button class="btn outline" type="button" data-close>Cancel</button><button class="btn ${okCls}" type="button" id="dlg-ok">${ok}</button>`;
+  dlgOk = onOk; if (!dlg.open) dlg.showModal(); dlg.querySelector('#dlg-b input:not([type=hidden]):not(.vh):not([disabled]),#dlg-b select,#dlg-b textarea')?.focus();
+}
+async function runOk() {
+  const b = $('dlg-ok'), label = b.textContent; b.disabled = true; b.textContent = 'Saving…'; $('dlg-e').innerHTML = '';
+  try { await dlgOk(); dlg.close(); draw(); }
+  catch (e) { if (!(e instanceof UserError)) console.error(e); $('dlg-e').innerHTML = `<div class="alert" role="alert">${esc(errText(e))}</div>`; b.disabled = false; b.textContent = label; }
+}
+const ask = (title, text, ok = 'Confirm', cls = '') => new Promise(res => { let yes = false; modal({ title, body: `<p>${text}</p>`, ok, okCls: cls, onOk: async () => { yes = true; res(true); } }); dlg.addEventListener('close', () => { if (!yes) res(false); }, { once: true }); });
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); else if (e.target.closest('#dlg-ok')) runOk(); });
+dlg.addEventListener('change', e => { dlgChange?.(e); if (e.target.type === 'file') $(e.target.id + '-n').textContent = e.target.files[0]?.name || 'No file chosen'; });
+const flash = (t, kind = 'ok') => { note = t; noteKind = kind; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+const fld = (label, id, v = '', o = {}) => `<label class="f"><span>${label}</span><input id="${id}" type="${o.type || 'text'}" value="${esc(v)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.list ? ` list="${o.list}"` : ''}${o.step ? ` step="${o.step}"` : ''}>${o.hint ? `<small>${o.hint}</small>` : ''}</label>`;
+const area = (label, id, v = '', ph = '') => `<label class="f"><span>${label}</span><textarea id="${id}" placeholder="${esc(ph)}">${esc(v)}</textarea></label>`;
+const selF = (label, id, opts, v) => `<label class="f"><span>${label}</span><select id="${id}">${opts.map(x => { const [ov, ol] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(ov)}"${ov === v ? ' selected' : ''}>${esc(ol)}</option>`; }).join('')}</select></label>`;
+const dlist = (id, l) => `<datalist id="${id}">${l.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
+/* Public visibility of struck and sealed entries. Chief judges and justices always keep access. */
+const visFields = (e = {}, strike = false) => {
+  const a = { parties: true, attorneys: true, staff: true, ...(e.sealAccess || {}) };
+  return `<div class="vis">${strike ? selF('If struck, should the public see the entry?', 'vz-strike', [['hidden', 'No, remove it from the public docket'], ['shown', 'Yes, show it with a line through it']], e.strikeVisibility || 'hidden') : ''}
+    ${selF('If sealed, should the public see that the entry exists?', 'vz-seal', [['listed', 'Yes, show a sealed entry (contents withheld)'], ['hidden', 'No, hide it completely']], e.sealVisibility || 'listed')}
+    <div class="f"><span>If sealed, who may open it besides the chief judge and justices?</span>
+      <label class="opt"><input type="checkbox" id="vz-a-parties" ${a.parties ? 'checked' : ''}><div><b>Parties to the case</b></div></label>
+      <label class="opt"><input type="checkbox" id="vz-a-atty" ${a.attorneys ? 'checked' : ''}><div><b>Attorneys of record</b></div></label>
+      <label class="opt"><input type="checkbox" id="vz-a-staff" ${a.staff ? 'checked' : ''}><div><b>Court staff</b></div></label></div>
+    ${area('Internal note: why this is ' + (strike ? 'struck or sealed' : 'sealed') + ' (court staff only, never shown to the public or parties)', 'vz-note', e.internalNote || '', 'e.g. Struck as duplicate of #12; sealed per MCR 8.119(I)')}</div>`;
+};
+const visRead = strike => ({ internalNote: val('vz-note') || null, ...(strike ? { strikeVisibility: val('vz-strike') || 'hidden' } : {}), sealVisibility: val('vz-seal') || 'listed', sealAccess: { parties: $('vz-a-parties').checked, attorneys: $('vz-a-atty').checked, staff: $('vz-a-staff').checked } });
+const g2 = (...c) => `<div class="cols">${c.join('')}</div>`, g3 = (...c) => `<div class="cols3">${c.join('')}</div>`;
+const val = id => ($(id)?.value || '').trim();
+const fileIn = (id, label) => `<div class="f"><span>${label}</span><div class="acts"><input class="vh" type="file" id="${id}" accept="application/pdf,.pdf"><label for="${id}" class="btn outline sm">Choose PDF</label><small id="${id}-n" style="display:inline">No file chosen</small></div></div>`;
+const partyNames = () => plist(cur).map(p => p.name);
+const judgeOpts = () => { const p = pool(cur.court), names = p.map(j => j.name); return [...(cur.judge && !names.includes(cur.judge) ? [[cur.judge, cur.judge]] : []), ...p.map(j => [j.name, `${j.name} — ${j.role}`])]; };
+
+/* Case details */
+function editDetails() {
+  const c = cur, sf = subField(c), st = [...new Set([...(c.status && !STATUSES.includes(c.status) ? [c.status] : []), ...STATUSES])], showLower = c.court === SUPREME_COURT || /appell|appeal/i.test(c.caseType || '') || hv(c.dates?.lowerCourtDecisionDate);
+  modal({ title: 'Edit case details', wide: true, body: g2(selF('Status', 'ed-status', st, c.status || st[0]), sf ? fld('Sub-type', 'ed-sub', subOf(c), { ph: 'e.g. offense type, appeal type' }) : '<div></div>')
+    + (showLower ? g2(fld('Lower court decision date', 'ed-lower', inDate(c.dates?.lowerCourtDecisionDate), { type: 'date' }), '<div></div>') : '')
+    + fld('Case caption', 'ed-title', c.caseTitleOverride || '', { ph: 'Leave blank to build it from the parties', hint: 'Overrides the caption that is built from the parties.' }) + area('Docket summary', 'ed-summary', c.docketSummary || '', 'Short public summary of the case')
+    + '<p class="m">The judge and courtroom are set by assignment. Use Recuse or reassign on the Overview tab to change them.</p>',
+    onOk: async () => {
+      const status = val('ed-status'), sub = $('ed-sub') ? val('ed-sub') || null : undefined, was = c.status;
+      await change(d => { const dates = { ...(d.dates || {}) };
+        if ($('ed-lower')) dates.lowerCourtDecisionDate = isoDate(val('ed-lower'));
+        if (status === 'Closed' && d.status !== 'Closed') dates.closed = now(); if (status !== 'Closed' && d.status === 'Closed') dates.closed = null;
+        return { status, dates, docketSummary: val('ed-summary') || null, caseTitleOverride: val('ed-title') || null, ...(sf && sub !== undefined ? { [sf]: sub } : {}) }; },
+        'Updated case details' + (status !== was ? ` (status ${was || 'none'} to ${status})` : ''));
+    } });
+}
+
+/* Parties */
+function drawAtty(l) { $('pm-att').innerHTML = l.length ? l.map((a, i) => `<div class="arow"><input class="in a-name" placeholder="Attorney name" aria-label="Attorney name" value="${esc(a.name)}"><input class="in a-bar" placeholder="Bar number" aria-label="Bar number" value="${esc(a.bar)}">${btn(`rmatty:${i}`, 'Remove')}</div>`).join('') : '<p class="m" style="margin-bottom:10px">Self-represented</p>'; }
+const readAtty = () => [...document.querySelectorAll('#pm-att .arow')].map(r => ({ name: r.querySelector('.a-name').value, bar: r.querySelector('.a-bar').value }));
+function partyModal(idx) {
+  const old = idx >= 0 ? cur.parties[idx] : {}, ro = roleOptions(cur), cr = old.role || ro[0], showSvc = r => defSide(r), showResp = r => sideOf(r) === 0;
+  modal({ title: idx >= 0 ? 'Edit party' : 'Add a party', wide: true, ok: 'Save party',
+    onChange: e => { if (e.target.id === 'pm-role') { $('pm-svc').hidden = !showSvc(e.target.value); $('pm-resp').hidden = !showResp(e.target.value); } },
+    body: selF('Role', 'pm-role', ro.includes(cr) ? ro : [cr, ...ro], cr)
+    + g2(fld('Full name', 'pm-name', old.name || ''), fld('Aliases', 'pm-aliases', (old.aliases || []).join(', '), { ph: 'a/k/a names, separated by commas' })) + g2(fld('Date of birth', 'pm-dob', inDate(old.dob), { type: 'date' }), fld('Michigan PIN', 'pm-pin', old.pin || ''))
+    + `<div class="f"><span>Counsel of record</span><div id="pm-att"></div>${btn('addatty', 'Add an attorney')}<small>The first attorney listed is lead counsel.</small></div>`
+    + `<div id="pm-svc"${showSvc(cr) ? '' : ' hidden'}><h4 class="mt">Service</h4>` + g3(selF('Service status', 'pm-served', [['no', 'Not yet served'], ['yes', 'Served']], isServed(old) ? 'yes' : 'no'), fld('Date served', 'pm-service', inDate(old.serviceDate), { type: 'date' }),
+        selF('Method', 'pm-method', [['', '—'], 'Personal service', 'Substituted service', 'Certified mail', 'Publication', 'Electronic service', 'Acceptance or waiver'], old.serviceMethod || '')) + fld('Answer date', 'pm-answer', inDate(old.answerDate), { type: 'date' }) + '</div>'
+    + `<div id="pm-resp"${showResp(cr) ? '' : ' hidden'}>${fld('Response date', 'pm-response', inDate(old.responseDate), { type: 'date' })}</div>`
+    + area('Additional fields', 'pm-extra', (old.additionalFields || []).map(f => `${f.label}: ${f.value}`).join('\n'), 'One “Label: Value” per line'),
+    onOk: async () => {
+      const name = val('pm-name'); if (!name) bad('Enter the party’s name.');
+      const att = readAtty().filter(a => a.name.trim()).map(a => ({ name: a.name.trim(), ...(a.bar.trim() ? { barNumber: a.bar.trim() } : {}) }));
+      const r = val('pm-role'), next = { ...old, role: r, name }, put = (k, v) => { if (v && (!Array.isArray(v) || v.length)) next[k] = v; else delete next[k]; };
+      put('dob', isoDate(val('pm-dob'))); put('pin', val('pm-pin')); put('aliases', val('pm-aliases').split(',').map(s => s.trim()).filter(Boolean));
+      if (showSvc(r)) {
+        const served = val('pm-served') === 'yes'; if (served && !val('pm-service')) bad('Enter the date the party was served.');
+        next.served = served; put('serviceDate', served ? isoDate(val('pm-service')) : null); put('serviceMethod', served ? val('pm-method') : ''); put('answerDate', isoDate(val('pm-answer'))); delete next.responseDate;
+      } else { delete next.served; delete next.serviceDate; delete next.serviceMethod; delete next.answerDate; put('responseDate', showResp(r) ? isoDate(val('pm-response')) : null); }
+      put('additionalFields', val('pm-extra').split('\n').map(s => s.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > -1 ? { label: l.slice(0, i).trim(), value: l.slice(i + 1).trim() } : { label: l, value: '' }; }));
+      next.selfRepresented = !att.length; if (att.length) { next.attorney = att[0]; next.attorneys = att; } else { delete next.attorney; delete next.attorneys; }
+      if (next.dob) delete next.dobUnknown; if (next.pin) delete next.pinUnknown;
+      const newlyServed = showSvc(r) && next.served && !isServed(old);
+      await listChange('parties', idx, () => next, idx >= 0 ? `Edited party: ${name}${newlyServed ? ' (marked as served)' : ''}` : `Added party: ${name} (${next.role})`,
+        newlyServed ? () => ({ type: 'event', date: now(), description: `Proof of service: ${name} served${next.serviceMethod ? ' by ' + next.serviceMethod.toLowerCase() : ''} on ${fmtDate(next.serviceDate)}` }) : null);
+    } });
+  drawAtty(counselOf(old).map(a => ({ name: a.name, bar: a.barNumber || '' })));
+}
+
+/* Charges */
+const nextCount = arr => (arr || []).reduce((m, c) => Math.max(m, parseInt(c.count, 10) || 0), 0) + 1;
+function chargeModal(idx) {
+  const x = idx >= 0 ? cur.charges[idx] : {};
+  modal({ title: idx >= 0 ? 'Edit charge' : 'Add a charge', wide: true, ok: 'Save charge', body: fld('Charge name', 'ch-name', x.chargeName || x.title || '', { list: 'ch-names' })
+    + dlist('ch-names', ['Operating While Intoxicated', 'Disorderly Conduct', 'Domestic Violence', 'Larceny', 'Assault and Battery', 'Possession of Controlled Substance', 'Speeding', 'Driving Without a License'])
+    + g2(fld('Statute', 'ch-statute', x.statute || ''), selF('Classification', 'ch-class', [['', '—'], 'Felony', 'Misdemeanor', 'Civil Infraction'], x.classification || ''))
+    + g2(fld('Arraignment date', 'ch-arr', inDate(x.arraignmentDate), { type: 'date' }), fld('Preliminary exam date', 'ch-pre', inDate(x.prelimExamDate), { type: 'date' }))
+    + g2(fld('Disposition', 'ch-disp', x.disposition || (idx >= 0 ? '' : 'Pending'), { list: 'ch-disps' }), fld('Disposition date', 'ch-dd', inDate(x.dispositionDate), { type: 'date' })) + dlist('ch-disps', ['Pending', 'Guilty', 'Not Guilty', 'Dismissed', 'Nolle Prosequi', 'Diversion', 'Plea Bargain'])
+    + selF('Enhanced penalty sought', 'ch-enh', [['', '—'], ['yes', 'Yes'], ['no', 'No']], x.enhancedPenalty === true ? 'yes' : x.enhancedPenalty === false ? 'no' : '') + area('Amendments or reductions', 'ch-amend', x.amendments || '')
+    + `<p class="m">Count numbers are assigned automatically in filing order.</p>`,
+    onOk: async () => {
+      const name = val('ch-name'); if (!name) bad('Enter the charge name.'); const e = val('ch-enh');
+      const o = { chargeName: name, statute: val('ch-statute') || null, classification: val('ch-class') || null, arraignmentDate: isoDate(val('ch-arr')), prelimExamDate: isoDate(val('ch-pre')), disposition: val('ch-disp') || 'Pending', dispositionDate: isoDate(val('ch-dd')), enhancedPenalty: e === '' ? null : e === 'yes', amendments: val('ch-amend') || null };
+      await listChange('charges', idx, (old, d) => ({ ...(old || {}), ...o, count: old?.count || nextCount(d.charges) }), idx >= 0 ? `Edited charge: ${name}` : `Added charge: ${name}`);
+    } });
+}
+
+/* Bonds */
+function bondModal(idx) {
+  const x = idx >= 0 ? cur.bonds[idx] : {};
+  modal({ title: idx >= 0 ? 'Edit bond' : 'Set a bond', wide: true, ok: idx >= 0 ? 'Save changes' : 'Save bond', body: g2(fld('Amount', 'bd-amt', x.amount ?? '', { type: 'number', step: '0.01', ph: '0.00' }), selF('Type', 'bd-type', ['Cash', 'Surety', 'Personal Recognizance'], x.type || 'Cash'))
+    + g2(fld('Posted by', 'bd-by', x.postedBy || '', { ph: 'Defendant', list: 'bd-parties' }), fld('Presiding judge', 'bd-judge', x.judge || cur.judge || '')) + dlist('bd-parties', partyNames())
+    + g2(fld('Receipt number', 'bd-rec', x.receipt || ''), fld('Order date', 'bd-od', inDate(x.orderDate) || inDate(now()), { type: 'date' })) + g2(fld('Date posted', 'bd-pd', inDate(x.postedDate), { type: 'date' }), fld('Closed or released', 'bd-cd', inDate(x.closedDate), { type: 'date' }))
+    + fld('Payee (refund)', 'bd-payee', x.payee || '', { list: 'bd-parties' }) + area('Conditions', 'bd-cond', (x.conditions || []).join('\n'), 'One per line') + area('Notes', 'bd-notes', x.notes || ''),
+    onOk: async () => {
+      const amount = parseFloat(val('bd-amt')) || 0, type = val('bd-type') || 'Cash', judge = val('bd-judge') || cur.judge || null;
+      const o = { amount, type, postedBy: val('bd-by') || 'Defendant', judge, receipt: val('bd-rec') || null, orderDate: isoDate(val('bd-od')) || now(), postedDate: isoDate(val('bd-pd')), closedDate: isoDate(val('bd-cd')), payee: val('bd-payee') || null, conditions: val('bd-cond').split('\n').map(s => s.trim()).filter(Boolean), notes: val('bd-notes') || null };
+      await listChange('bonds', idx, old => ({ ...(old || {}), ...o, actions: old?.actions || [] }), idx >= 0 ? `Edited bond: ${type} — ${money(amount)}` : `Set bond: ${type} — ${money(amount)}`,
+        idx >= 0 ? null : () => ({ type: 'order', date: now(), description: `Bond set: ${type} — ${money(amount)}`, judge }));
+    } });
+}
+function bondActionModal(i) {
+  modal({ title: 'Add a bond action', body: fld('Action', 'ba-act', '', { ph: 'e.g. Bond posted, Bond revoked, Bond forfeited', list: 'ba-list' }) + dlist('ba-list', ['Bond posted', 'Bond revoked', 'Bond forfeited', 'Bond exonerated', 'Bond released']) + fld('Judge', 'ba-judge', cur.judge || ''),
+    onOk: async () => { const action = val('ba-act'); if (!action) bad('Enter the bond action.'); const judge = val('ba-judge') || cur.judge || null;
+      await listChange('bonds', i, b => ({ ...b, actions: [...(b.actions || []), { date: now(), action, judge }] }), `Bond action recorded: ${action}`, () => ({ type: 'event', date: now(), description: `Bond action: ${action}`, judge })); } });
+}
+
+/* Dispositions and sentencing */
+const SENT_OUT = { Criminal: ['Guilty', 'Not Guilty', 'Dismissed', 'Nolle Prosequi', 'Diversion'], Traffic: ['Responsible', 'Responsible with explanation', 'Not Responsible', 'Dismissed'] };
+const SENTENCED = ['Guilty', 'Responsible', 'Responsible with explanation', 'Diversion'];
+const isSentence = s => !s.outcome || SENTENCED.includes(s.outcome);   // older records have no outcome: they are all sentences
+const OUT_TEXT = { 'Not Guilty': 'Verdict: Not guilty', Dismissed: 'Charge dismissed', 'Nolle Prosequi': 'Nolle prosequi entered', Diversion: 'Deferred or diversion order entered', Guilty: 'Sentencing entered', 'Not Responsible': 'Determination: Not responsible', Responsible: 'Determination: Responsible', 'Responsible with explanation': 'Determination: Responsible with explanation' };
+function sentModal(idx) {
+  const s = idx >= 0 ? cur.sentencing[idx] : {}, c = s.communityServiceOrIncarceration || {}, p = s.probation || {}, l = s.license || {}, outs = SENT_OUT[cur.caseType] || SENT_OUT.Criminal, o0 = s.outcome || outs[0];
+  const pending = (cur.charges || []).filter(x => !hv(x.disposition) || x.disposition === 'Pending'), open = !/closed|disposed/i.test(cur.status || '');
+  modal({ title: idx >= 0 ? 'Edit disposition' : 'Record a disposition', wide: true, ok: 'Save',
+    onChange: e => { if (e.target.id === 'sn-out') $('sn-sent').hidden = !SENTENCED.includes(e.target.value); },
+    body: fld('Charge', 'sn-charge', s.chargeRef || s.charge || '', { ph: 'Charge this outcome applies to', list: 'sn-charges' }) + dlist('sn-charges', (cur.charges || []).map(x => x.chargeName || x.title || ''))
+    + g2(selF('Outcome', 'sn-out', outs, o0), fld('Date', 'sn-date', inDate(s.outcomeDate || s.sentenceDate), { type: 'date', hint: 'Date of the verdict, dismissal or sentence.' }))
+    + `<div id="sn-sent"${SENTENCED.includes(o0) ? '' : ' hidden'}><h4>Sentence</h4>` + fld('Facility', 'sn-fac', s.facility || '') + g2(fld('Probation term', 'sn-prob', s.probationTerm || '', { ph: 'e.g. 12 months' }), fld('Incarceration term', 'sn-inc', s.incarcerationTerm || '', { ph: 'e.g. 30 days' }))
+    + '<h4 class="mt">Community service or incarceration</h4>' + g2(fld('Result', 'sn-cres', c.result || '', { list: 'sn-cr' }), fld('Location', 'sn-cloc', c.location || '')) + dlist('sn-cr', ['Completed', 'In Progress', 'Not Started', 'Violated'])
+    + g2(fld('Credit for time served', 'sn-credit', c.creditTimeServed || ''), fld('Terms', 'sn-terms', c.terms || '')) + g2(selF('Concurrency', 'sn-conc', [['', '—'], 'Concurrent', 'Consecutive'], c.concurrency || ''), selF('Deferred adjudication', 'sn-def', [['', '—'], ['yes', 'Yes'], ['no', 'No']], c.deferredAdjudication === true ? 'yes' : c.deferredAdjudication === false ? 'no' : ''))
+    + '<h4 class="mt">Probation</h4>' + g2(fld('Probation officer', 'sn-po', p.officer || ''), fld('Term', 'sn-pterm', p.term || '')) + area('Conditions', 'sn-pc', (p.conditions || []).join('\n'), 'One per line')
+    + '<h4 class="mt">License</h4>' + g2(fld('Status', 'sn-ls', l.status || '', { list: 'sn-lsl' }), fld('Days suspended or revoked', 'sn-ld', l.daysSuspended || '')) + dlist('sn-lsl', ['Valid', 'Suspended', 'Revoked', 'Restricted'])
+    + fld('Restrictions', 'sn-lr', l.restrictions || '') + '</div>' + area('Notes', 'sn-notes', s.notes || '')
+    + (open ? `<label class="opt"><input type="checkbox" id="sn-close" ${pending.length <= 1 ? 'checked' : ''}><div><b>Mark the case as Disposed</b><small>Leave this checked when every charge now has an outcome.</small></div></label>` : ''),
+    onOk: async () => {
+      const chargeRef = val('sn-charge'); if (!chargeRef) bad('Specify the charge.'); const outcome = val('sn-out'), sentenced = SENTENCED.includes(outcome), date = isoDate(val('sn-date')); if (!date) bad('Enter the date.');
+      const d = val('sn-def'), closeIt = $('sn-close')?.checked;
+      const rec = { chargeRef, outcome, outcomeDate: date, sentenceDate: outcome === 'Diversion' || !sentenced ? null : date, notes: val('sn-notes') || null };
+      const sent = { facility: val('sn-fac') || null, probationTerm: val('sn-prob') || null, incarcerationTerm: val('sn-inc') || null,
+        communityServiceOrIncarceration: { result: val('sn-cres') || null, location: val('sn-cloc') || null, creditTimeServed: val('sn-credit') || null, terms: val('sn-terms') || null, concurrency: val('sn-conc') || null, deferredAdjudication: d === '' ? null : d === 'yes' },
+        probation: { officer: val('sn-po') || null, term: val('sn-pterm') || null, conditions: val('sn-pc').split('\n').map(x => x.trim()).filter(Boolean) },
+        license: { status: val('sn-ls') || null, daysSuspended: val('sn-ld') || null, restrictions: val('sn-lr') || null } };
+      const text = `${OUT_TEXT[outcome] || outcome} — ${chargeRef}`;
+      await listChange('sentencing', idx, old => { const r = { ...(old || {}), ...rec }; if (sentenced) Object.assign(r, sent); else for (const k of Object.keys(sent)) delete r[k]; return r; },
+        idx >= 0 ? `Edited disposition for ${chargeRef}: ${outcome}` : `Recorded disposition for ${chargeRef}: ${outcome}`,
+        idx >= 0 ? null : () => ({ type: 'order', date: now(), description: text, judge: cur.judge || null }),
+        (res, dd) => { const p = { charges: (dd.charges || []).map(x => (x.chargeName || x.title) === chargeRef ? { ...x, disposition: outcome, dispositionDate: date } : x) }; if (closeIt && !/closed|disposed/i.test(dd.status || '')) p.status = 'Disposed'; return p; });
+      if (idx < 0) await notify({ type: 'NEF', title: 'Notice of Entry of Order', text: `${text} was entered on the docket.` });
+    } });
+}
+
+/* Judgments, rulings and dispositions (civil, special proceedings, administrative, appellate) */
+const SMALL_OUT = ['Judgment for plaintiff', 'Judgment for defendant', 'Default judgment', 'Consent judgment', 'Settled — dismissed', 'Dismissed with prejudice', 'Dismissed without prejudice'];
+const CIVIL_OUT = ['Judgment for plaintiff', 'Judgment for defendant', 'Default judgment', 'Consent judgment', 'Summary disposition granted', 'No cause of action', 'Settled — dismissed', 'Dismissed with prejudice', 'Dismissed without prejudice', 'Transferred'];
+const SPECIAL_OUT = ['Petition granted', 'Petition granted in part', 'Petition denied', 'Writ issued', 'Writ denied', 'Consent order', 'Settled', 'Withdrawn', 'Dismissed'];
+const APPEAL_OUT = ['Affirmed', 'Reversed', 'Reversed and remanded', 'Vacated', 'Vacated and remanded', 'Remanded', 'Leave granted', 'Leave denied', 'Dismissed', 'Other'];
+const NONFINAL = ['Leave granted', 'Remanded', 'Reversed and remanded', 'Vacated and remanded', 'Petition granted in part'];
+const RES = {
+  civil: { tab: 'Judgments', title: 'Judgments and orders', add: 'Enter a judgment', verb: 'Judgment entered', out: CIVIL_OUT, matters: ['Claim', 'Counterclaim', 'Cross-claim', 'Third-party claim'], none: 'No judgments yet.' },
+  small: { tab: 'Judgments', title: 'Judgments and orders', add: 'Enter a judgment', verb: 'Judgment entered', out: SMALL_OUT, matters: ['Claim', 'Counterclaim'], none: 'No judgments yet.' },
+  special: { tab: 'Rulings', title: 'Rulings on petitions', add: 'Enter a ruling', verb: 'Ruling entered', out: SPECIAL_OUT, matters: ['Petition to set aside conviction', 'Petition for writ of habeas corpus', 'Petition for name change', 'Petition for protective order', 'Other petition'], none: 'No rulings yet.' },
+  appeal: { tab: 'Dispositions', title: 'Dispositions', add: 'Enter a disposition', verb: 'Disposition entered', out: APPEAL_OUT, matters: ['Judgment or order appealed', 'Application for leave to appeal'], none: 'No dispositions yet.' }
+};
+const resKind = c => c.court === SUPREME_COURT || /^(appellate|administrative)$/i.test(c.caseType || '') ? 'appeal' : subOf(c) === 'Special Proceedings' ? 'special' : subOf(c) === 'Small Claims' ? 'small' : 'civil';
+function judgmentModal(idx) {
+  const kind = resKind(cur), k = RES[kind], j = idx >= 0 ? cur.judgments[idx] : {}, o0 = j.outcome || k.out[0], open = !/closed|disposed/i.test(cur.status || '');
+  modal({ title: idx >= 0 ? 'Edit entry' : k.add, wide: true, ok: 'Save',
+    body: g2(fld(kind === 'special' ? 'Petition' : 'Matter', 'jd-matter', j.matter || '', { list: 'jd-matters', ph: kind === 'special' ? 'e.g. Petition to set aside conviction' : '' }), selF('Outcome', 'jd-out', k.out, o0)) + dlist('jd-matters', k.matters)
+    + g2(fld('Date entered', 'jd-date', inDate(j.judgmentDate) || inDate(now()), { type: 'date' }), fld('Effective date', 'jd-eff', inDate(j.effectiveDate), { type: 'date' }))
+    + g2(fld('In favor of', 'jd-for', j.inFavorOf || '', { list: 'jd-parties' }), fld('Against', 'jd-against', j.against || '', { list: 'jd-parties' })) + dlist('jd-parties', partyNames())
+    + (kind !== 'appeal' ? g2(fld('Amount awarded', 'jd-amt', j.amount ?? '', { type: 'number', step: '0.01', ph: '0.00', hint: 'Money judgment, settlement payment, costs or restitution.' }), kind === 'special' ? fld('Underlying case number', 'jd-rel', j.relatedCaseNumber || '', { hint: 'The conviction or detention this petition concerns, if any.' }) : '<div></div>') : '')
+    + area(kind === 'special' ? 'Relief granted or denied' : 'Relief or terms', 'jd-relief', j.relief || '', kind === 'special' ? 'e.g. Conviction set aside under MCL 780.621; release ordered' : 'Settlement or consent terms, equitable relief, or the court’s holding')
+    + area('Conditions', 'jd-cond', (j.conditions || []).join('\n'), 'One per line, such as payment schedule or compliance terms') + g2(fld('Compliance review date', 'jd-review', inDate(j.reviewDate), { type: 'date' }), fld('Appeal deadline', 'jd-appeal', inDate(j.appealDeadline), { type: 'date' }))
+    + area('Notes', 'jd-notes', j.notes || '')
+    + (idx < 0 && kind !== 'appeal' ? `<label class="opt"><input type="checkbox" id="jd-fin" checked><div><b>Create a financial order for the amount</b><small>Adds the amount to Financials against the party named under Against, when an amount is entered.</small></div></label>` : '')
+    + (idx < 0 && open ? `<label class="opt"><input type="checkbox" id="jd-close" ${NONFINAL.includes(o0) ? '' : 'checked'}><div><b>Mark the case as Disposed</b><small>Leave unchecked when more remains to be decided.</small></div></label>` : ''),
+    onOk: async () => {
+      const outcome = val('jd-out'), date = isoDate(val('jd-date')); if (!date) bad('Enter the date entered.');
+      const amount = $('jd-amt') && val('jd-amt') !== '' ? parseFloat(val('jd-amt')) || 0 : null, matter = val('jd-matter') || null, against = val('jd-against') || null, relief = val('jd-relief') || null;
+      const rec = { matter, outcome, judgmentDate: date, effectiveDate: isoDate(val('jd-eff')), inFavorOf: val('jd-for') || null, against, amount, relief, relatedCaseNumber: $('jd-rel') ? val('jd-rel') || null : j.relatedCaseNumber || null,
+        conditions: val('jd-cond').split('\n').map(x => x.trim()).filter(Boolean), reviewDate: isoDate(val('jd-review')), appealDeadline: isoDate(val('jd-appeal')), notes: val('jd-notes') || null };
+      const makeFin = idx < 0 && $('jd-fin')?.checked && amount > 0, closeIt = idx < 0 && $('jd-close')?.checked, text = `${k.verb}: ${outcome}${matter ? ' — ' + matter : ''}${amount > 0 ? ` (${money(amount)})` : ''}`;
+      await listChange('judgments', idx, old => ({ ...(old || {}), ...rec, ...(old ? {} : { enteredBy: account.name, enteredAt: now() }) }), idx >= 0 ? `Edited judgment entry: ${outcome}` : `${k.verb}: ${outcome}${matter ? ' — ' + matter : ''}`,
+        idx >= 0 ? null : () => ({ type: 'order', date: now(), description: text, comment: relief, judge: cur.judge || null, enteredBy: account.name, enteredByRole: role }),
+        (res, d) => { const p = {}; if (makeFin) p.financialOrders = [...(d.financialOrders || []), { id: F.newId('FO'), type: 'Money Judgment', amount, originalAmount: amount, payor: against, dueDate: rec.effectiveDate, description: matter ? `Judgment: ${matter}` : 'Judgment', assessmentDate: now(), assessedBy: account.name, payments: [], adjustments: [], garnishments: [] }]; if (closeIt && !/closed|disposed/i.test(d.status || '')) p.status = 'Disposed'; return p; });
+      if (idx < 0) await notify({ type: 'NEF', title: 'Notice of Entry of Order', text: `${text} was entered on the docket.` });
+    } });
+}
+
+/* Mediation and ADR */
+const ADR_TYPES = ['Facilitative mediation', 'Case evaluation', 'Arbitration', 'Judicial settlement conference', 'Settlement conference', 'Other ADR'];
+const ADR_RESULTS = ['Pending', 'Rescheduled', 'Settled', 'Partial settlement', 'Award issued', 'Impasse', 'Parties did not appear', 'Cancelled'];
+function adrModal(idx) {
+  const a = idx >= 0 ? cur.adr[idx] : {};
+  modal({ title: idx >= 0 ? 'Update ADR referral' : 'Refer to mediation or ADR', wide: true, ok: 'Save',
+    body: g2(selF('Type', 'ad-type', ADR_TYPES, a.type || ADR_TYPES[0]), fld('Mediator, panel or arbitrator', 'ad-prov', a.provider || ''))
+    + g2(fld('Referral date', 'ad-ref', inDate(a.referredDate) || inDate(now()), { type: 'date' }), fld('Session date and time', 'ad-sess', inDT(a.sessionDate), { type: 'datetime-local' }))
+    + g2(selF('Result', 'ad-res', ADR_RESULTS, a.result || 'Pending'), fld('Settlement or award amount', 'ad-amt', a.amount ?? '', { type: 'number', step: '0.01', ph: '0.00' }))
+    + fld('Response deadline', 'ad-due', inDate(a.responseDeadline), { type: 'date', hint: 'For example, the deadline to accept or reject a case evaluation award.' }) + area('Settlement terms or award', 'ad-terms', a.terms || '') + area('Notes', 'ad-notes', a.notes || '')
+    + '<p class="m">When a case settles, enter the resulting dismissal or consent judgment under Judgments or Rulings.</p>',
+    onOk: async () => {
+      const type = val('ad-type'), result = val('ad-res'), sess = isoDT(val('ad-sess')), amt = val('ad-amt') !== '' ? parseFloat(val('ad-amt')) || 0 : null;
+      const rec = { type, provider: val('ad-prov') || null, referredDate: isoDate(val('ad-ref')), sessionDate: sess, result, amount: amt, responseDeadline: isoDate(val('ad-due')), terms: val('ad-terms') || null, notes: val('ad-notes') || null };
+      const changed = idx < 0 || result !== (a.result || 'Pending'), moved = idx < 0 ? !!sess : sess !== (a.sessionDate || null);
+      await listChange('adr', idx, old => ({ ...(old || {}), ...rec }), idx >= 0 ? `Updated ${type}: ${result}` : `Referred to ${type}`,
+        (res, d) => changed ? { type: 'event', date: now(), description: idx < 0 ? `Referred to ${type}${sess ? ' — session ' + fmtDT(sess) : ''}` : `${type}: ${result}${amt ? ' (' + money(amt) + ')' : ''}`, judge: cur.judge || null } : null);
+      if (moved && sess) await notify({ type: 'Notice of Hearing', title: `Notice of ${type}`, text: `${type}${rec.provider ? ' with ' + rec.provider : ''} is scheduled for ${fmtDT(sess)}.` });
+    } });
+}
+
+/* Assignment, recusal and reassignment */
+const assignPatch = j => ({ judge: j.name, judges: [j.name], judgeUid: j.uid || null, courtroomNumber: roomOf(j) });
+const roomText = j => roomOf(j) ? `, Courtroom ${roomOf(j)}` : '';
+async function randomize() {
+  const l = eligible(cur); if (!l.length) bad(`No ${eligibleRoles(cur).join(', ').toLowerCase()} account is available to draw for this case.`);
+  if (!(await ask('Randomize judge', `A judicial officer will be drawn at random from ${l.length} eligible (${esc(eligibleRoles(cur).join(', '))}). <b>Once drawn, the assignment is official</b> and can only change by recusal or administrative reassignment.`, 'Randomize judge'))) return;
+  const j = lot(l), rec = { at: now(), type: 'Initial assignment', method: 'By lot', from: null, to: j.name, toRole: j.role, reason: null, by: account.name, byRole: role };
+  await change(d => { if (d.judge) bad('A judge was assigned to this case while you were working. Reload to see the assignment.'); return { ...assignPatch(j), events: withEvent(d, { type: 'event', date: now(), description: `Case assigned by lot to ${j.name} (${j.role})${roomText(j)}`, judge: j.name }), assignmentHistory: [...(d.assignmentHistory || []), rec] }; },
+    `Randomly assigned the case to ${j.name} (${j.role})${roomText(j)}`);
+  await notify({ type: 'NEF', title: 'Notice of Case Assignment', text: `This case was assigned to ${j.name}${roomText(j)}.` });
+  flash(`Assigned to ${j.name} (${j.role})${roomText(j)}.`);
+}
+function reassignModal() {
+  if (!cur.judge) bad('No judge is assigned yet. Randomize a judge first.');
+  if (!canReassign(cur)) bad('Only the presiding judge or the chief judge can change the assignment.');
+  const others = eligible(cur).filter(j => j.name !== cur.judge), manual = canManual(cur), old = cur.judge;
+  const WHY = { 'Recusal': ['Condition constituting the recusal', 'Briefly state the condition that requires recusal'], 'Administrative reassignment': ['Good cause for reassignment', 'State the good cause for reassigning the case'] };
+  modal({ title: 'Recusal or reassignment', wide: true, ok: 'Reassign case', onChange: e => {
+      if (e.target.name === 'rs-method') $('rs-man').hidden = e.target.value !== 'manual';
+      if (e.target.id === 'rs-why') { $('rs-nl').textContent = WHY[e.target.value][0]; $('rs-nar').placeholder = WHY[e.target.value][1]; } },
+    body: `<div class="quote">Currently assigned to <b>${esc(old)}</b>${cur.courtroomNumber ? ' · ' + esc(roomLabel(cur.courtroomNumber)) : ''}</div>`
+    + selF('Reason', 'rs-why', [['Recusal', 'Recusal'], ['Administrative reassignment', 'Administrative reassignment (requires good cause)']], 'Recusal')
+    + `<label class="f"><span id="rs-nl">${WHY.Recusal[0]}</span><textarea id="rs-nar" placeholder="${WHY.Recusal[1]}"></textarea><small>A short narrative is required. It is recorded on the docket and in the assignment history.</small></label>`
+    + `<div class="f"><span>How should the new judicial officer be chosen?</span>`
+    + `<label class="opt on"><input type="radio" name="rs-method" value="lot" checked><div><b>By lot</b><small>Drawn at random from the ${others.length} other eligible ${esc(eligibleRoles(cur).join(', ').toLowerCase())}.</small></div></label>`
+    + `<label class="opt"><input type="radio" name="rs-method" value="manual" ${manual ? '' : 'disabled'}><div><b>Manual</b><small>${manual ? 'Choose the judicial officer yourself.' : 'Only the chief judge can choose the new judicial officer manually.'}</small></div></label></div>`
+    + `<div id="rs-man" hidden>${selF('Assign to', 'rs-to', others.map(j => [j.name, `${j.name} — ${j.role}${roomOf(j) ? ' · Courtroom ' + roomOf(j) : ''}`]), others[0]?.name)}</div>`,
+    onOk: async () => {
+      const why = val('rs-why'), nar = val('rs-nar'), method = document.querySelector('input[name=rs-method]:checked')?.value || 'lot';
+      if (!nar) bad(`Enter the ${WHY[why][0].toLowerCase()}.`); if (!others.length) bad('There is no other eligible judicial officer to assign.');
+      if (method === 'manual' && !manual) bad('Only the chief judge can assign manually.');
+      const j = method === 'manual' ? others.find(x => x.name === val('rs-to')) : lot(others); if (!j) bad('Choose the judicial officer to assign.');
+      const how = method === 'manual' ? 'manually' : 'by lot', rec = { at: now(), type: why, method: method === 'manual' ? 'Manual' : 'By lot', from: old, to: j.name, toRole: j.role, reason: nar, by: account.name, byRole: role };
+      await change(d => { if (d.judge !== old) bad('The assignment changed while you were working. Reload the case and try again.');
+        return { ...assignPatch(j), events: withEvent(d, { type: 'order', date: now(), description: `${why === 'Recusal' ? 'Recusal of ' + old : 'Administrative reassignment from ' + old}. Case reassigned ${how} to ${j.name} (${j.role})${roomText(j)}`, comment: nar, judge: j.name, enteredBy: account.name, enteredByRole: role }), assignmentHistory: [...(d.assignmentHistory || []), rec] }; },
+        `${why}: reassigned from ${old} to ${j.name} (${j.role}) ${how}. ${why === 'Recusal' ? 'Condition' : 'Good cause'}: ${nar}`);
+      await notify({ type: 'NEF', title: 'Notice of Case Reassignment', text: `This case was reassigned from ${old} to ${j.name}${roomText(j)}.` });
+    } });
+}
+
+/* Status */
+function statusModal() {
+  const st = [...new Set([...(cur.status && !STATUSES.includes(cur.status) ? [cur.status] : []), ...STATUSES])];
+  modal({ title: 'Change case status', ok: 'Update status', body: `<div class="quote">Current status: <b>${esc(cur.status || 'none')}</b></div>` + selF('New status', 'st-new', st, cur.status || st[0]) + area('Reason (optional)', 'st-why', '', 'Added to the docket entry'),
+    onOk: async () => {
+      const to = val('st-new'), from = cur.status || null; if (to === from) bad('Choose a different status.'); const why = val('st-why') || null;
+      await change(d => { const dates = { ...(d.dates || {}) }; if (to === 'Closed' && d.status !== 'Closed') dates.closed = now(); if (to !== 'Closed' && d.status === 'Closed') dates.closed = null;
+        return { status: to, dates, events: withEvent(d, { type: 'event', date: now(), description: `Case status changed${from ? ' from ' + from : ''} to ${to}`, comment: why, enteredBy: account.name, enteredByRole: role }) }; },
+        `Changed case status from ${from || 'none'} to ${to}${why ? '. Reason: ' + why : ''}`);
+    } });
+}
+
+/* Docket: add an entry */
+function entryAddModal() {
+  modal({ title: 'Add a docket entry', wide: true, ok: 'Add entry', body: g2(selF('Entry type', 'ea-type', [['event', 'Event'], ['filing', 'Filing'], ['order', 'Order']], 'event'), fld('Date and time', 'ea-date', inDT(now()), { type: 'datetime-local' }))
+    + fld('Description', 'ea-desc', '', { ph: 'e.g. Proof of service filed', list: 'ea-list' }) + dlist('ea-list', ['Proof of service filed', 'Correspondence received', 'Transcript ordered', 'Exhibit received', 'Case file transferred', 'Clerk’s note', 'Notice mailed'])
+    + fld('Filed or entered by (optional)', 'ea-by', '', { list: 'ea-parties' }) + dlist('ea-parties', partyNames()) + area('Comment', 'ea-comment') + g2(fld('Document link', 'ea-link', '', { ph: 'https://…' }), fileIn('ea-file', 'Or upload a PDF'))
+    + `<label class="opt"><input type="checkbox" id="ea-seal"><div><b>Seal this entry from public access</b></div></label>` + visFields({}, false),
+    onOk: async () => {
+      const desc = val('ea-desc'); if (!desc) bad('Enter a description.'); const type = val('ea-type'), file = $('ea-file').files[0], link = file ? await upload('case-filings', file) : val('ea-link') || null, sealed = $('ea-seal').checked;
+      await change(d => ({ events: withEvent(d, { type, date: isoDT(val('ea-date')) || now(), description: desc, comment: val('ea-comment') || null, documentLink: link, sealed, ...visRead(false), filedBy: val('ea-by') || account.name, enteredBy: account.name, enteredByRole: role, ...(type === 'order' ? { judge: cur.judge || null } : {}) }) }), `Added docket entry: ${desc}`);
+      if (type === 'order' && !sealed) await notify({ type: 'NEF', title: 'Notice of Entry of Order', text: `${desc} was entered on the docket.` });
+    } });
+}
+
+/* Hearings */
+const HTYPES = ['Motion Hearing', 'Status Conference', 'Pretrial Conference', 'Arraignment', 'Sentencing Hearing', 'Trial', 'Show Cause Hearing', 'Probation Violation Hearing', 'Small Claims Hearing', 'Traffic Hearing', 'Preliminary Examination', 'Jury Trial', 'Bench Trial', 'Oral Argument'];
+const TYPE_MINS = { Arraignment: 15, 'Pretrial Conference': 20, 'Small Claims Hearing': 30, 'Motion Hearing': 30, 'Preliminary Examination': 60, 'Traffic Hearing': 15, 'Jury Trial': 480, 'Bench Trial': 240, 'Sentencing Hearing': 30, Sentencing: 30, 'Oral Argument': 15 };
+const ATTEND = [['in-person', 'In person only'], ['hybrid', 'In person or by video'], ['video', 'Video only']];
+const ATTEND_LABEL = { 'in-person': 'In person', hybrid: 'In person or video', video: 'Video only' };
+const hMins = h => parseInt(h.minutes, 10) || TYPE_MINS[h.type] || 30;
+// A hearing conflicts when the same judicial officer, or the same courtroom, has another live hearing that overlaps in time.
+function conflicts(h, selfIdx) {
+  const s0 = new Date(h.date).getTime(), e0 = s0 + hMins(h) * 6e4, out = [];
+  cases.map(c => c._id === cur._id ? cur : c).forEach(c => (c.hearings || []).forEach((x, i) => {
+    if (c._id === cur._id && i === selfIdx || hv(x.result)) return; const xs = new Date(x.date).getTime(), xe = xs + hMins(x) * 6e4; if (isNaN(xs) || xe <= s0 || xs >= e0) return;
+    if (h.officer && x.officer === h.officer) out.push(`${h.officer} already has ${x.type} in ${c.caseId} at ${fmtTime(x.date)}`);
+    else if (h.attendance !== 'video' && x.attendance !== 'video' && h.courtroom && x.courtroom === h.courtroom) out.push(`${h.courtroom} is booked for ${x.type} in ${c.caseId} at ${fmtTime(x.date)}`);
+  }));
+  return out;
+}
+function hearingModal(idx, taskIdx) {
+  const h = idx >= 0 ? cur.hearings[idx] : {}, t = taskIdx != null && taskIdx >= 0 ? cm.tasks[taskIdx] : null, att0 = h.attendance || 'in-person', room0 = roomLabel(cur.courtroomNumber);
+  const roomFor = off => { const j = judges.find(x => x.name === (off || cur.judge)); return roomOf(j) ? 'Courtroom ' + roomOf(j) : room0; };
+  modal({ title: idx >= 0 ? 'Reschedule hearing' : 'Schedule a hearing', wide: true, ok: idx >= 0 ? 'Save changes' : 'Schedule hearing',
+    onChange: e => { const id = e.target.id;
+      if (id === 'hm-att') { const v = e.target.value; $('hm-vid').hidden = v === 'in-person'; if (v === 'video') $('hm-room').value = 'Videoconference'; else if ($('hm-room').value === 'Videoconference') $('hm-room').value = roomFor(val('hm-off')); }
+      if (id === 'hm-off' && val('hm-att') !== 'video') $('hm-room').value = roomFor(e.target.value); },
+    body: (t ? `<div class="quote">Scheduling in response to: ${esc(t.title)}</div>` : '') + g2(fld('Hearing type', 'hm-type', h.type || (t ? stripSuffix(t.title) : ''), { ph: 'e.g. Motion Hearing', list: 'hm-types' }), fld('Date and time', 'hm-date', inDT(h.date), { type: 'datetime-local' })) + dlist('hm-types', HTYPES)
+      + g2(selF('Presiding officer', 'hm-off', [['', `Judge of record (${cur.judge || 'unassigned'})`], ...judgeOpts()], h.officer || ''), fld('Location', 'hm-room', h.courtroom || (att0 === 'video' ? 'Videoconference' : roomFor(h.officer)), { hint: 'Follows the judge\'s courtroom. Videoconference for video-only hearings.' }))
+      + g2(selF('How parties attend', 'hm-att', ATTEND, att0), fld('Length (minutes)', 'hm-min', h.minutes || '', { type: 'number', ph: String(TYPE_MINS[h.type] || 30) }))
+      + `<div id="hm-vid"${att0 === 'in-person' ? ' hidden' : ''}>${fld('Video link', 'hm-url', h.videoUrl || '', { ph: 'https://…', hint: 'Parties see this link on their hearing. Leave blank to tell them to contact the clerk.' })}</div>`
+      + fld('Requested by', 'hm-req', h.requestedBy || (t ? t.filedBy : '') || '', { ph: 'e.g. Defense Counsel, Court, Plaintiff', list: 'hm-parties' }) + dlist('hm-parties', partyNames()) + area('Notes', 'hm-notes', h.notes || '')
+      + `<label class="opt"><input type="checkbox" id="hm-over"><div><b>Schedule even if it conflicts</b><small>Only needed when the judicial officer or courtroom is already booked at this time.</small></div></label>`,
+    onOk: async () => {
+      const type = val('hm-type'), dv = val('hm-date'); if (!type || !dv) bad('Enter a hearing type and a date and time.');
+      const date = isoDT(dv), officer = val('hm-off') || cur.judge || null, attendance = val('hm-att') || 'in-person', courtroom = attendance === 'video' ? 'Videoconference' : val('hm-room') || null;
+      const o = { type, date, officer, courtroom, attendance, videoUrl: attendance === 'in-person' ? null : val('hm-url') || null, minutes: parseInt(val('hm-min'), 10) || null, requestedBy: val('hm-req') || null, notes: val('hm-notes') || null, result: null };
+      const clash = conflicts(o, idx); if (clash.length && !$('hm-over').checked) bad('Scheduling conflict: ' + clash.join('; ') + '. Check “Schedule even if it conflicts” to continue.');
+      await listChange('hearings', idx, old => ({ ...(old || {}), ...o }), idx >= 0 ? `Rescheduled hearing: ${type} to ${fmtDate(date)}` : `Scheduled hearing: ${type} on ${fmtDate(date)}`,
+        () => ({ type: 'event', date: now(), description: idx >= 0 ? `Hearing rescheduled: ${type} — now ${fmtDT(date)}` : `Hearing scheduled: ${type} on ${fmtDT(date)}`, judge: officer }));
+      await notify({ type: 'Notice of Hearing', title: 'Notice of Hearing', text: `${type} scheduled for ${fmtDT(date)} before ${officer || 'the assigned judicial officer'}. ${attendance === 'video' ? 'This hearing is held by videoconference.' : attendance === 'hybrid' ? 'You may attend in person (' + (courtroom || 'courtroom to be announced') + ') or by video.' : 'Attend in person: ' + (courtroom || 'courtroom to be announced') + '.'}` });
+    } });
+}
+function hearingDoneModal(i) {
+  const h = cur.hearings[i];
+  modal({ title: 'Record hearing result', ok: 'Save result', okCls: 'good', body: `<div class="quote">${esc(h.type)} — ${esc(fmtDate(h.date))}</div>` + fld('Result', 'hd-res', '', { ph: 'e.g. Motion granted, Adjourned, Held — order to follow', list: 'hd-list' })
+    + dlist('hd-list', ['Motion granted', 'Motion denied', 'Adjourned', 'Held — order to follow', 'Continued', 'Defendant failed to appear']) + `<p class="m">Recorded by ${esc(account.name)} (${esc(role)}) on behalf of ${esc(h.officer || cur.judge || 'the presiding officer')}.</p>` + area('Additional notes for the docket', 'hd-notes'),
+    onOk: async () => { const result = val('hd-res'); if (!result) bad('Enter a result.'); const nts = val('hd-notes');
+      await listChange('hearings', i, x => ({ ...x, result }), `Recorded hearing result: ${h.type} — ${result}`, () => ({ type: 'event', date: now(), description: `Hearing held: ${h.type} — Result: ${result}${nts ? `. ${nts}` : ''}`, judge: h.officer || cur.judge || null })); } });
+}
+function hearingContinueModal(i) {
+  const h = cur.hearings[i];
+  modal({ title: 'Continue hearing', ok: 'Continue hearing', body: `<div class="quote">${esc(h.type)} — currently ${esc(fmtDT(h.date))}</div>` + fld('New date and time', 'hc-date', inDT(h.date), { type: 'datetime-local' }),
+    onOk: async () => { const v = val('hc-date'); if (!v) bad('Choose the new date and time.'); const iso = isoDT(v);
+      await listChange('hearings', i, x => ({ ...x, date: iso, result: null, notes: (x.notes ? x.notes + ' — ' : '') + 'Continued from ' + fmtDate(h.date) }), `Continued hearing: ${h.type} to ${fmtDate(iso)}`, () => ({ type: 'event', date: now(), description: `Hearing continued: ${h.type} — new date ${fmtDate(iso)}`, judge: h.officer || cur.judge || null }));
+      await notify({ type: 'Notice of Hearing', title: 'Notice of Hearing (Continued)', text: `${h.type} originally set for ${fmtDate(h.date)} has been continued to ${fmtDT(iso)}.` }); } });
+}
+
+/* Financials */
+function finModal(idx) {
+  const x = idx >= 0 ? cur.financialOrders[idx] : {};
+  modal({ title: idx >= 0 ? 'Edit financial order' : 'Add a financial order', wide: true, body: g2(fld('Type', 'fo-type', x.type || '', { ph: 'e.g. Fine, Court Costs, Restitution', list: 'fo-types' }), fld('Amount', 'fo-amt', x.amount ?? '', { type: 'number', step: '0.01', ph: '0.00' }))
+    + dlist('fo-types', ['Fine', 'Court Costs', 'Restitution', 'Attorney Fees', 'Filing Fee', 'Supervision Fee']) + g2(fld('Payor', 'fo-payor', x.payor || '', { list: 'fo-parties' }), fld('Due date', 'fo-due', inDate(x.dueDate), { type: 'date' })) + dlist('fo-parties', partyNames()) + area('Description', 'fo-desc', x.description || ''),
+    onOk: async () => { const type = val('fo-type'); if (!type) bad('Enter the type of financial order.'); const amount = parseFloat(val('fo-amt')) || 0;
+      const o = { type, amount, payor: val('fo-payor') || null, dueDate: isoDate(val('fo-due')), description: val('fo-desc') || null };
+      await listChange('financialOrders', idx, old => old ? { ...old, ...o } : { ...o, assessmentDate: now(), payments: [] }, idx >= 0 ? `Edited financial order: ${type} — ${money(amount)}` : `Added financial order: ${type} — ${money(amount)}`,
+        idx >= 0 ? null : () => ({ type: 'order', date: now(), description: `Financial order entered: ${type} — ${money(amount)}`, judge: cur.judge || null })); } });
+}
+function payModal(i) {
+  const o = cur.financialOrders[i];
+  modal({ title: 'Record a payment', ok: 'Record payment', okCls: 'good', body: `<div class="quote">${esc(o.type)} — ${money(o.amount)}</div>` + g2(fld('Amount', 'py-amt', '', { type: 'number', step: '0.01', ph: '0.00' }), fld('Method', 'py-method', '', { ph: 'e.g. Cash, Card, Money Order', list: 'py-list' })) + dlist('py-list', ['Cash', 'Card', 'Money Order', 'Check', 'Online Payment']) + fld('Date', 'py-date', inDate(now()), { type: 'date' }),
+    onOk: async () => { const amount = parseFloat(val('py-amt')) || 0; if (!amount) bad('Enter the payment amount.');
+      await listChange('financialOrders', i, x => ({ ...x, payments: [...(x.payments || []), { amount, method: val('py-method') || '—', date: isoDate(val('py-date')) || now() }] }), `Recorded payment of ${money(amount)} on ${o.type}`); } });
+}
+
+/* Orders and rulings */
+function mdPath(l) { const m = /^https:\/\/(?:(?:judiciary|ecourts)\.)?migovt\.org\/(?:courts\/)?documents\/#\/((?:filingUploads|case-orders)\/.+\.md)$/i.exec(String(l || '')); try { return m ? decodeURIComponent(m[1]) : ''; } catch { return ''; }  }
+const mdSet = (t, label, v) => String(t).replace(new RegExp('^(- ' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':)[ \\t]*.*$', 'mi'), (_, a) => v ? a + ' ' + v : a);
+/* The judge line on an order: James Sullivan (P59594) */
+const judgeLine = (n, bar) => { const nm = String(n || '').split(/,|;| and /)[0].trim().replace(/^(hon\.?|honorable|chief judge|chief justice|judge|magistrate|justice)\s+/i, '').trim(), b = String(bar || '').trim(), f = !b ? '' : /^[A-Za-z]/.test(b) ? b.toUpperCase() : 'P' + b; return nm ? (f ? `${nm} (${f})` : nm) : ''; };
+const honor = n => { const w = String(n || '').split(/,|;| and /)[0].trim().replace(/^(hon\.?|honorable|chief judge|chief justice|judge|magistrate|justice)\s+/i, '').split(/\s+/).filter(Boolean); if (!w.length) return ''; if (w.length === 1) return 'Hon. ' + w[0]; let l = w.length - 1; while (l > 0 && /^(jr|sr|ii|iii|iv)\.?$/i.test(w[l])) l--; return 'Hon. ' + w[0][0].toUpperCase() + '. ' + w[l]; };
+async function myDrafts() { try { return (await getDocs(query(collection(db, 'draftDocs'), where('members', 'array-contains', account.uid)))).docs.map(d => ({ id: d.id, ...d.data() })).filter(d => d.file).sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0)); } catch (e) { console.warn('Drafts unavailable', e); return []; } }
+async function orderModal(taskIdx, preDraft) {
+  const drafts = await myDrafts(); let hand = null; try { hand = JSON.parse(sessionStorage.getItem('fd-order') || 'null'); } catch { }
+  if (hand?.md && !drafts.some(d => d.id === hand.id)) drafts.unshift({ id: hand.id, title: hand.title || 'Drafted order', file: null });
+  const t = taskIdx != null && taskIdx >= 0 ? cm.tasks[taskIdx] : null, p = pool(cur.court), me = p.find(j => j.name === account.name), def = isJudicial && me ? me.name : cur.judge || '';
+  const opts = [...new Set([cur.judge, ...p.map(j => j.name)].filter(Boolean))].map(n => [n, n === cur.judge ? `${n} — judge of record` : `${n} — ${p.find(j => j.name === n)?.role || ''}`]);
+  modal({ title: 'Enter an order or ruling', ok: 'Enter order', okCls: 'good', body: (t ? `<div class="quote">Ruling on: ${esc(t.title)}</div>` : '') + fld('Order title', 'or-title', t ? 'Order on ' + (t.docType || stripSuffix(t.title)) : drafts.find(d => d.id === preDraft)?.title || '', { ph: 'e.g. Order Granting Motion to Dismiss' })
+    + selF('Judge or justice', 'or-judge', opts.length ? opts : [['', 'Unassigned']], def) + (!isJudicial ? `<p class="m">Entered by ${esc(account.name)} (${esc(role)}) on behalf of the selected judicial officer.</p>` : '')
+    + (drafts.length ? selF('Use an order drafted in the Document Builder', 'or-draft', [['', 'None'], ...drafts.map(d => [d.id, d.title || 'Untitled document'])], preDraft || '') : '') + fileIn('or-file', 'Order document') + fld('Or paste a document link', 'or-link', '', { ph: 'https://…' }) + area('Comment or summary', 'or-comment', '', 'Brief summary of the ruling for the docket')
+    + `<label class="opt"><input type="checkbox" id="or-seal"><div><b>Seal this order from public access</b></div></label>` + visFields({}, false),
+    onOk: async () => {
+      const title = val('or-title'); if (!title) bad('Enter an order title.'); const judge = val('or-judge') || cur.judge || null, sealed = $('or-seal').checked, file = $('or-file').files[0];
+      const dr = drafts.find(d => d.id === val('or-draft')); let link = null, fname = null;
+      if (dr) {   // the drafted order is copied to the case, with the case number and judge filled in by the system
+        let t = hand?.md && hand.id === dr.id ? hand.md : null;
+        if (t === null) { try { t = new TextDecoder().decode(await getBytes(sRef(storage, `draftDocs/${dr.id}/${dr.file}`), 4 * 1024 * 1024)); } catch (er) { console.error(er); bad('We could not read that draft. Open it in the Document Builder and choose Enter order there.'); } }
+        t = mdSet(mdSet(t, 'Case No.', cur.caseId || ''), 'Judge', judgeLine(judge, judges.find(x => x.name === judge)?.bar));
+        fname = (dr.title || 'Order').replace(/[^A-Za-z0-9._-]+/g, '_') + '.md';
+        const path = `case-orders/${cur._id}/${Date.now()}-${fname}`; await uploadBytes(sRef(storage, path), new Blob([t], { type: 'text/markdown' }), { contentType: 'text/markdown' });
+        link = 'https://ecourts.migovt.org/documents/#/' + path.split('/').map(encodeURIComponent).join('/'); try { sessionStorage.removeItem('fd-order'); } catch { }
+      } else link = file ? await upload('case-orders', file) : val('or-link') || null;
+      const comment = val('or-comment') || null;
+      await change(d => ({ events: withEvent(d, { type: 'order', date: now(), description: title, documentLink: link, comment, judge, sealed, ...visRead(false), enteredBy: account.name, enteredByRole: role }) }),
+        `Entered order: ${title}${judge ? ' (Judge: ' + judge + ')' : ''}${file ? ' — uploaded ' + file.name : fname ? ' — drafted document ' + fname : ''}`);
+      if (!sealed) await notify({ type: 'NEF', title: 'Notice of Entry of Order', text: `${title} was entered on the docket${judge ? ' by ' + judge : ''}.` });
+      if (t) await setTask(taskIdx, 'Completed');
+    } });
+}
+
+/* Docket entries */
+function entryModal(num) {
+  const e = (cur.events || []).find(x => x.eventNumber === num); if (!e) return;
+  modal({ title: `Docket entry ${num}`, wide: true, ok: 'Save changes', body: fld('Description', 'en-desc', e.description || '') + area('Comment', 'en-comment', e.comment || '')
+    + g2(fld('Document link', 'en-link', e.documentLink || '', { ph: 'https://…' }), fileIn('en-file', 'Or upload a replacement PDF'))
+    + `<label class="opt"><input type="checkbox" id="en-seal" ${e.sealed ? 'checked' : ''}><div><b>Sealed from public access</b></div></label><label class="opt"><input type="checkbox" id="en-strike" ${e.struck ? 'checked' : ''}><div><b>Strike this entry</b><small>Struck entries stay on the docket here with a line through them.</small></div></label>${visFields(e, true)}
+      <p class="m">For rulings, enter a separate order instead. Use this form to correct the same entry.</p>`,
+    onOk: async () => {
+      const file = $('en-file').files[0], link = file ? await upload('case-filings', file) : val('en-link') || null, desc = val('en-desc'), comment = val('en-comment') || null, sealed = $('en-seal').checked, struck = $('en-strike').checked;
+      if (!desc) bad('Enter a description.');
+      const lines = [(desc !== e.description || comment !== (e.comment || null)) && `Corrected docket entry #${num}`, link !== (e.documentLink || null) && `Replaced document on docket entry #${num}`, sealed !== !!e.sealed && `${sealed ? 'Sealed' : 'Unsealed'} docket entry #${num} from public access`, struck !== !!e.struck && `${struck ? 'Struck' : 'Unstruck'} docket entry #${num}`].filter(Boolean);
+      await eventChange(num, x => ({ ...x, description: desc, comment, documentLink: link, sealed, struck, ...visRead(true) }), null);
+      for (const l of lines) await addAudit(l);
+    } });
+}
+
+/* File on behalf of a party */
+function behalfModal() {
+  modal({ title: 'File on behalf of a party', wide: true, ok: 'File now', body: g2(fld('Document type', 'fb-type', '', { ph: 'e.g. Motion to Dismiss, Response, Appearance', list: 'fb-types' }), fld('Filing on behalf of', 'fb-by', '', { ph: 'Party or attorney name', list: 'fb-parties' }))
+    + dlist('fb-types', ['Motion to Dismiss', 'Motion for Continuance', 'Response', 'Appearance', 'Objection', 'Stipulation']) + dlist('fb-parties', partyNames())
+    + fileIn('fb-file', 'Document') + fld('Or paste a document link', 'fb-link', '', { ph: 'https://…' }) + area('Notes for the docket', 'fb-notes'),
+    onOk: async () => {
+      const documentType = val('fb-type'), filedBy = val('fb-by'); if (!documentType || !filedBy) bad('Enter a document type and who the filing is on behalf of.');
+      const file = $('fb-file').files[0]; let link = val('fb-link') || null; if (file) link = await upload('case-filings', file);
+      const notes = val('fb-notes') || null, at = now(), conf = await reserveFilingNumber(cur.court, cur._id, cur.caseId);
+      
+const pf = {
+  confirmationNumber: conf,
+  filingType: 'existing',
+  filedByUid: account.uid,
+  court: cur.court,
+  caseType: cur.caseType || '',
+  caseFirestoreId: cur._id,
+  caseId: cur.caseId,
+  documentType,
+  filedBy,
+  filerRole: 'Court Staff (Filed on Behalf)',
+  notesToClerk: notes,
+  dateFiled: at,
+  documents: [{
+    name: file ? file.name : documentType,
+    type: link ? (file ? 'pdf' : 'link') : 'pdf',
+    documentType,
+    link,
+    fee: 0
+  }],
+  totalFee: 0,
+  status: 'Accepted',
+  accepted: true,
+  autoFiled: true,
+  reviewedBy: account.name,
+  reviewedByUid: account.uid,
+  reviewedByRole: role,
+  reviewedAt: at,
+  linkedCaseId: cur.caseId,
+  linkedCaseFirestoreId: cur._id,
+  activityLog: [{
+    text: `Filed on behalf of ${filedBy} by ${account.name}`,
+    by: account.name,
+    at
+  }]
+};
+
+      const ref = doc(collection(db, 'pendingFilings')); await setDoc(ref, pf); filings.push({ ...pf, _id: ref.id });
+      await change(d => ({ events: withEvent(d, { type: 'filing', date: at, description: documentType, documentLink: link, comment: notes, filedBy, role: 'Court Staff (Filed on Behalf)', confirmationNumber: conf, docName: file ? file.name : documentType }) }), `Filed on behalf of ${filedBy}: ${documentType} (${conf})`);
+      if (['motion', 'petition', 'application', 'objection'].some(k => documentType.toLowerCase().includes(k)))
+        await cmPush('tasks', a => ({ num: a.reduce((m, t) => Math.max(m, t.num || 0), 0) + 1, id: `${ref.id}-1`, title: `${documentType} — needs review`, docType: documentType, filedBy, confirmationNumber: conf, status: 'Open', createdAt: at, suggestedActions: ['scheduleHearing', 'issueRuling'] }));
+      await notify({ type: 'NEF', title: 'Notice of Electronic Filing', text: `${documentType} filed by ${filedBy} was entered on the docket.`, confirmationNumber: conf });
+    } });
+}
+
+/* Notes */
+const saveNote = async text => { if (!text) return false; await cmPush('internalNotes', () => ({ text, by: account.name, byUid: account.uid, at: now() })); return true; };
+
+/* ── Actions ────────────────────────────────────────────────────────── */
+const num = v => parseInt(v, 10);
+const A = {
+  more: () => { LS.shown += 40; drawResults(); },
+  lclookup: async () => { const id = val('lc-no').toUpperCase(), box = $('lc-err'); box.innerHTML = ''; if (!id) { box.innerHTML = '<div class="alert" role="alert">Enter a case number.</div>'; return; }
+    const s = await getDoc(doc(db, 'cases', id)).catch(() => null); if (!s?.exists()) { box.innerHTML = `<div class="alert" role="alert">No district court case has the number ${esc(id)}.</div>`; return; } location.hash = hashFor(id); },
+  status: statusModal, randomize, reassign: reassignModal, entryadd: entryAddModal, judgment: i => judgmentModal(num(i)), adr: i => adrModal(num(i)),
+  tab: t => { tab = t; note = ''; draw(); },
+  dfilter: f => { docketFilter = f; draw(); }, dsort: () => { docketNewest = !docketNewest; draw(); },
+  editdetails: editDetails, entry: n => entryModal(num(n)), behalf: behalfModal,
+  order: t => orderModal(t === undefined ? -1 : num(t)), hearing: (i, t) => hearingModal(num(i), t === undefined ? -1 : num(t)),
+  party: i => partyModal(num(i)), charge: i => chargeModal(num(i)), bond: i => bondModal(num(i)), bondact: i => bondActionModal(num(i)), sent: i => sentModal(num(i)), finorder: i => finModal(num(i)), pay: i => payModal(num(i)),
+  hdone: i => hearingDoneModal(num(i)), hcont: i => hearingContinueModal(num(i)),
+  addatty: () => { const l = readAtty(); l.push({ name: '', bar: '' }); drawAtty(l); }, rmatty: i => { const l = readAtty(); l.splice(num(i), 1); drawAtty(l); },
+  newnote: () => modal({ title: 'Add an internal note', ok: 'Add note', body: area('Note', 'nn-text', '', 'Visible only to court staff'), onOk: async () => { if (!(await saveNote(val('nn-text')))) bad('Enter a note.'); } }),
+  addnote: async () => { if (await saveNote(val('nt-in'))) draw(); },
+  rmparty: async i => { const p = cur.parties[num(i)]; if (await ask('Remove party', `Remove <b>${esc(p.name)}</b> from this case record?`, 'Remove party', 'danger')) { await listChange('parties', num(i), () => null, 'Removed a party from the case record'); draw(); } },
+  hcancel: async i => { const h = cur.hearings[num(i)]; if (await ask('Cancel hearing', `Cancel the ${esc(h.type)} on ${esc(fmtDate(h.date))}?`, 'Cancel hearing', 'danger')) {
+    await listChange('hearings', num(i), x => ({ ...x, result: 'Cancelled' }), `Cancelled hearing: ${h.type} on ${fmtDate(h.date)}`, () => ({ type: 'event', date: now(), description: `Hearing cancelled: ${h.type} (was set for ${fmtDate(h.date)})` }));
+    await notify({ type: 'Notice of Hearing', title: 'Notice of Hearing Cancelled', text: `The ${h.type} set for ${fmtDate(h.date)} has been cancelled.` }); draw(); } },
+  taskdone: async i => { await setTask(num(i), 'Completed'); draw(); },
+  taskdismiss: async i => { if (await ask('Dismiss task', 'Dismiss this task without further action?', 'Dismiss task')) { await setTask(num(i), 'Dismissed'); draw(); } },
+  seal: async () => { const s = !cur.sealed; if (await ask(s ? 'Seal case' : 'Unseal case', s ? 'Seal this entire case from public Case Search?' : 'Unseal this case for public Case Search?', s ? 'Seal case' : 'Unseal case')) { await change(() => ({ sealed: s }), s ? 'Sealed the entire case from public search' : 'Unsealed the case for public search'); draw(); } },
+  close: async () => { const closing = !/closed/i.test(cur.status || '');
+    if (await ask(closing ? 'Close case' : 'Reopen case', closing ? 'Close this case? You can reopen it later.' : 'Reopen this case?', closing ? 'Close case' : 'Reopen case', closing ? 'danger' : '')) {
+      await change(d => closing ? { status: 'Closed', dates: { ...(d.dates || {}), closed: now() } } : { status: 'Open', dates: { ...(d.dates || {}), closed: null } }, closing ? 'Closed the case' : 'Reopened the case'); draw(); } }
+};
+document.addEventListener('click', async e => {
+  const row = e.target.closest('tr[data-open]'); if (row && !e.target.closest('a,button')) { location.hash = hashFor(row.dataset.open); return; }
+  const el = e.target.closest('[data-a]'); if (!el || dlg.contains(el) && !['addatty', 'rmatty'].includes(el.dataset.a.split(':')[0])) return;
+  const [n, ...v] = el.dataset.a.split(':'); if (!A[n]) return;
+  try { await A[n](...v); } catch (err) { console.error(err); flash(errText(err), 'bad'); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lc-no') A.lclookup(); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'ls-q') { LS.q = e.target.value; LS.shown = 40; drawResults(); } else if (e.target.id === 'dk-q') { docketQ = e.target.value; $('dk-list').innerHTML = docketRows(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'ls-status') { LS.status = e.target.value; LS.shown = 40; drawResults(); } else if (e.target.id === 'ls-court') { LS.court = e.target.value; LS.shown = 40; drawResults(); } else if (e.target.id === 'ls-mine') { LS.mine = e.target.checked; LS.shown = 40; drawResults(); }
+});
+
+/* ── Start ──────────────────────────────────────────────────────────── */
+try { await loadAll(); } catch (e) { console.error(e); }
+await route();
+}
+</script>
+</body>
+</html>

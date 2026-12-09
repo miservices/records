@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Online Portal</title><link rel="icon" type="image/png" href="/images/favicon.png">
+<style>body{margin:0;background:#e3e9f2;font:14px/1.5 'Public Sans',system-ui,sans-serif;color:#1b2433}header{background:#10264a;color:#fff;padding:12px 20px;font:600 17px 'Source Serif 4',Georgia,serif}main{max-width:520px;margin:48px auto;background:#fff;border:1px solid #aebbd0}h1{margin:0;background:#17335f;color:#fff;font-size:13px;padding:8px 14px}p{margin:14px}a{color:#1f5fae;font-weight:600}</style></head>
+<body><header>Michigan Courts · Online Portal</header><main><h1>Page not found</h1><p>That address is not part of the portal.</p><p><a href="/">Go to the Online Portal</a></p></main>
+<script type="module">
+// Old-style portal paths that reach this domain are forwarded to their new place.
+const p = location.pathname.replace(/^\/(?:courts\/)?online-services\/portal\/(?:dashboard\/)?/, '/');
+if (p !== location.pathname) location.replace(p + location.search + location.hash);
+</script></body></html>
