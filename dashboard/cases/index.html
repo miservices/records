@@ -60,6 +60,7 @@ tr[data-open]{cursor:pointer}
     <div class="topbar-right"><span class="topbar-date" id="topbar-date"></span><div class="notif-wrap" id="notif-root"></div></div>
   </header>
   <main class="page-body">
+    <style>.page-head:has(#page-action a[href="#"]){justify-content:flex-start;gap:16px}.page-head:has(#page-action a[href="#"]) #page-action{order:-1}</style>
     <div class="page-head"><div><h2 id="page-title">My cases</h2><p id="page-subtitle"></p></div><div id="page-action"></div></div>
     <div id="page-body"><div class="loading-inline"><span class="spin-sm"></span>Loading your cases…</div></div>
   </main>
@@ -197,7 +198,7 @@ function drawResults() {
 async function showCase(id) {
   setHead('Loading…'); root.innerHTML = '<div class="loading-inline"><span class="spin-sm"></span>Loading case…</div>';
   let x = mine.find(m => m.c._id === id || m.c.caseId === id);
-  if (!x) { setHead('', '<a class="btn outline" href="#">All my cases</a>'); root.innerHTML = `<section class="card">${empty('Case not found', 'This case is not linked to your account. You can look up public cases with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn outline" href="https://judiciary.migovt.org/case-search/">Search cases</a></div></section>`; return; }
+  if (!x) { setHead('', '<a class="btn outline" href="#">← All my cases</a>'); root.innerHTML = `<section class="card">${empty('Case not found', 'This case is not linked to your account. You can look up public cases with case search.')}<div class="acts" style="justify-content:center;margin-top:8px"><a class="btn outline" href="https://judiciary.migovt.org/case-search/">Search cases</a></div></section>`; return; }
   const fresh = await getDoc(doc(db, colFor(x.c.court), x.c._id)).catch(() => null);   // always show the latest record
   cur = fresh?.exists() ? noStruck({ ...fresh.data(), _id: fresh.id }) : x.c; cur._lk = link(cur) || x.lk;
   tab = 'overview'; dFilter = 'all'; dQ = ''; svc = []; svcMsg = ''; window.scrollTo(0, 0); draw();
@@ -224,7 +225,7 @@ function alerts() {
 }
 function draw() {
   if (!cur) return;
-  setHead(`Case No. ${cur.caseId}`, '<a class="btn outline" href="#">All my cases</a>');
+  setHead(`Case No. ${cur.caseId}`, '<a class="btn outline" href="#">← All my cases</a>');
   const crim = isCrim(cur), nh = nextHearing(cur), b = balanceOf(cur), lk = cur._lk, myFilings = subs.filter(f => f.caseFirestoreId === cur._id || f.linkedCaseFirestoreId === cur._id);
   const pubEvents = (cur.events || []).length, hasRes = !crim && ((cur.judgments || []).length + (cur.adr || []).length);
   const tabs = [['overview', 'Overview'], ['docket', 'Docket', pubEvents], ...(svcCase() ? [['service', 'Service', svc.length]] : []), ['parties', 'Parties', plist(cur).length], ['hearings', 'Hearings', (cur.hearings || []).length],

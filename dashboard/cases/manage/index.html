@@ -224,6 +224,7 @@ dialog>header{background:var(--navy);padding:7px 8px 7px 14px}dialog>header h3{c
     <div class="topbar-right"><span class="topbar-date" id="topbar-date"></span><div class="notif-wrap" id="notif-root"></div></div>
   </header>
   <main class="page-body">
+    <style>.page-head:has(#page-action a[href="#"]){justify-content:flex-start;gap:16px}.page-head:has(#page-action a[href="#"]) #page-action{order:-1}.chead{justify-content:flex-start;gap:18px}</style>
     <div class="page-head"><div><h2 id="page-title">Case Management</h2><p id="page-subtitle"></p></div><div id="page-action"></div></div>
     <div id="page-body"><div class="loading-inline"><span class="spin-sm"></span>Loading…</div></div>
   </main>
@@ -424,8 +425,8 @@ async function showCase(id) {
       if (s?.exists()) { found = { ...s.data(), _id: s.id }; col = colFor(ct); break; }
     }
     if (!found) { const c = cases.find(x => x.caseId === id || x._id === id); if (c) { found = c; col = colFor(c.court); } }
-    if (!found) { setHead('', `<a class="btn outline" href="#">All cases</a>`); root.innerHTML = `<section class="card">${empty('Case not found', `No record found for “${id}”.`)}</section>`; return; }
-    if (!reach.includes(found.court)) { setHead('', `<a class="btn outline" href="#">All cases</a>`); root.innerHTML = `<section class="card">${empty('This case is in another court', `This case belongs to ${found.court}. Your account can manage ${reach.join(' and ')} cases.`)}</section>`; return; }
+    if (!found) { setHead('', `<a class="btn outline" href="#">← All cases</a>`); root.innerHTML = `<section class="card">${empty('Case not found', `No record found for “${id}”.`)}</section>`; return; }
+    if (!reach.includes(found.court)) { setHead('', `<a class="btn outline" href="#">← All cases</a>`); root.innerHTML = `<section class="card">${empty('This case is in another court', `This case belongs to ${found.court}. Your account can manage ${reach.join(' and ')} cases.`)}</section>`; return; }
     cur = found;
     const cs = await getDoc(doc(db, 'caseManagement', cur._id)).catch(() => null);
     cmExists = !!cs?.exists();
@@ -437,7 +438,7 @@ async function showCase(id) {
     if (!judges.length) await loadAll();
     tab = 'overview'; docketFilter = 'all'; docketQ = ''; window.scrollTo(0, 0);
     draw();
-  } catch (e) { console.error(e); setHead('', '<a class="btn outline" href="#">All cases</a>'); root.innerHTML = `<div class="alert" role="alert"><strong>We could not load this case.</strong><p>Refresh the page to try again.</p></div>`; }
+  } catch (e) { console.error(e); setHead('', '<a class="btn outline" href="#">← All cases</a>'); root.innerHTML = `<div class="alert" role="alert"><strong>We could not load this case.</strong><p>Refresh the page to try again.</p></div>`; }
 }
 
 /* ── Saving ─────────────────────────────────────────────────────────── */
@@ -528,7 +529,7 @@ function draw() {
   const who = [[cur.court === SUPREME_COURT ? 'Justice' : 'Judge', hv(judgeName(cur)) ? judgeName(cur) : 'Unassigned'], ...(cur.court === SUPREME_COURT ? [] : [['Courtroom', roomLabel(cur.courtroomNumber)]]), ['Case type', cur.caseType], ...(sub ? [['Sub-type', sub]] : []), ['Status', stPill(cur.status), { html: true }], ['Sealed', cur.sealed ? '<span class="pill bad">Sealed</span>' : 'No', { html: true }]];
   const when = [['Next hearing', next ? `${fmtDT(next.date)} · ${next.type}` : 'None scheduled'], ['Upcoming', `${up} hearing${up === 1 ? '' : 's'}`], ['Date filed', fmtDate(cur.dates?.filed)], ['Last updated', fmtDate(cur.dates?.lastUpdated)], ['Docket', `${(cur.events || []).length} entries`], ['Balance due', money(b.bal)]];
   root.innerHTML = `<div id="msg">${note ? `<div class="${noteKind === 'ok' ? 'ok-bar' : 'alert'}" role="status">${esc(note)}</div>` : ''}</div>
-    <div class="chead"><div><h3>${esc(caption(cur))}</h3><div>Case No. ${esc(cur.caseId)} · ${esc(cur.court)}${superior && cur.court === DISTRICT_COURT ? ' · Superintending control' : ''}</div></div><a class="btn outline sm" href="#">All cases</a></div>
+    <div class="chead"><a class="btn outline sm" href="#">← All cases</a><div><h3>${esc(caption(cur))}</h3><div>Case No. ${esc(cur.caseId)} · ${esc(cur.court)}${superior && cur.court === DISTRICT_COURT ? ' · Superintending control' : ''}</div></div></div>
     ${dl(who, 'head')}${dl(when, 'head')}
     ${toolbar()}
     ${al.length ? `<div class="flags">${al.map(a => `<div class="${a[0]}"><i>${LEVEL[a[0]] || dash}</i><span>${a[1]}</span></div>`).join('')}</div>` : ''}
