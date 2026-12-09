@@ -285,3 +285,9 @@ body .card>.tbar:first-child{background:var(--mid);margin:-12px -14px 12px;paddi
 body .card>.tbar:first-child h3{color:#fff;font:700 13px var(--font-ui);margin:0}body .card>.tbar:first-child .in{min-height:28px;padding:2px 9px}
 body .card>.tbar:first-child .btn{background:#fff;color:var(--navy);border-color:#fff}
 body .tools>a.btn{display:inline-flex;align-items:center}
+
+/* ═══ eCourts brand (Colonnade) ═══ The sidebar and loading screen show the logo; the old mark and text stay readable to screen readers. */
+body .sb-brand{display:block;position:relative;flex:none;height:68px;padding:0;border-bottom:3px solid var(--blue);background:url(/images/ecourts-logo-white.svg) 16px center/auto 38px no-repeat}
+body .sb-brand>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body .sb-brand:hover{background-color:var(--mid)}
+body .alo-title{font-size:0;width:min(300px,80vw);height:70px;background:url(/images/ecourts-logo-white.svg) center/contain no-repeat}

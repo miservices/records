@@ -3,195 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online Portal | Michigan Courts</title>
+<title>eCourts | Michigan Courts</title>
+<meta name="description" content="File documents, follow your cases, attend hearings and pay fines online with Michigan eCourts.">
+<meta name="theme-color" content="#10264a">
 <link rel="icon" type="image/png" href="/images/favicon.png">
-
+<link rel="apple-touch-icon" href="/images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-ui,'Public Sans',system-ui,sans-serif);background:#e3e9f2;color:#1b2433;line-height:1.6;font-size:16px}
-a{color:#1f5fae}
-a:focus-visible{outline:3px solid #5b9be0;outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-h2,h3{font-family:var(--font-head,Georgia,serif);color:#10264a;font-weight:600;line-height:1.25}
-
-.page-header{background:#10264a;padding:34px 0 40px}
-.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;flex-wrap:wrap}
-.breadcrumb a{color:#9cc4f5;text-decoration:none}
-.breadcrumb a:hover{color:#fff;text-decoration:underline}
-.breadcrumb span{color:#6f87ad}
-.breadcrumb .here{color:#fff}
-.page-header h1{font-family:var(--font-head,Georgia,serif);color:#fff;font-size:36px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
-.page-header p{color:#c5d3e8;margin-top:10px;max-width:700px}
-
-main{padding:36px 0 72px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}
-
-.panel{background:#fff;border:1px solid #d5dde8;border-radius:4px;padding:32px 40px}
-.panel+.panel{margin-top:24px}
-.panel h2{font-size:26px;margin-bottom:12px}
-.panel>p{color:#2b3548;max-width:62ch;margin-bottom:14px}
-
-.features{display:grid;gap:0;margin-top:8px}
-.feat{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 0;border-top:1px solid #e3e9f1}
-.feat:first-child{border-top:0}
-.feat .ico{width:40px;height:40px;border-radius:50%;background:#e6edf6;color:#10264a;display:flex;align-items:center;justify-content:center}
-.feat .ico svg{width:20px;height:20px}
-.feat strong{display:block;color:#10264a;font-size:17px}
-.feat span{color:#33405a;font-size:15.5px}
-
-.callout{display:flex;gap:12px;padding:14px 18px;border-radius:4px;margin-top:20px;border-left:4px solid #1f5fae;background:#eaf2fd;color:#17335f}
-.callout svg{width:20px;height:20px;flex-shrink:0;margin-top:3px}
-.callout p{font-size:15px;line-height:1.6;color:inherit}
-.callout a{color:inherit;font-weight:600}
-
-/* Sign in card */
-[hidden]{display:none!important}
-.signin{background:#fff;border:1px solid #d5dde8;border-top:4px solid #10264a;border-radius:4px;padding:30px 32px;position:sticky;top:calc(var(--mc-sticky-top,0px) + 20px)}
-.signin h2{font-size:24px}
-.signin .lead{color:#33405a;font-size:15.5px;margin:8px 0 20px}
-.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:16px;padding:13px 18px;border-radius:4px;text-decoration:none;cursor:pointer}
-.btn-primary{background:#10264a;color:#fff;border:2px solid #10264a}
-.btn-primary:hover:not(:disabled){background:#17335f;border-color:#17335f}
-.btn-outline{background:#fff;color:#10264a;border:2px solid #10264a}
-.btn-outline:hover{background:#eef3f9}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-row{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:6px}
-.btn-row .btn{width:auto}
-.btn-row .btn-primary{width:100%}
-.or{display:flex;align-items:center;gap:12px;color:#5a667a;font-size:14px;margin:18px 0}
-.or::before,.or::after{content:'';flex:1;height:1px;background:#d5dde8}
-.small{font-size:14px;color:#5a667a;margin-top:18px;line-height:1.55}
-.small a{font-weight:600}
-
-.steps-ind{display:flex;align-items:flex-start;margin-bottom:22px}
-.si{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:#5a667a;font-weight:600;min-width:56px}
-.si b{width:30px;height:30px;border-radius:50%;border:2px solid #b9c4d6;background:#fff;color:#5a667a;display:flex;align-items:center;justify-content:center;font-size:14px}
-.si.active b{background:#10264a;border-color:#10264a;color:#fff}
-.si.active{color:#10264a}
-.si.done b{background:#1c7a45;border-color:#1c7a45;color:#fff}
-.si-line{flex:1;height:2px;background:#d5dde8;margin-top:15px}
-.si-line.done{background:#1c7a45}
-
-.field{margin-bottom:16px}
-.field label,.fieldset legend{display:block;font-weight:700;color:#10264a;margin-bottom:4px;font-size:15px}
-.field input[type=email],.field input[type=text]{width:100%;font:inherit;color:#1b2433;background:#fff;border:1px solid #8a97ad;border-radius:4px;padding:10px 12px}
-.field input:focus{outline:3px solid #5b9be0;outline-offset:1px;border-color:#1f5fae}
-.field.invalid input{border-color:#b3261e}
-.field .err{display:none;color:#b3261e;font-size:14px;font-weight:600;margin-top:5px}
-.field.invalid .err{display:block}
-.help{font-size:14px;color:#5a667a;margin:-4px 0 14px}
-
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px;border:0}
-.role{position:relative;display:block;cursor:pointer}
-.role input{position:absolute;opacity:0}
-.role .box{display:block;border:2px solid #b9c4d6;border-radius:4px;padding:14px 12px;text-align:center;background:#fff;height:100%}
-.role .box b{display:block;color:#10264a}
-.role .box span{display:block;font-size:13.5px;color:#5a667a;line-height:1.4;margin-top:2px}
-.role input:checked+.box{border-color:#10264a;background:#eef3f9;box-shadow:inset 0 0 0 1px #10264a}
-.role input:focus-visible+.box{outline:3px solid #5b9be0;outline-offset:2px}
-
-.status{display:flex;gap:12px;align-items:flex-start;border-radius:4px;padding:13px 16px;margin-bottom:16px;border-left:4px solid}
-.status strong{display:block;font-size:15px}
-.status p{font-size:14.5px;line-height:1.5;margin:0}
-.status.loading{background:#eaf2fd;border-color:#1f5fae;color:#17335f}
-.status.success{background:#e5f3ea;border-color:#1c7a45;color:#154d2e}
-.status.error{background:#fdf1f0;border-color:#b3261e;color:#7a1b13}
-.status.note{background:#fff6df;border-color:#b7791f;color:#5c3d08}
-.spin{width:18px;height:18px;border:3px solid #b8cdee;border-top-color:#10264a;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;margin-top:2px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
-
-.usercard{display:flex;align-items:center;gap:12px;border:1px solid #a5d6a7;background:#e8f5e9;border-radius:4px;padding:12px 14px;margin-bottom:18px}
-.usercard .av{width:38px;height:38px;border-radius:50%;background:#10264a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.usercard b{display:block;color:#154d2e;line-height:1.3}
-.usercard span{font-size:13.5px;color:#2e6b3a}
-
-@media(max-width:960px){
-  .wrap{padding:0 20px}
-  .layout{grid-template-columns:1fr}
-  .signin{position:static;order:-1}
-  .roles{grid-template-columns:1fr}
-  .page-header h1{font-size:29px}
-  .panel{padding:24px 22px}
-}
-.st[hidden]{display:none!important}
-.field input[type=password]{width:100%;font:inherit;color:#1b2433;background:#fff;border:1px solid #8a97ad;border-radius:4px;padding:10px 12px}
-.field input[type=password]:focus{outline:3px solid #5b9be0;outline-offset:1px;border-color:#1f5fae}
-.link{background:none;border:0;font:inherit;color:#1f5fae;text-decoration:underline;cursor:pointer;padding:0}
-.center{text-align:center;margin-top:14px}
-.signin .done{display:flex;gap:10px;align-items:center;color:#154d2e;font-weight:600}
-.signin .done svg{width:22px;height:22px;flex:none}
-.ver{font-size:14px;margin:0 0 6px;color:#5a667a}
-</style>
 <script type="module" src="/assets/js/links.js"></script>
 <style>
-/* Records System design */
-*:not(.spin),*:not(.spin):before,*:not(.spin):after{border-radius:0!important}
-body{font-size:14px;line-height:1.5}
-.ec-bar{background:#10264a;color:#fff;padding:0 20px;border-bottom:3px solid #1f5fae}
-.ec-bar div{max-width:1180px;margin:0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px}
-.ec-bar b{font:600 19px 'Source Serif 4',Georgia,serif}.ec-bar span{color:#9cc4f5;font-size:12.5px}.ec-bar a{margin-left:auto;color:#fff;font-size:13px}
-.page-header{background:#fff;border-bottom:1px solid #aebbd0;padding:12px 0}
-.page-header h1{color:#10264a;font-size:22px}.page-header p{color:#5a667a;margin-top:2px}.breadcrumb{display:none}
-main{padding:20px 0 48px}.layout{grid-template-columns:minmax(0,1fr) 400px;gap:14px}
-.panel,.signin{border-color:#aebbd0;padding:14px 16px}.panel+.panel{margin-top:14px}
-.panel h2,.signin h2{background:#17335f;color:#fff;font:700 13px/1.6 'Public Sans',system-ui,sans-serif;margin:-14px -16px 14px;padding:7px 16px}
-.signin{border-top:1px solid #aebbd0}
-.feat{grid-template-columns:30px 1fr;gap:12px;padding:10px 0}.feat .ico{width:30px;height:30px}.feat .ico svg{width:16px;height:16px}.feat strong{font-size:14px}.feat span{font-size:13.5px}
-.btn{font-size:14px;padding:8px 14px;border-width:1px}.signin .lead,.small{font-size:13px}
-.si b,.usercard .av{border-radius:0}
-@media(max-width:960px){.layout{grid-template-columns:1fr}.ec-bar span{display:none}}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+:root{--navy:#10264a;--mid:#17335f;--blue:#1f5fae;--sky:#9cc4f5;--line:#d5dde8;--rule:#aebbd0;--bg:#e3e9f2;--soft:#eef3f9;--muted:#5a667a;--text:#1b2433;--ui:'Public Sans',system-ui,sans-serif;--head:'Source Serif 4',Georgia,serif}
+html{scroll-behavior:smooth}body{font-family:var(--ui);color:var(--text);background:#fff;font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;color:var(--navy)}a{color:var(--blue)}:focus-visible{outline:3px solid #5b9be0;outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+.util{background:#0b1c38;color:#9fb3d1;font-size:12.5px}.util .w{display:flex;justify-content:space-between;gap:16px;padding-top:6px;padding-bottom:6px}.util a{color:#fff;text-decoration:none}.util a:hover{text-decoration:underline}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-bottom:6px solid var(--blue)}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(900px 520px at 28% 34%,rgba(31,95,174,.45),transparent 70%)}
+.nav{position:relative;display:flex;align-items:center;gap:24px;height:86px;border-bottom:1px solid rgba(156,196,245,.22)}
+.nav img{height:46px;width:auto;display:block}.nav nav{margin-left:auto;display:flex;gap:26px;align-items:center}.nav nav a{color:#d3e0f3;text-decoration:none;font-weight:600;font-size:14px}.nav nav a:hover{color:#fff;text-decoration:underline}
+.nav nav a.s{border:1px solid var(--sky);padding:8px 18px;color:#fff}.nav nav a.s:hover{background:#fff;color:var(--navy);text-decoration:none}
+.hg{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:64px;align-items:start;padding-top:44px;padding-bottom:270px}
+.hero h1{color:#fff;font-size:clamp(50px,6.2vw,88px);line-height:.98;letter-spacing:-.025em;font-weight:700}.hero h1 span{display:block;animation:up .7s both}.hero h1 span:nth-child(2){animation-delay:.1s}.hero h1 span:nth-child(3){animation-delay:.2s}.hero h1 span:nth-child(4){animation-delay:.3s;color:var(--sky)}
+.lead{color:#d3e0f3;font-size:18px;max-width:46ch;margin-top:26px;padding-left:18px;border-left:4px solid var(--blue)}
+.temple{position:absolute;left:0;bottom:0;width:100%;height:270px}
+.temple .ped,.temple .beam{fill:#1b3a69}.temple .ped2{fill:#14305a}.temple .beam2{fill:#234777}.temple .shaft{fill:#193662}.temple .cap{fill:#234777}.temple .fl{fill:#10264a}
+.temple .col{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes rise{from{transform:scaleY(0)}}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+
+/* sign-in card */
+.signin{background:#fff;color:var(--text);border-top:6px solid var(--blue);box-shadow:16px 16px 0 rgba(5,14,30,.45);padding:28px 30px;scroll-margin-top:16px;animation:up .7s .25s both}
+.signin h2{font-size:25px}.signin .lead{border:0;padding:0;color:var(--muted);font-size:14.5px;margin:10px 0 20px}
+.btn{display:block;width:100%;text-align:center;font:700 15px var(--ui);padding:14px 18px;text-decoration:none;cursor:pointer;border:1px solid var(--navy)}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}.btn-outline{background:#fff;color:var(--navy)}.btn-outline:hover{background:var(--soft)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:14px 0}.or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
+.small{font-size:13px;color:var(--muted);margin-top:16px}.small a{font-weight:600}.center{text-align:center}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:4px}.field input{width:100%;font:inherit;border:1px solid var(--rule);padding:10px 12px}.field.invalid input{border-color:#b3261e}.field .err{display:none;color:#b3261e;font-size:13.5px;font-weight:600;margin-top:4px}.field.invalid .err{display:block}
+.status{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:16px;border-left:4px solid}.status strong{display:block;font-size:14.5px}.status p{font-size:13.5px}
+.status.loading{background:#eaf2fd;border-color:var(--blue);color:var(--mid)}.status.error{background:#fdf1f0;border-color:#b3261e;color:#7a1b13}
+.spin{width:18px;height:18px;border:3px solid #b8cdee;border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;margin-top:2px}@keyframes spin{to{transform:rotate(360deg)}}
+.usercard{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);background:var(--soft);padding:10px 12px;margin:14px 0}.usercard .av{width:38px;height:38px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}.usercard b{display:block}.usercard span{font-size:13px;color:var(--muted)}
+.signin .done{display:flex;gap:10px;align-items:center;color:#154d2e;font-weight:600;margin-top:12px}.signin .done svg{width:22px;height:22px;flex:none}
+.link{background:none;border:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+
+/* case search */
+.search{position:relative;z-index:3;margin-top:-46px}.sbox{background:#fff;border:1px solid var(--rule);box-shadow:0 18px 40px rgba(16,38,74,.18);display:grid;grid-template-columns:270px minmax(0,1fr)}
+.sbox>div{background:var(--mid);color:#fff;padding:18px 24px}.sbox h2{color:#fff;font-size:21px}.sbox p{color:var(--sky);font-size:13px}
+.sbox form{display:flex;gap:10px;padding:18px;align-items:center}.sbox select,.sbox input{font:500 15px var(--ui);border:1px solid var(--rule);padding:12px;background:#fff;min-width:0;color:var(--text)}.sbox input{flex:1}.sbox button{width:auto;white-space:nowrap}
+
+/* the four things */
+section.s{padding:92px 0}.kicker{font:700 12.5px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}.s h2.t{font-size:clamp(30px,3.6vw,46px);margin:8px 0 10px;letter-spacing:-.015em}.s .sub{color:var(--muted);font-size:16.5px;max-width:60ch}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.f{border:1px solid var(--rule);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.f:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--navy)}
+.f>header{display:flex;align-items:baseline;gap:16px;padding:22px 26px 0}.f>header b{font:700 40px var(--head);color:var(--navy);line-height:1}.f>header i{margin-left:auto;font:700 12px var(--ui);font-style:normal;color:var(--rule);letter-spacing:.14em}
+.f>p{padding:8px 26px 20px;color:var(--muted)}
+.mock{margin-top:auto;background:var(--bg);border-top:1px solid var(--rule);padding:20px 26px 0;height:214px;overflow:hidden}
+.ui{background:#fff;border:1px solid var(--rule);border-bottom:0;font-size:12.5px;height:100%}.ui .h{display:flex;justify-content:space-between;background:var(--navy);color:#fff;font-weight:700;padding:7px 12px}.ui .h span{color:var(--sky);font-weight:600}
+.ui .r{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}.ui .r em{font-style:normal;font-weight:700;white-space:nowrap}.ui .r em:before{content:'';display:inline-block;width:8px;height:8px;background:var(--blue);margin-right:6px}.ui .r em.ok:before{background:#2f7d4f}.ui .r small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.date{display:grid;grid-template-columns:104px 1fr}.date div:first-child{background:var(--soft);text-align:center;padding:16px 8px;border-right:1px solid var(--line)}.date div:first-child b{display:block;font:700 46px var(--head);color:var(--navy);line-height:1}.date div:first-child span{font-weight:700;color:var(--blue);letter-spacing:.12em}.date div+div{padding:14px 16px}.date div+div b{display:block;color:var(--navy);font-size:14px}.date .go{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;padding:5px 12px;font-weight:700}
+.bal{padding:14px 16px}.bal small{color:var(--muted)}.bal b{display:block;font:700 40px var(--head);color:var(--navy);line-height:1.1}.bar{height:8px;background:var(--line);margin:8px 0}.bar i{display:block;height:100%;width:40%;background:var(--blue)}.bal .go{display:inline-block;background:#2f7d4f;color:#fff;font-weight:700;padding:5px 14px;margin-top:4px}
+
+/* how it moves */
+.move{background:var(--navy);color:#fff}.move h2.t{color:#fff}.move .sub{color:#c5d3e8}.move .kicker{color:var(--sky)}
+.line{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;counter-reset:n}
+.line div{position:relative;padding:62px 22px 0 0;counter-increment:n}.line div:before{content:counter(n);position:absolute;top:0;left:0;width:42px;height:42px;background:#fff;color:var(--navy);font:700 19px var(--head);display:flex;align-items:center;justify-content:center;z-index:1}.line div:after{content:'';position:absolute;top:20px;left:42px;right:0;height:3px;background:var(--blue)}.line div:last-child:after{display:none}
+.line b{display:block;font:600 20px var(--head);margin-bottom:4px}.line span{color:#b9d2f5;font-size:14px}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:38px}.who div{background:#fff;padding:24px 22px;border-top:6px solid var(--navy)}.who h3{font-size:21px;margin-bottom:10px}.who ul{list-style:none}.who li{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.help{background:var(--bg);border-top:1px solid var(--rule)}.help .w{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:44px;padding-bottom:44px}.help a{background:#fff;border:1px solid var(--rule);padding:22px 24px;text-decoration:none;color:var(--text)}.help a:hover{border-color:var(--navy);box-shadow:6px 6px 0 var(--navy)}.help b{display:block;font:600 20px var(--head);color:var(--navy)}.help span{color:var(--muted);font-size:14px}
+
+/* close */
+.end{position:relative;overflow:hidden;background:var(--navy);text-align:center;padding:78px 0 190px}.end h2{position:relative;color:#fff;font-size:clamp(30px,4vw,52px)}.end p{position:relative;color:var(--sky);margin:10px 0 26px}.end a{position:relative;display:inline-block;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:15px 34px}.end a:hover{background:var(--sky)}
+.end .temple{height:170px}.end .temple .col{animation:none}
+footer{background:#0b1c38;color:#9fb3d1;font-size:13px}footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding-top:22px;padding-bottom:22px}footer img{height:34px;margin-right:auto}footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+
+@media(max-width:1000px){.hg{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:36px;padding-bottom:140px}.signin{max-width:520px}.temple{height:170px}.who{grid-template-columns:1fr 1fr}.line{grid-template-columns:1fr}.line div{padding:0 0 26px 60px}.line div:after{top:42px;bottom:0;left:20px;right:auto;width:3px;height:auto}.sbox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.w{padding-left:18px;padding-right:18px}.nav nav a:not(.s){display:none}.nav img{height:36px}.four,.who,.help .w{grid-template-columns:minmax(0,1fr)}.sbox form{flex-direction:column;align-items:stretch}.sbox button{width:100%}.signin{padding:22px 20px;box-shadow:none}section.s{padding:60px 0}.mock{padding:16px 14px 0}.ui .r small{display:none}.util span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.temple .col,.hero h1 span,.signin{animation:none}.f:hover{transform:none}}
 </style>
 </head>
 <body>
+<div class="util"><div class="w"><span>State of Michigan · The Judiciary</span><a href="https://judiciary.migovt.org/">Court website</a></div></div>
 
-<div class="ec-bar"><div><b>Michigan Courts</b><span>eCourts</span><a href="https://judiciary.migovt.org/">Court website</a></div></div>
-
-<div class="page-header">
-  <div class="wrap">
-    <div class="breadcrumb">
-      <a href="https://judiciary.migovt.org/">Home</a><span>/</span>
-      <span class="here">Online Portal</span>
-    </div>
-    <h1>Online Portal</h1>
-    <p>Sign in to file documents, follow your cases, and pay fines and fees without visiting the courthouse.</p>
-  </div>
-</div>
-
-<main>
-  <div class="wrap layout">
-
-    <div>
-      <div class="panel">
-        <h2>What you can do in the portal</h2>
-        <div class="features">
-          <div class="feat">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-            <div><strong>Your cases</strong><span>See the cases you're a party to, track hearing dates, and check each case's status.</span></div>
-          </div>
-          <div class="feat">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></div>
-            <div><strong>File documents</strong><span>Submit filings to the clerk's office electronically. All filings are made through the portal right now.</span></div>
-          </div>
-          <div class="feat">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-            <div><strong>Fines and fees</strong><span>Pay court fines, costs, and other fees online.</span></div>
-          </div>
-        </div>
-        <div class="callout">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.5h.01"/></svg>
-          <p><strong>You don't need an account to look up a case.</strong> Public case records are available through the <a href="https://judiciary.migovt.org/case-search/">case search</a> and the <a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court case search</a>.</p>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2>Before you file</h2>
-        <p>Check the <a href="https://judiciary.migovt.org/forms-and-filing/information/">filing information</a> for file formats, page limits, and fees, and find the form you need in the <a href="https://judiciary.migovt.org/forms-and-filing/forms/">court forms</a> list. If you don't have a lawyer, start with <a href="https://judiciary.migovt.org/self-help/">Self Help</a>.</p>
-      </div>
-    </div>
-
+<header class="hero">
+  <div class="w nav"><a href="/"><img src="/images/ecourts-logo-white.svg" alt="Michigan eCourts"></a>
+    <nav><a href="https://judiciary.migovt.org/forms-and-filing/forms/">Court forms</a><a href="https://judiciary.migovt.org/forms-and-filing/information/">Filing information</a><a href="https://judiciary.migovt.org/self-help/">Self Help</a><a class="s" href="#signin">Sign in</a></nav></div>
+  <div class="w hg">
+    <div><h1><span>File.</span><span>Follow.</span><span>Appear.</span><span>Pay.</span></h1>
+      <p class="lead">Michigan's courts, open online. Handle your case from filing to final order without a trip to the courthouse.</p></div>
     <aside class="signin" id="signin" aria-live="polite">
 
       <!-- Checking for an existing session -->
@@ -251,10 +152,32 @@ main{padding:20px 0 48px}.layout{grid-template-columns:minmax(0,1fr) 400px;gap:1
       </div>
 
     </aside>
-
   </div>
+  <svg class="temple" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="ped" d="M800 8 1568 112H32Z"/><path class="ped2" d="M800 34 1400 112H200Z"/><rect class="beam" x="60" y="112" width="1480" height="22"/><rect class="beam2" x="76" y="138" width="1448" height="8"/><g class="col" style="animation-delay:0.61s"><rect class="cap" x="69.0" y="146" width="62" height="12"/><rect class="shaft" x="78.0" y="158" width="44" height="174"/><rect class="fl" x="89.0" y="170" width="3" height="150"/><rect class="fl" x="99.0" y="170" width="3" height="150"/><rect class="fl" x="109.0" y="170" width="3" height="150"/><rect class="cap" x="71.0" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.54s"><rect class="cap" x="176.7" y="146" width="62" height="12"/><rect class="shaft" x="185.7" y="158" width="44" height="174"/><rect class="fl" x="196.7" y="170" width="3" height="150"/><rect class="fl" x="206.7" y="170" width="3" height="150"/><rect class="fl" x="216.7" y="170" width="3" height="150"/><rect class="cap" x="178.7" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.47s"><rect class="cap" x="284.4" y="146" width="62" height="12"/><rect class="shaft" x="293.4" y="158" width="44" height="174"/><rect class="fl" x="304.4" y="170" width="3" height="150"/><rect class="fl" x="314.4" y="170" width="3" height="150"/><rect class="fl" x="324.4" y="170" width="3" height="150"/><rect class="cap" x="286.4" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.40s"><rect class="cap" x="392.1" y="146" width="62" height="12"/><rect class="shaft" x="401.1" y="158" width="44" height="174"/><rect class="fl" x="412.1" y="170" width="3" height="150"/><rect class="fl" x="422.1" y="170" width="3" height="150"/><rect class="fl" x="432.1" y="170" width="3" height="150"/><rect class="cap" x="394.1" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.33s"><rect class="cap" x="499.8" y="146" width="62" height="12"/><rect class="shaft" x="508.8" y="158" width="44" height="174"/><rect class="fl" x="519.8" y="170" width="3" height="150"/><rect class="fl" x="529.8" y="170" width="3" height="150"/><rect class="fl" x="539.8" y="170" width="3" height="150"/><rect class="cap" x="501.8" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.26s"><rect class="cap" x="607.5" y="146" width="62" height="12"/><rect class="shaft" x="616.5" y="158" width="44" height="174"/><rect class="fl" x="627.5" y="170" width="3" height="150"/><rect class="fl" x="637.5" y="170" width="3" height="150"/><rect class="fl" x="647.5" y="170" width="3" height="150"/><rect class="cap" x="609.5" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.18s"><rect class="cap" x="715.2" y="146" width="62" height="12"/><rect class="shaft" x="724.2" y="158" width="44" height="174"/><rect class="fl" x="735.2" y="170" width="3" height="150"/><rect class="fl" x="745.2" y="170" width="3" height="150"/><rect class="fl" x="755.2" y="170" width="3" height="150"/><rect class="cap" x="717.2" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.18s"><rect class="cap" x="822.8" y="146" width="62" height="12"/><rect class="shaft" x="831.8" y="158" width="44" height="174"/><rect class="fl" x="842.8" y="170" width="3" height="150"/><rect class="fl" x="852.8" y="170" width="3" height="150"/><rect class="fl" x="862.8" y="170" width="3" height="150"/><rect class="cap" x="824.8" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.26s"><rect class="cap" x="930.5" y="146" width="62" height="12"/><rect class="shaft" x="939.5" y="158" width="44" height="174"/><rect class="fl" x="950.5" y="170" width="3" height="150"/><rect class="fl" x="960.5" y="170" width="3" height="150"/><rect class="fl" x="970.5" y="170" width="3" height="150"/><rect class="cap" x="932.5" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.33s"><rect class="cap" x="1038.2" y="146" width="62" height="12"/><rect class="shaft" x="1047.2" y="158" width="44" height="174"/><rect class="fl" x="1058.2" y="170" width="3" height="150"/><rect class="fl" x="1068.2" y="170" width="3" height="150"/><rect class="fl" x="1078.2" y="170" width="3" height="150"/><rect class="cap" x="1040.2" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.40s"><rect class="cap" x="1145.9" y="146" width="62" height="12"/><rect class="shaft" x="1154.9" y="158" width="44" height="174"/><rect class="fl" x="1165.9" y="170" width="3" height="150"/><rect class="fl" x="1175.9" y="170" width="3" height="150"/><rect class="fl" x="1185.9" y="170" width="3" height="150"/><rect class="cap" x="1147.9" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.47s"><rect class="cap" x="1253.6" y="146" width="62" height="12"/><rect class="shaft" x="1262.6" y="158" width="44" height="174"/><rect class="fl" x="1273.6" y="170" width="3" height="150"/><rect class="fl" x="1283.6" y="170" width="3" height="150"/><rect class="fl" x="1293.6" y="170" width="3" height="150"/><rect class="cap" x="1255.6" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.54s"><rect class="cap" x="1361.3" y="146" width="62" height="12"/><rect class="shaft" x="1370.3" y="158" width="44" height="174"/><rect class="fl" x="1381.3" y="170" width="3" height="150"/><rect class="fl" x="1391.3" y="170" width="3" height="150"/><rect class="fl" x="1401.3" y="170" width="3" height="150"/><rect class="cap" x="1363.3" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.61s"><rect class="cap" x="1469.0" y="146" width="62" height="12"/><rect class="shaft" x="1478.0" y="158" width="44" height="174"/><rect class="fl" x="1489.0" y="170" width="3" height="150"/><rect class="fl" x="1499.0" y="170" width="3" height="150"/><rect class="fl" x="1509.0" y="170" width="3" height="150"/><rect class="cap" x="1471.0" y="320" width="58" height="12"/></g><rect class="beam" x="48" y="332" width="1504" height="14"/><rect class="beam2" x="24" y="346" width="1552" height="14"/><rect class="beam" x="0" y="360" width="1600" height="20"/></svg>
+</header>
+
+<main>
+<div class="w search"><div class="sbox"><div><h2>Find a case</h2><p>Public records. No account needed.</p></div>
+  <form id="find" action="https://judiciary.migovt.org/case-search/"><select id="court" aria-label="Court"><option value="https://judiciary.migovt.org/case-search/">District Court</option><option value="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court</option></select><input name="q" aria-label="Case number or party name" placeholder="Case number or party name"><button class="btn btn-primary">Search records</button></form></div></div>
+
+<section class="s"><div class="w"><span class="kicker">One portal</span><h2 class="t">Everything your case needs</h2><p class="sub">Four things you would otherwise do at the counter, each a few clicks from your dashboard.</p>
+  <div class="four"><article class="f"><header><b>File</b><i>01</i></header><p>Start a case or add to one. Upload your documents or draft them on court forms.</p><div class="mock" aria-hidden="true"><div class="ui"><div class="h">My submissions<span>Example</span></div><div class="r">Complaint<small>2026-0000-CV</small><em class="ok">Accepted</em></div><div class="r">Motion to adjourn<small>2026-0000-CV</small><em>Pending</em></div><div class="r">Appearance<small>2026-0000-CV</small><em class="ok">Accepted</em></div></div></div></article><article class="f"><header><b>Follow</b><i>02</i></header><p>Read the docket, parties, orders and filings in every case you belong to.</p><div class="mock" aria-hidden="true"><div class="ui"><div class="h">Docket<span>Example</span></div><div class="r">1 · Complaint<small>Plaintiff</small></div><div class="r">2 · Summons issued<small>Clerk</small></div><div class="r">3 · Proof of service<small>Process server</small></div><div class="r">4 · Answer<small>Defendant</small></div></div></div></article><article class="f"><header><b>Appear</b><i>03</i></header><p>Know the date, courtroom and video link, and add the hearing to your calendar.</p><div class="mock" aria-hidden="true"><div class="ui"><div class="h">Next hearing<span>Example</span></div><div class="date"><div><b>14</b><span>JAN</span></div><div><b>Pretrial Conference</b>9:30 AM · Courtroom 2<br>In person or by video<br><span class="go">Add to calendar</span></div></div></div></div></article><article class="f"><header><b>Pay</b><i>04</i></header><p>Pay fines, fees, restitution and judgments, or ask the court for a payment plan.</p><div class="mock" aria-hidden="true"><div class="ui"><div class="h">Court fine<span>Example</span></div><div class="bal"><small>Balance due</small><b>$150.00</b><div class="bar"><i></i></div><small>$100.00 of $250.00 paid</small><br><span class="go">Make a payment</span></div></div></div></article></div></div></section>
+
+<section class="s move"><div class="w"><span class="kicker">From start to finish</span><h2 class="t">How a case moves</h2><p class="sub">You can see where your case stands at every step.</p>
+  <div class="line"><div><b>Sign in</b><span>MiGOVT confirms who you are.</span></div><div><b>File</b><span>Submit your documents online.</span></div><div><b>Review</b><span>New cases go to the clerk. Filings in open cases go to the docket.</span></div><div><b>Hearing</b><span>Your date and how to attend appear on the case.</span></div><div><b>Decision</b><span>Read the order and pay anything owed.</span></div></div></div></section>
+
+<section class="s"><div class="w"><span class="kicker">Who it serves</span><h2 class="t">Built for everyone in the courtroom</h2>
+  <div class="who"><div><h3>Parties</h3><ul><li>See your cases</li><li>File without a lawyer</li><li>Attend and pay</li></ul></div><div><h3>Attorneys</h3><ul><li>Cases where you are counsel</li><li>File for your clients</li><li>Draft and sign forms</li></ul></div><div><h3>Justice partners</h3><ul><li>Request warrants</li><li>File proof of service</li><li>Report supervision</li></ul></div><div><h3>Court staff</h3><ul><li>Docket and hearings</li><li>Filing review</li><li>Case management</li></ul></div></div></div></section>
+
+<div class="help"><div class="w"><a href="https://judiciary.migovt.org/forms-and-filing/information/"><b>Before you file</b><span>File formats, page limits and fees.</span></a><a href="https://judiciary.migovt.org/forms-and-filing/forms/"><b>Court forms</b><span>Find the form you need.</span></a><a href="https://judiciary.migovt.org/self-help/"><b>No lawyer?</b><span>Start with Self Help.</span></a></div></div>
+
+<section class="end"><h2>Your courthouse is open.</h2><p>Sign in with MiGOVT. Your portal account is set up on your first visit.</p><a href="#signin">Enter eCourts</a><svg class="temple" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="ped" d="M800 8 1568 112H32Z"/><path class="ped2" d="M800 34 1400 112H200Z"/><rect class="beam" x="60" y="112" width="1480" height="22"/><rect class="beam2" x="76" y="138" width="1448" height="8"/><g class="col" style="animation-delay:0.54s"><rect class="cap" x="69.0" y="146" width="62" height="12"/><rect class="shaft" x="78.0" y="158" width="44" height="174"/><rect class="fl" x="89.0" y="170" width="3" height="150"/><rect class="fl" x="99.0" y="170" width="3" height="150"/><rect class="fl" x="109.0" y="170" width="3" height="150"/><rect class="cap" x="71.0" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.47s"><rect class="cap" x="196.3" y="146" width="62" height="12"/><rect class="shaft" x="205.3" y="158" width="44" height="174"/><rect class="fl" x="216.3" y="170" width="3" height="150"/><rect class="fl" x="226.3" y="170" width="3" height="150"/><rect class="fl" x="236.3" y="170" width="3" height="150"/><rect class="cap" x="198.3" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.40s"><rect class="cap" x="323.5" y="146" width="62" height="12"/><rect class="shaft" x="332.5" y="158" width="44" height="174"/><rect class="fl" x="343.5" y="170" width="3" height="150"/><rect class="fl" x="353.5" y="170" width="3" height="150"/><rect class="fl" x="363.5" y="170" width="3" height="150"/><rect class="cap" x="325.5" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.33s"><rect class="cap" x="450.8" y="146" width="62" height="12"/><rect class="shaft" x="459.8" y="158" width="44" height="174"/><rect class="fl" x="470.8" y="170" width="3" height="150"/><rect class="fl" x="480.8" y="170" width="3" height="150"/><rect class="fl" x="490.8" y="170" width="3" height="150"/><rect class="cap" x="452.8" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.26s"><rect class="cap" x="578.1" y="146" width="62" height="12"/><rect class="shaft" x="587.1" y="158" width="44" height="174"/><rect class="fl" x="598.1" y="170" width="3" height="150"/><rect class="fl" x="608.1" y="170" width="3" height="150"/><rect class="fl" x="618.1" y="170" width="3" height="150"/><rect class="cap" x="580.1" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.18s"><rect class="cap" x="705.4" y="146" width="62" height="12"/><rect class="shaft" x="714.4" y="158" width="44" height="174"/><rect class="fl" x="725.4" y="170" width="3" height="150"/><rect class="fl" x="735.4" y="170" width="3" height="150"/><rect class="fl" x="745.4" y="170" width="3" height="150"/><rect class="cap" x="707.4" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.18s"><rect class="cap" x="832.6" y="146" width="62" height="12"/><rect class="shaft" x="841.6" y="158" width="44" height="174"/><rect class="fl" x="852.6" y="170" width="3" height="150"/><rect class="fl" x="862.6" y="170" width="3" height="150"/><rect class="fl" x="872.6" y="170" width="3" height="150"/><rect class="cap" x="834.6" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.26s"><rect class="cap" x="959.9" y="146" width="62" height="12"/><rect class="shaft" x="968.9" y="158" width="44" height="174"/><rect class="fl" x="979.9" y="170" width="3" height="150"/><rect class="fl" x="989.9" y="170" width="3" height="150"/><rect class="fl" x="999.9" y="170" width="3" height="150"/><rect class="cap" x="961.9" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.33s"><rect class="cap" x="1087.2" y="146" width="62" height="12"/><rect class="shaft" x="1096.2" y="158" width="44" height="174"/><rect class="fl" x="1107.2" y="170" width="3" height="150"/><rect class="fl" x="1117.2" y="170" width="3" height="150"/><rect class="fl" x="1127.2" y="170" width="3" height="150"/><rect class="cap" x="1089.2" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.40s"><rect class="cap" x="1214.5" y="146" width="62" height="12"/><rect class="shaft" x="1223.5" y="158" width="44" height="174"/><rect class="fl" x="1234.5" y="170" width="3" height="150"/><rect class="fl" x="1244.5" y="170" width="3" height="150"/><rect class="fl" x="1254.5" y="170" width="3" height="150"/><rect class="cap" x="1216.5" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.47s"><rect class="cap" x="1341.7" y="146" width="62" height="12"/><rect class="shaft" x="1350.7" y="158" width="44" height="174"/><rect class="fl" x="1361.7" y="170" width="3" height="150"/><rect class="fl" x="1371.7" y="170" width="3" height="150"/><rect class="fl" x="1381.7" y="170" width="3" height="150"/><rect class="cap" x="1343.7" y="320" width="58" height="12"/></g><g class="col" style="animation-delay:0.54s"><rect class="cap" x="1469.0" y="146" width="62" height="12"/><rect class="shaft" x="1478.0" y="158" width="44" height="174"/><rect class="fl" x="1489.0" y="170" width="3" height="150"/><rect class="fl" x="1499.0" y="170" width="3" height="150"/><rect class="fl" x="1509.0" y="170" width="3" height="150"/><rect class="cap" x="1471.0" y="320" width="58" height="12"/></g><rect class="beam" x="48" y="332" width="1504" height="14"/><rect class="beam2" x="24" y="346" width="1552" height="14"/><rect class="beam" x="0" y="360" width="1600" height="20"/></svg></section>
 </main>
 
+<footer><div class="w"><img src="/images/ecourts-logo-white.svg" alt="Michigan eCourts"><a href="https://judiciary.migovt.org/">Court website</a><a href="https://judiciary.migovt.org/case-search/">Case search</a><a href="https://judiciary.migovt.org/supreme-court/case-search/">Supreme Court search</a><a href="https://judiciary.migovt.org/self-help/">Self Help</a></div></footer>
+
+<script>document.getElementById('court').onchange = e => { document.getElementById('find').action = e.target.value; };
+{ const c = document.getElementById('court'); document.getElementById('find').action = c.value; }</script>
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
   import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut }
