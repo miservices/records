@@ -41,7 +41,7 @@
 
 <script type="module">
 import { newAddress } from '/assets/js/links.js';
-import { boot, app, db, $, esc, has, STAFF, scopeOf, SUPREME_COURT, reserveCaseNumber, colFor, logAction } from '/assets/js/portal-shell.js?v=9';
+import { boot, app, db, $, esc, has, STAFF, scopeOf, SUPREME_COURT, reserveCaseNumber, colFor, logAction, BASE } from '/assets/js/portal-shell.js?v=9';
 import { collection, getDocs, getDoc, doc, updateDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 // Older records point at the viewer's earlier addresses. newAddress sends them all to ecourts.
@@ -229,7 +229,7 @@ if (!has(STAFF, role)) {
           <button class="btn outline" data-a="urgent:${f._id}">${f.urgent ? 'Remove emergency flag' : 'Mark as emergency'}</button>`)
       : card('Outcome', `<p style="margin-bottom:10px">${pill(s)}</p><p>${f.autoFiled ? 'Filed automatically. Filings in an open case do not need clerk review.' : `${esc(s)} by ${esc(f.reviewedBy || '—')}${f.reviewedByRole ? ' (' + esc(f.reviewedByRole) + ')' : ''} on ${fmt(f.reviewedAt)}.`}</p>
           ${f.rejectionReason || f.returnReason ? `<p class="mt"><b>Reason:</b> ${esc(f.rejectionReason || f.returnReason)}</p>` : ''}${f.linkedCaseId ? `<p class="mt"><b>Case number:</b> ${esc(f.linkedCaseId)}</p>` : ''}
-          ${f.linkedCaseFirestoreId ? `<a class="btn outline mt" href="/cases/manage/#${encodeURIComponent(f.linkedCaseFirestoreId)}">Open in Case Management</a>` : ''}`);
+          ${f.linkedCaseFirestoreId ? `<a class="btn outline mt" href="${BASE}cases/manage/#${encodeURIComponent(f.linkedCaseFirestoreId)}">Open in Case Management</a>` : ''}`);
     return `<div class="dhead"><button class="btn outline sm" data-a="close">Back to all filings</button>
         <div class="grow"><small>${esc(f.confirmationNumber || '—')} · ${f.filingType === 'new' ? 'New case' : 'Existing case'}${f.reservedCaseId ? ' · Reserved case no. ' + esc(f.reservedCaseId) : ''}</small><h3>${esc(title(f))}</h3></div>
         <div class="acts">${f.urgent ? '<span class="pill bad">Emergency</span>' : ''}${f.assignedJudge ? `<span class="pill plain">Forwarded to ${esc(f.assignedJudge)}</span>` : ''}${pill(s)}</div></div>

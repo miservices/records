@@ -68,13 +68,13 @@ tr[data-open]{cursor:pointer}
 
 <script type="module">
 const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
-import { boot, db, $, esc, has, SELF, STAFF, colFor, DISTRICT_COURT, SUPREME_COURT } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, SELF, STAFF, colFor, DISTRICT_COURT, SUPREME_COURT, BASE } from '/assets/js/portal-shell.js?v=9';
 import { collection, getDocs, getDoc, doc, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { needsSummons, formFor, summonsValues, FORM_NUM } from '/assets/forms/service.js?v=4';
 import { newSummons, issueProcess, linkOf } from '/assets/forms/servicedb.js?v=5';
 
 const { account, role } = await boot({ id: 'cases', title: 'My cases', subtitle: 'Cases where you are a party or an attorney of record.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/';
+const root = $('page-body');
 if (!has(SELF, role)) {
   $('page-subtitle').textContent = '';
   root.innerHTML = `<section class="card"><div class="empty"><strong>This page is for litigants and attorneys</strong><p>Court staff manage cases in Case Management.</p><a class="btn" href="${BASE}cases/manage/">Open Case Management</a></div></section>`;

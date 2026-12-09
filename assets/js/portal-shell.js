@@ -8,7 +8,8 @@ import { getFirestore, doc, getDoc, updateDoc, runTransaction, collection, getDo
 /* The sign-in page is the top of ecourts.migovt.org; every portal page lives under /dashboard/. The public court website stays on judiciary.migovt.org. */
 const SIGNIN = '/', ORIGIN = location.origin;
 const SITE = 'https://judiciary.migovt.org/', PUBLIC = SITE;
-const BASE = ORIGIN + '/dashboard/';
+export const BASE = ORIGIN + '/dashboard/';            // every portal page takes its links from here
+export const DOCS = ORIGIN + '/documents/#/';         // the document viewer
 
 export const SELF = ['Public User', 'Justice System User', 'Provisional Attorney', 'Licensed Attorney', 'Prosecuting Attorney', 'Legal Services User'];
 export const ATTY = ['Provisional Attorney', 'Licensed Attorney', 'Prosecuting Attorney'];

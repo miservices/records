@@ -54,12 +54,12 @@ dialog>footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padd
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, $, esc, has, SELF, colFor } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, SELF, colFor, BASE } from '/assets/js/portal-shell.js?v=9';
 import * as F from '/assets/js/finance.js?v=1';
 import { collection, getDocs, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const { account, role } = await boot({ id: 'financials', title: 'My financials', subtitle: 'Fines, fees, restitution and judgments in your cases.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/';
+const root = $('page-body');
 if (!has(SELF, role)) { $('page-subtitle').textContent = ''; root.innerHTML = `<section class="card"><div class="empty"><strong>This page is for litigants and attorneys</strong><p>Court staff manage fines, fees and payments in Manage Financials.</p><a class="btn" href="${BASE}financials/manage/">Open Manage Financials</a></div></section>`; }
 else await main();
 

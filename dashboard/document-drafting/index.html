@@ -220,7 +220,7 @@ dialog.cdlg{width:min(440px,calc(100vw - 24px))}
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, app, $, esc, has, STAFF } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, app, $, esc, has, STAFF, BASE as PBASE } from '/assets/js/portal-shell.js?v=9';
 import { FORMS as ALL_FORMS, byId as byId0, byNumber as byNumber0 } from '/assets/forms/registry.js?v=12';
 /* MC 500 is issued only through Request Records, never drafted by hand. */
 const NOT_DRAFTED = ['mc500'], FORMS = ALL_FORMS.filter(f => !NOT_DRAFTED.includes(f.id)), byId = id => { const f = byId0(id); return f && !NOT_DRAFTED.includes(f.id) ? f : undefined; }, byNumber = n => { const f = byNumber0(n); return f && !NOT_DRAFTED.includes(f.id) ? f : undefined; };
@@ -230,7 +230,7 @@ import { DraftSession, accessOf, roleIn } from '/assets/forms/drafts.js?v=3';
 import { firebaseBackend } from '/assets/forms/backend.js?v=10';
 const SUPREME_ROLES = ['Deputy Clerk of the Supreme Court', 'Clerk of the Supreme Court', 'Reporter of Decisions', 'State Court Administrator', 'Justice', 'Chief Justice'];
 const { account, role, user } = await boot({ id: 'drafting', title: 'Document Drafting', subtitle: 'Prepare court forms. They save automatically, and you can share them to work on together.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/document-drafting/', FORMS_PATH = '/assets/forms/';
+const root = $('page-body'), BASE = PBASE + 'document-drafting/', FORMS_PATH = '/assets/forms/';
 const uid = account.uid, myName = (account.name || user?.email || 'Someone').trim(), be = firebaseBackend({ db, app });
 be.registerSelf({ uid, name: myName, email: user?.email || account.email || '', role }).catch(e => console.warn('Directory entry not saved', e));
 let settings = null, favCache = null, lastHash = location.hash, cur = null, unList = null, pendingMd = null, gen = 0;
@@ -405,7 +405,7 @@ async function openCases() {
     const fill = cur.engine.def?.fromCase ? cur.engine.def.fromCase(c) : {};
     cur.engine.link({ id: c._id, col: c._col, caseno: fmtCaseNo(c.caseId || '', settings?.caseYear || '2'), judge: judgeLine(jn, bar), title: capOf(c), fill }); dlg.close(); };
 }
-const dlg = $('dlg'); let sharing = false, found = [], shareMsg = null, shMode = 'share', signAny = true, links = [], gname = '', gbusy = false; const SIGN_URL = t => 'https://ecourts.migovt.org/sign/#' + t; const signSel = new Set();
+const dlg = $('dlg'); let sharing = false, found = [], shareMsg = null, shMode = 'share', signAny = true, links = [], gname = '', gbusy = false; const SIGN_URL = t => PBASE + 'sign/#' + t; const signSel = new Set();
 const shareUrl = () => `${BASE}#d/${cur.session.docId}`;
 async function openShare(mode = 'share') {
   const s = cur?.session; if (!s) return; shMode = mode; signAny = true; signSel.clear();
@@ -514,8 +514,8 @@ dlg.addEventListener('change', async e => {
 });
 
 /* ---------- File: hand the saved document to the filing screen ---------- */
-const SIG_URL = 'https://ecourts.migovt.org/settings/#signature';
-const FILE_URL = 'https://ecourts.migovt.org/file/';
+const SIG_URL = PBASE + 'settings/#signature';
+const FILE_URL = PBASE + 'file/';
 async function fileIt(def) {
   const s = cur?.session, e = cur?.engine; if (!s || !e) return;
   const waiting = (e.sigLines?.() || []).filter(l => l.awaiting && !l.signed);
@@ -523,7 +523,7 @@ async function fileIt(def) {
   try { if (!s.docId) await s.save(true); else await s.flush(); } catch (er) { console.warn(er); }
   if (!s.docId || s.isDirty()) { await ask({ title: 'Could not save yet', message: 'This document has to be saved before it can be filed. Check your connection and try again.', ok: 'OK', info: true }); return; }
   if (has(STAFF, role)) { try { sessionStorage.setItem('fd-order', JSON.stringify({ id: s.docId, title: cur.session?.title || e.api.val?.('title') || '', md: e.getMd() })); } catch { }   // handed over in this tab, so the order does not depend on a second Storage read
-    location.href = 'https://ecourts.migovt.org/cases/manage/?order=' + encodeURIComponent(s.docId); return; }
+    location.href = PBASE + 'cases/manage/?order=' + encodeURIComponent(s.docId); return; }
   location.href = FILE_URL + '#from=' + encodeURIComponent(s.docId);
 }
 
@@ -537,7 +537,7 @@ async function settingsView() {
   root.innerHTML = `<div class="fd-top fd-bar"><a class="fd-back" href="${BASE}#"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>All documents</a><h3 style="margin:0">Document builder settings</h3></div>
     <section class="card"><h3>Signature</h3><p class="m">${mySig ? 'This is the signature on file. You can sign any of your signature lines with it, or with a plain /s/.' : 'Until you add a picture, signature lines show a typed signature: /s/ and your name in the standard font at 10 pt.'}</p>
       <div style="border:1px solid #c9d3e3;border-radius:6px;background:#fff;padding:12px 16px;margin:8px 0 12px;min-height:48px;display:flex;align-items:center">${mySig ? `<img src="${esc(mySig)}" alt="Your signature" style="max-height:70px;max-width:100%">` : `<span style="font:10pt 'Times New Roman',serif;color:#000">/s/ ${esc(myName || 'Your name')}</span>`}</div>
-      <a class="btn outline" href="https://ecourts.migovt.org/settings/#signature">${mySig ? 'Change or remove signature' : 'Add a signature'}</a></section>
+      <a class="btn outline" href="${PBASE}settings/#signature">${mySig ? 'Change or remove signature' : 'Add a signature'}</a></section>
     <section class="card"><h3>Document fonts</h3><p class="m">New documents start with these fonts. You can still change fonts inside any document.</p>
       ${row('body', 'Default text', 'The main text of the form', '<option value="">Arial (standard)</option>')}${row('date', 'Date blocks', 'Dates beside a signature', '<option value="">Same as default text</option>')}${row('sig', 'Signature blocks', 'Signatures and typed names', '<option value="">Same as default text</option>')}
       <div class="st-r"><div class="st-t"><b>Case number and judge</b><small class="fd-hint">Starts as the document's own font. Handwriting or cursive is fine here; the size always matches the document.</small></div>${fontSel('case', '<option value="">Same as document text</option>')}<div class="st-p" id="st-case-p"></div></div>

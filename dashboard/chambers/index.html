@@ -54,11 +54,11 @@ dialog>footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padd
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, $, esc, has, roleOf, STAFF, SUPREME, DISTRICT, DISTRICT_COURT, SUPREME_COURT, AO4, CLERKS, CHAMBERS_STAFF, OFFICERS, ADMINS, newCompDoc } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, roleOf, STAFF, SUPREME, DISTRICT, DISTRICT_COURT, SUPREME_COURT, AO4, CLERKS, CHAMBERS_STAFF, OFFICERS, ADMINS, newCompDoc, BASE } from '/assets/js/portal-shell.js?v=9';
 import { collection, getDocs, getDoc, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const { account, role } = await boot({ id: 'chambers', title: 'Chambers', subtitle: 'Assign staff, set compensation, and keep Administrative Order No. 4 records.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/';
+const root = $('page-body');
 if (!has(STAFF, role)) root.innerHTML = '<section class="card"><div class="empty"><strong>Court staff only</strong><p>Chambers is limited to court staff.</p></div></section>';
 else await main();
 

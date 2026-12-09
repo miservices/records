@@ -63,12 +63,12 @@ dialog>footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padd
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, $, esc, has, STAFF, OFFICERS, scopeOf, colFor, logAction, DISTRICT_COURT, SUPREME_COURT } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, STAFF, OFFICERS, scopeOf, colFor, logAction, DISTRICT_COURT, SUPREME_COURT, BASE } from '/assets/js/portal-shell.js?v=9';
 import * as F from '/assets/js/finance.js?v=1';
 import { collection, getDocs, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const { account, role } = await boot({ id: 'mfinancials', title: 'Manage Financials', subtitle: 'Fines, fees, restitution and judgments: payments, adjustments, plans and garnishments.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/';
+const root = $('page-body');
 if (!has(STAFF, role)) root.innerHTML = '<section class="card"><div class="empty"><strong>Court staff only</strong><p>Manage Financials is limited to court staff.</p></div></section>';
 else await main();
 

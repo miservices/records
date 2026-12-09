@@ -30,7 +30,7 @@
 
 <script type="module">
 const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
-import { boot, db, app, $, esc, has, ATTY, STAFF, CASE_CODES, DISTRICT_COURT, SUPREME_COURT, reserveCaseNumber, reserveFilingNumber, colFor } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, app, $, esc, has, ATTY, STAFF, CASE_CODES, DISTRICT_COURT, SUPREME_COURT, reserveCaseNumber, reserveFilingNumber, colFor, BASE, DOCS as VIEWER_BASE } from '/assets/js/portal-shell.js?v=9';
 import { byNumber as formByNumber } from '/assets/forms/registry.js?v=12';
 import { openStampEditor } from '/assets/forms/stampeditor.js?v=4';
 import { placementOf } from '/assets/forms/engine.js?v=33';
@@ -132,7 +132,7 @@ const opposing = p => p.role === ROLES[S.ctype][1] || p.role === 'Cross-Defendan
 
 /* ── Court forms saved as .md ───────────────────────────────────────── */
 // A form from the Document Drafting page is kept as the .md text itself. Anyone who opens it sees it laid out like the printed form.
-const VIEWER = 'https://ecourts.migovt.org/documents/#/';
+const VIEWER = VIEWER_BASE;
 const viewerUrl = path => VIEWER + path.split('/').map(encodeURIComponent).join('/');
 const mdForm = t => { const h = String(t).replace(/\r/g, '').split('\n').slice(0, 40).join('\n'), m = /^form:\s*(.+?)\s*$/mi.exec(h) || /^#\s+(.+?)\s*$/m.exec(h); return m ? m[1] : null; };
 const mdLine = (t, label) => { const m = new RegExp('^- ' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':[ \\t]*(.*)$', 'mi').exec(String(t)); return m ? m[1].trim() : ''; };
@@ -323,7 +323,7 @@ function render() {
       ${nw ? `<p style="color:var(--muted);margin:14px 0 4px">Your reserved case number</p><p style="font-family:var(--font-head);font-size:34px;color:var(--navy)">${esc(d.caseNo)}</p>
         <p style="max-width:560px;margin:10px auto 8px"><b>The clerk has to review and accept your initial filing.</b> Your case is already in the system, so you can open it now. It will show that the clerk is still processing it. We will email ${esc(d.email)} when it is reviewed.</p>
         ${d.summonses?.failed ? `<p class="alert" role="alert" style="max-width:560px;margin:0 auto 14px">We could not request ${d.summonses.failed === 1 ? 'a summons' : d.summonses.failed + ' summonses'} automatically. Open the case and choose Request a summons.</p>` : ''}${d.summonses?.length ? `<p style="max-width:560px;margin:0 auto 18px;color:var(--muted)">${d.summonses.length === 1 ? 'A summons was' : d.summonses.length + ' summonses were'} requested. The clerk issues ${d.summonses.length === 1 ? 'it' : 'them'}; once issued you can request service from the case.</p>` : '<div style="height:10px"></div>'}
-        <div class="acts" style="justify-content:center;margin-bottom:18px"><a class="btn" href="/cases/#${encodeURIComponent(d.caseNo)}">Open the case</a></div>`
+        <div class="acts" style="justify-content:center;margin-bottom:18px"><a class="btn" href="${BASE}cases/#${encodeURIComponent(d.caseNo)}">Open the case</a></div>`
       : `<p style="color:var(--muted);margin:14px 0 4px">Case</p><p style="font-family:var(--font-head);font-size:30px;color:var(--navy)">${esc(d.caseNo)}</p>
         <p style="max-width:520px;margin:10px auto 18px">${ap ? '<b>You are now counsel of record.</b> You can file motions and other documents in this case.' : '<b>No clerk review is needed.</b> Your documents were added to the docket automatically.'}</p>`}
       <p style="margin-bottom:4px;color:var(--muted)">Filing number</p><p style="font-weight:600;margin-bottom:22px">${esc(d.conf)}</p>

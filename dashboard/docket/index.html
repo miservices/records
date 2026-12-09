@@ -84,12 +84,12 @@ tbody tr[data-a]{cursor:pointer}tbody tr[data-a]:hover{background:#f6f9fd}td sma
 <div class="auth-loading-overlay" id="auth-overlay" role="status"><div class="alo-title">Online Portal</div><div class="spin"></div><div>Verifying your session…</div></div>
 
 <script type="module">
-import { boot, db, $, esc, has, STAFF, scopeOf, colFor, logAction } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, STAFF, scopeOf, colFor, logAction, BASE } from '/assets/js/portal-shell.js?v=9';
 import { collection, getDocs, doc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { partiesOf, caption, addEvent, iso, nameKey, isChief, isJudicial, governs, presidingOf, is } from '/assets/js/court.js?v=1';
 
 const { account, role } = await boot({ id: 'docket', title: 'Docket', subtitle: 'The court’s calendar and case register, with changes limited to the chief judge, the presiding judge, and a magistrate’s supervising judge.' });
-const root = $('page-body'), CM = 'https://ecourts.migovt.org/cases/manage/#', MH = 'https://ecourts.migovt.org/hearings/manage/';
+const root = $('page-body'), CM = BASE + 'cases/manage/#', MH = BASE + 'hearings/manage/';
 if (!has(STAFF, role)) root.innerHTML = '<section class="card"><div class="empty"><strong>Court staff only</strong></div></section>';
 else await main();
 

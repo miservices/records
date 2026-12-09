@@ -237,7 +237,7 @@ dialog>header{background:var(--navy);padding:7px 8px 7px 14px}dialog>header h3{c
 
 <script type="module">
 const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
-import { boot, db, app, $, esc, has, STAFF, SUPREME, scopeOf, colFor, reserveFilingNumber, logAction, DISTRICT_COURT, SUPREME_COURT } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, app, $, esc, has, STAFF, SUPREME, scopeOf, colFor, reserveFilingNumber, logAction, DISTRICT_COURT, SUPREME_COURT, BASE, DOCS } from '/assets/js/portal-shell.js?v=9';
 import * as F from '/assets/js/finance.js?v=1';
 import { collection, getDocs, getDoc, doc, query, where, updateDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { getStorage, ref as sRef, uploadBytes, getDownloadURL, getBytes } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
@@ -255,7 +255,7 @@ const scope = scopeOf(role), storage = getStorage(app), isJudicial = has(JUDICIA
 const superior = has(SUPREME, role), reach = superior ? [DISTRICT_COURT, SUPREME_COURT] : scope, isChief = has(['Chief Judge', 'Chief Justice'], role);
 const STATUSES = ['Open', 'Mediation', 'Deferred', 'Disposed', 'Closed'];
 const hashFor = id => '#' + encodeURIComponent(id);
-const FILE_MANAGE = 'https://ecourts.migovt.org/file/manage/';
+const FILE_MANAGE = BASE + 'file/manage/';
 
 /* ── Formatting ─────────────────────────────────────────────────────── */
 const hv = v => v !== undefined && v !== null && String(v).trim() !== '';
@@ -592,7 +592,7 @@ function docketRows() {
     return `<tr${e.struck ? ' class="struck"' : ''}><td class="tight"><b>${esc(e.eventNumber ?? '—')}</b></td><td class="tight">${esc(fmtDT(e.date))}</td><td class="tight">${label[kind(e)] || 'Event'}</td>
       <td><div class="edsc">${esc(e.description)}</div>${hv(e.comment) ? `<div class="ecm">${esc(e.comment)}</div>` : ''}${hv(e.judge) && kind(e) === 'order' ? `<div class="ecm">${esc(e.judge)}</div>` : ''}${e.confirmationNumber ? `<div class="ecm">Filing ${esc(e.confirmationNumber)}${e.filedBy ? ' · ' + esc(e.filedBy) : ''}</div>` : ''}${hv(e.internalNote) ? `<div class="ecm"><b>Internal note:</b> ${esc(e.internalNote)}</div>` : ''}</td>
       <td class="tight">${marks.join('<br>') || '<span class="m">—</span>'}</td>
-      <td class="tight"><div class="acts" style="flex-wrap:nowrap;justify-content:flex-end">${e.documentLink ? `<a class="btn outline sm" href="${esc(e.documentLink)}" target="_blank" rel="noopener">Document ↗</a>` : ''}${mdPath(e.documentLink) ? `<a class="btn outline sm" href="https://ecourts.migovt.org/document-drafting/#import/${encodeURIComponent(mdPath(e.documentLink))}" target="_blank" rel="noopener">Document Builder ↗</a>` : ''}${btn(`entry:${e.eventNumber}`, 'Manage')}</div></td></tr>`; }).join('')}</tbody></table></div>`
+      <td class="tight"><div class="acts" style="flex-wrap:nowrap;justify-content:flex-end">${e.documentLink ? `<a class="btn outline sm" href="${esc(e.documentLink)}" target="_blank" rel="noopener">Document ↗</a>` : ''}${mdPath(e.documentLink) ? `<a class="btn outline sm" href="${BASE}document-drafting/#import/${encodeURIComponent(mdPath(e.documentLink))}" target="_blank" rel="noopener">Document Builder ↗</a>` : ''}${btn(`entry:${e.eventNumber}`, 'Manage')}</div></td></tr>`; }).join('')}</tbody></table></div>`
     : empty('No docket entries', docketQ || docketFilter !== 'all' ? 'Nothing matches this filter.' : '');
 }
 function docketTab() {
@@ -667,7 +667,7 @@ function judgmentsTab() {
 
 /* Financials */
 function financialsTab() {
-  const o = (cur.financialOrders || []).map((x, i) => F.accrue(F.normalize(x, F.idOf(cur, i)), new Date()).order), b = balanceOf(cur), MF = 'https://ecourts.migovt.org/financials/manage/#';
+  const o = (cur.financialOrders || []).map((x, i) => F.accrue(F.normalize(x, F.idOf(cur, i)), new Date()).order), b = balanceOf(cur), MF = BASE + 'financials/manage/#';
   return `<div class="sec-add"><span class="m">${o.length} order${o.length === 1 ? '' : 's'}</span><a class="btn outline" href="${MF}assess:${encodeURIComponent(cur.caseId || cur._id)}">Assess a fine, fee or judgment</a><a class="btn" href="${MF}${encodeURIComponent(cur.caseId || cur._id)}">Manage financials</a></div>
     <section class="card"><div class="fin3"><div><span>Total owed</span><b>${money(b.owed)}</b></div><div><span>Total paid</span><b>${money(b.paid)}</b></div><div><span>Balance</span><b style="color:${b.bal > 0 ? '#b3261e' : '#154d2e'}">${money(b.bal)}</b></div></div>
     ${!o.length ? empty('No financial orders on record', 'Filing fees, fines, costs, restitution and judgments appear here once assessed.') : o.map(x => { const bal = F.balanceOf(x), adj = F.adjOf(x);
@@ -1089,7 +1089,7 @@ async function orderModal(taskIdx, preDraft) {
         t = mdSet(mdSet(t, 'Case No.', cur.caseId || ''), 'Judge', judgeLine(judge, judges.find(x => x.name === judge)?.bar));
         fname = (dr.title || 'Order').replace(/[^A-Za-z0-9._-]+/g, '_') + '.md';
         const path = `case-orders/${cur._id}/${Date.now()}-${fname}`; await uploadBytes(sRef(storage, path), new Blob([t], { type: 'text/markdown' }), { contentType: 'text/markdown' });
-        link = 'https://ecourts.migovt.org/documents/#/' + path.split('/').map(encodeURIComponent).join('/'); try { sessionStorage.removeItem('fd-order'); } catch { }
+        link = DOCS + path.split('/').map(encodeURIComponent).join('/'); try { sessionStorage.removeItem('fd-order'); } catch { }
       } else link = file ? await upload('case-orders', file) : val('or-link') || null;
       const comment = val('or-comment') || null;
       await change(d => ({ events: withEvent(d, { type: 'order', date: now(), description: title, documentLink: link, comment, judge, sealed, ...visRead(false), enteredBy: account.name, enteredByRole: role }) }),

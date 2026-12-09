@@ -72,11 +72,11 @@ dialog>footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padd
 
 <script type="module">
 const caseAlias = id => { const m = /^(\d{2}|\d{4})-(\d+)(?:-([A-Za-z]+))?$/.exec(String(id || '')); if (!m) return ''; const yy = m[1].slice(-2), yyyy = m[1].length === 2 ? '20' + m[1] : m[1], n = m[2], t = m[3] ? '-' + m[3] : ''; return [`${yy}-${n}${t}`, `${yy}-${n}`, `${yyyy}-${n}${t}`, `${yyyy}-${n}`].join(' '); };
-import { boot, db, $, esc, has, SELF, colFor } from '/assets/js/portal-shell.js?v=9';
+import { boot, db, $, esc, has, SELF, colFor, BASE } from '/assets/js/portal-shell.js?v=9';
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const { account, role } = await boot({ id: 'hearings', title: 'My hearings', subtitle: 'Hearings in the cases where you are a party or an attorney.' });
-const root = $('page-body'), BASE = 'https://ecourts.migovt.org/';
+const root = $('page-body');
 if (!has(SELF, role)) {
   $('page-subtitle').textContent = '';
   root.innerHTML = `<section class="card"><div class="empty"><strong>This page is for litigants and attorneys</strong><p>Court staff schedule and manage hearings in Manage Hearings.</p><a class="btn" href="${BASE}hearings/manage/">Open Manage Hearings</a></div></section>`;
