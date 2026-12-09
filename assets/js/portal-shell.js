@@ -5,10 +5,10 @@ import { getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged, s
 import { fillBadges, BADGE_CSS } from "./badges.js?v=1";
 import { getFirestore, doc, getDoc, updateDoc, runTransaction, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-/* The portal lives at the top of ecourts.migovt.org. The public court website stays on judiciary.migovt.org. */
+/* The sign-in page is the top of ecourts.migovt.org; every portal page lives under /dashboard/. The public court website stays on judiciary.migovt.org. */
 const SIGNIN = '/', ORIGIN = location.origin;
 const SITE = 'https://judiciary.migovt.org/', PUBLIC = SITE;
-const BASE = ORIGIN + '/';
+const BASE = ORIGIN + '/dashboard/';
 
 export const SELF = ['Public User', 'Justice System User', 'Provisional Attorney', 'Licensed Attorney', 'Prosecuting Attorney', 'Legal Services User'];
 export const ATTY = ['Provisional Attorney', 'Licensed Attorney', 'Prosecuting Attorney'];
@@ -54,7 +54,7 @@ export async function reserveFilingNumber(court, docId, caseNo) {
 }
 
 const NAV = [
-  [null, [['overview', 'Overview', 'dashboard/', 'all']]],
+  [null, [['overview', 'Overview', '', 'all']]],
   ['Workspace', [['cases', 'My cases', 'cases/', SELF], ['hearings', 'My hearings', 'hearings/', SELF], ['drafting', 'Document Drafting', 'document-drafting/', [...SELF, ...STAFF]],
     ['filings', 'My filings', 'file/', SELF], ['financials', 'My financials', 'financials/', SELF], ['enforce', 'Enforcement services', 'enforcement-services/', ENFORCE]]],
   ['Court operations', [['docket', 'Docket', 'docket/', STAFF], ['mhearings', 'Manage Hearings', 'hearings/manage/', STAFF], ['mcases', 'Case Management', 'cases/manage/', STAFF],
